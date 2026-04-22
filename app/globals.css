@@ -16,3 +16,87 @@ h3,
 h4 {
   @apply font-heading;
 }
+
+/* Entrance animation for the hero — gentle fade + rise.
+   `both` keeps the element in its "from" state during any delay so staggered
+   items don't flash visible before their turn to animate. */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.6s ease-out both;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+/* Powder textures — stacked radial gradients at varied positions simulate
+   scattered specks. Under a heavy blur they merge into an uneven cloud that
+   reads closer to real powder than a single smooth glow. */
+.powder-turmeric {
+  background-image:
+    radial-gradient(circle at 80% 80%, #d97706 0%, transparent 45%),
+    radial-gradient(circle at 95% 70%, #f59e0b 0%, transparent 20%),
+    radial-gradient(circle at 65% 95%, #d97706 0%, transparent 25%),
+    radial-gradient(circle at 75% 60%, #fdba74 0%, transparent 15%);
+}
+
+.powder-green {
+  background-image:
+    radial-gradient(circle at 20% 20%, #6b8e4e 0%, transparent 45%),
+    radial-gradient(circle at 10% 35%, #84a959 0%, transparent 20%),
+    radial-gradient(circle at 35% 10%, #6b8e4e 0%, transparent 25%),
+    radial-gradient(circle at 25% 35%, #a3c474 0%, transparent 15%);
+}
+
+/* Initial burst: scale up from a tight point and fade in, like powder thrown
+   into the air. `ease-out` feels right because real bursts decelerate. */
+@keyframes powderBurst {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+/* Gentle drift outward, away from centre. `alternate` reverses each cycle so
+   the splashes breathe apart and back rather than snapping to a start point. */
+@keyframes powderDriftTopLeft {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-14px, -10px) scale(1.06); }
+}
+
+@keyframes powderDriftBottomRight {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(14px, 10px) scale(1.06); }
+}
+
+/* Chain both animations: burst first (1.2s), then drift forever with a delay
+   equal to the burst's duration so it begins exactly where burst ends. */
+.animate-powder-tl {
+  animation:
+    powderBurst 1.2s ease-out both,
+    powderDriftTopLeft 14s ease-in-out 1.2s infinite alternate;
+}
+
+.animate-powder-br {
+  animation:
+    powderBurst 1.2s ease-out both,
+    powderDriftBottomRight 14s ease-in-out 1.2s infinite alternate;
+}

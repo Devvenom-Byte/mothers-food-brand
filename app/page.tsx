@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { HeroSection } from "@/components/HeroSection";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { featuredProducts } from "@/data/products";
@@ -27,39 +28,7 @@ const orderingSteps = [
 export default function HomePage() {
   return (
     <main>
-      <section className="bg-gradient-to-b from-brand-cream via-[#fff9f2] to-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
-          <div className="space-y-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-clay">
-              Homemade Mauritian & Pakistani Kitchen
-            </p>
-            <h1 className="font-heading text-4xl leading-tight text-brand-charcoal sm:text-5xl">
-              Mauritian & Pakistani comfort food, made fresh and meant for sharing.
-            </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-brand-charcoal/85">
-              From our family kitchen to your table — homemade cakes and dishes prepared to order.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button href="/shop">Shop Launch Menu</Button>
-              <Button href="/about" variant="secondary">
-                Our Story
-              </Button>
-            </div>
-          </div>
-          <div className="rounded-3xl border border-brand-sand bg-white p-8 shadow-soft">
-            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-leaf">
-              This Week's Focus
-            </p>
-            <ul className="mt-5 space-y-3 text-base text-brand-charcoal">
-              {featuredProducts.map((product) => (
-                <li key={product.id} className="rounded-xl bg-brand-cream px-4 py-3">
-                  {product.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       <section className="border-y border-brand-sand bg-white">
         <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">

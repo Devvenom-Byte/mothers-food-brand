@@ -19,7 +19,11 @@ const config: Config = {
           clay: "#b77544",
           spice: "#8d3d23",
           charcoal: "#2a211b",
-          leaf: "#49633a"
+          leaf: "#49633a",
+          // Turmeric amber — primary CTA accent (warm, spice-cabinet feel)
+          turmeric: "#D97706",
+          // Fresh green — secondary CTA accent, brighter than brand-leaf
+          fresh: "#6B8E4E"
         }
       },
       boxShadow: {
