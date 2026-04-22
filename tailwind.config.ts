@@ -1,0 +1,36 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts,jsx,tsx,mdx}"
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ["var(--font-heading)", "serif"],
+        body: ["var(--font-body)", "sans-serif"]
+      },
+      colors: {
+        brand: {
+          cream: "#f7f1e8",
+          sand: "#ead8bf",
+          clay: "#b77544",
+          spice: "#8d3d23",
+          charcoal: "#2a211b",
+          leaf: "#49633a"
+        }
+      },
+      boxShadow: {
+        soft: "0 10px 30px rgba(42, 33, 27, 0.08)"
+      },
+      borderRadius: {
+        xl2: "1rem"
+      }
+    }
+  },
+  plugins: []
+};
+
+export default config;
