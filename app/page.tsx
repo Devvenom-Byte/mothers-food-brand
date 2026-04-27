@@ -1,14 +1,9 @@
 import { Button } from "@/components/Button";
 import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { featuredProducts } from "@/data/products";
-
-const trustPoints = [
-  "Freshly made to order",
-  "Family kitchen recipes",
-  "Clear pickup and delivery windows"
-];
 
 const orderingSteps = [
   {
@@ -29,19 +24,7 @@ export default function HomePage() {
   return (
     <main>
       <HeroSection />
-
-      <section className="border-y border-brand-sand bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
-          {trustPoints.map((point) => (
-            <p
-              key={point}
-              className="rounded-xl bg-brand-cream px-4 py-4 text-center text-sm font-medium text-brand-charcoal"
-            >
-              {point}
-            </p>
-          ))}
-        </div>
-      </section>
+      <TrustStrip />
 
       <section className="bg-[#fffaf4] py-16 sm:py-20">
         <div className="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">

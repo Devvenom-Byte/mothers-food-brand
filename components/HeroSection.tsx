@@ -40,6 +40,11 @@ export function HeroSection({
         Current shapes are functional placeholders — they work but aren't
         the final visual quality we want for the brand.
       */}
+      {/*
+        TODO (Phase 6): Give palm trees proper green leaf canopies to add
+        brightness and realism. Currently plain dark silhouettes.
+        Leaves should use brand-fresh (#6B8E4E) or a brighter tropical green.
+      */}
       <PalmSilhouettes />
       {/* Overlay at /40 — lighter than before so the tropical brightness shows through. */}
       <div className="absolute inset-0 z-[2] bg-[#1a0f08]/40" aria-hidden="true" />
