@@ -23,7 +23,11 @@ const config: Config = {
           // Turmeric amber — primary CTA accent (warm, spice-cabinet feel)
           turmeric: "#D97706",
           // Fresh green — secondary CTA accent, brighter than brand-leaf
-          fresh: "#6B8E4E"
+          fresh: "#6B8E4E",
+          // Lagoon — Mauritian lagoon teal, reserved for future use
+          lagoon: "#20B2AA",
+          // Bougainvillea — vivid Mauritian pink, used for the semi-transparent navbar
+          bougainvillea: "#880E4F"
         }
       },
       boxShadow: {

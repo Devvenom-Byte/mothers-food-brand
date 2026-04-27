@@ -7,7 +7,9 @@
 }
 
 body {
-  @apply bg-white font-body text-brand-charcoal;
+  /* bg-[#87CEEB] matches the top of the hero sky gradient so the sticky navbar
+     area behind it blends in rather than showing a white flash. */
+  @apply bg-[#87CEEB] font-body text-brand-charcoal;
 }
 
 h1,
