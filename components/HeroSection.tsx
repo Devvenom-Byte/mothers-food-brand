@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PalmSilhouettes } from "@/components/PalmSilhouettes";
 
 type HeroSectionProps = {
   headline?: string;
@@ -23,20 +24,25 @@ export function HeroSection({
   const [firstBeat, secondBeat] = headline.split("...");
 
   return (
-    // Warm gradient on the section acts as a fallback while the real image is missing.
+    // Tropical sky gradient — CSS fallback while the real hero photo is missing.
     // TODO: drop a warm family-meal photo (~1920x1080) at public/images/hero-placeholder.jpg
-    <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-br from-brand-charcoal via-[#3a2a20] to-brand-spice">
+    <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#87CEEB] via-[#F4A460] to-[#E8896A]">
       <img
         src={backgroundImage}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* Decorative powder splashes — stacked gradients give texture, burst+drift brings them alive. */}
-      <div aria-hidden="true" className="powder-turmeric animate-powder-br pointer-events-none absolute bottom-0 right-0 z-[1] h-[600px] w-[600px] blur-[70px]" />
-      <div aria-hidden="true" className="powder-green animate-powder-tl pointer-events-none absolute left-0 top-0 z-[1] h-[600px] w-[600px] blur-[70px]" />
-      {/* Warm dark overlay — z-[2] sits above the splashes to keep text legible. */}
-      <div className="absolute inset-0 z-[2] bg-[#1a0f08]/55" aria-hidden="true" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-[28%] top-[10%] z-[1] h-[120px] w-[120px] rounded-full bg-[#FFD700] shadow-[0_0_80px_40px_rgba(255,215,0,0.4)]" />
+      {/*
+        TODO (Phase 6 or later): Replace these SVG palm silhouettes with
+        either a proper hand-crafted SVG illustration or a real image asset.
+        Current shapes are functional placeholders — they work but aren't
+        the final visual quality we want for the brand.
+      */}
+      <PalmSilhouettes />
+      {/* Overlay at /40 — lighter than before so the tropical brightness shows through. */}
+      <div className="absolute inset-0 z-[2] bg-[#1a0f08]/40" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center sm:px-8">
         {/* Line break on the ellipsis turns the headline into two visual beats. */}
@@ -52,13 +58,13 @@ export function HeroSection({
         <div className="animate-fade-rise animate-delay-400 mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href={primaryCtaHref}
-            className="rounded-full bg-brand-turmeric px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#b45f05]"
+            className="rounded-full bg-brand-mango px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#D97706]"
           >
             {primaryCtaLabel}
           </Link>
           <Link
             href={secondaryCtaHref}
-            className="rounded-full bg-brand-fresh px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#7ea05d]"
+            className="rounded-full bg-brand-magenta px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#EC6DAB]"
           >
             {secondaryCtaLabel}
           </Link>
