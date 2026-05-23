@@ -1,9 +1,8 @@
 import { Button } from "@/components/Button";
 import { HeroSection } from "@/components/HeroSection";
 import { TrustStrip } from "@/components/TrustStrip";
-import { ProductCard } from "@/components/ProductCard";
+import { FeaturedProducts } from "@/components/FeaturedProducts";
 import { SectionHeading } from "@/components/SectionHeading";
-import { featuredProducts } from "@/data/products";
 
 const orderingSteps = [
   {
@@ -33,11 +32,7 @@ export default function HomePage() {
             title="Our launch menu favorites"
             description="Start with our top homemade dishes and sweets, crafted for family meals and sharing."
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <FeaturedProducts />
         </div>
       </section>
 

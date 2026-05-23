@@ -6,9 +6,24 @@ export type Product = {
   price: string;
   leadTime: string;
   category: "Savoury" | "Sweet";
+  // Optional flags — not all products need these
+  isSignature?: boolean;
+  featured?: boolean;
 };
 
 export const featuredProducts: Product[] = [
+  {
+    id: "mauritian-biryani",
+    name: "Mauritian Biryani",
+    description:
+      "A fragrant, slow-cooked biryani rooted in Mauritian tradition. Layered basmati rice, tender spiced meat, and a depth of flavour passed down through generations.",
+    category: "Savoury",
+    servingSize: "Family tray, serves 4-6",
+    price: "£__",
+    leadTime: "24 hours",
+    isSignature: true,
+    featured: true
+  },
   {
     id: "sindhi-chicken-biryani",
     name: "Sindhi Chicken Biryani",

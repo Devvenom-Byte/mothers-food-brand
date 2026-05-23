@@ -15,7 +15,7 @@ export function TrustStrip() {
         md:divide-x flips to vertical dividers side-by-side on tablet and up.
         md:divide-y-0 removes the horizontal rules once the row layout kicks in.
       */}
-      <div className="mx-auto flex max-w-6xl flex-col items-center divide-y divide-brand-cream/20 md:flex-row md:divide-x md:divide-y-0">
+      <div className="mx-auto flex max-w-6xl flex-col items-center divide-y divide-brand-cream/20 md:flex-row md:justify-center md:divide-x md:divide-y-0">
         {trustItems.map((item) => (
           <div
             key={item.label}

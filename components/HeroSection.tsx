@@ -63,13 +63,13 @@ export function HeroSection({
         <div className="animate-fade-rise animate-delay-400 mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href={primaryCtaHref}
-            className="rounded-full bg-brand-mango px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#D97706]"
+            className="rounded-full bg-brand-turmeric px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-brand-spice"
           >
             {primaryCtaLabel}
           </Link>
           <Link
             href={secondaryCtaHref}
-            className="rounded-full bg-brand-magenta px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-[#EC6DAB]"
+            className="rounded-full bg-brand-fresh px-8 py-3 font-semibold text-white transition-colors duration-300 hover:bg-brand-leaf"
           >
             {secondaryCtaLabel}
           </Link>

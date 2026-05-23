@@ -11,6 +11,13 @@ export default function ShopPage() {
           title="Launch Menu"
           description="Browse our current homemade Mauritian and Pakistani favourites."
         />
+        {/*
+          TODO (Phase 3): Implement proper shop page with:
+          - Category filtering (Cakes / Dishes)
+          - Signature dish card styling for isSignature products
+          - Individual product detail page links
+          - Price range and serves filters
+        */}
         <div className="grid gap-5 md:grid-cols-2">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />

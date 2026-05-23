@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { Product } from "@/data/products";
-import { Button } from "@/components/Button";
 
 type ProductCardProps = {
   product: Product;
@@ -29,10 +29,18 @@ export function ProductCard({ product }: ProductCardProps) {
           <dd>{product.leadTime}</dd>
         </div>
       </dl>
+      {/*
+        TODO (Phase 3): "View Product" and "Order Now" should link to
+        individual product detail pages e.g. /shop/[slug].
+        These pages don't exist yet — built in Phase 3.
+      */}
       <div className="mt-6">
-        <Button href="/shop" variant="secondary" className="w-full">
+        <Link
+          href="/shop"
+          className="inline-flex w-full items-center justify-center rounded-full bg-brand-turmeric px-8 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#b45f05]"
+        >
           View Product
-        </Button>
+        </Link>
       </div>
     </article>
   );
