@@ -1,7 +1,6 @@
-type SectionHeadingProps = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
+import type { SectionHeadingContent } from "@/lib/types";
+
+type SectionHeadingProps = SectionHeadingContent & {
   align?: "left" | "center";
 };
 

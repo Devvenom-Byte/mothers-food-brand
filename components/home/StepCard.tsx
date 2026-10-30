@@ -1,5 +1,5 @@
 import type { HowItWorksStep } from "@/data/howItWorksSteps";
-import { StepIcon } from "@/components/StepIcon";
+import { StepIcon } from "@/components/home/StepIcon";
 import { cn } from "@/lib/cn";
 
 type StepCardProps = {

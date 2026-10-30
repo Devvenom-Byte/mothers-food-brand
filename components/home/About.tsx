@@ -1,14 +1,15 @@
 import { aboutContent } from "@/data/about";
-import { AboutImage } from "@/components/AboutImage";
-import { SectionHeading } from "@/components/SectionHeading";
+import { AboutImage } from "@/components/home/AboutImage";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function About() {
   const { eyebrow, title, paragraphs, signOff, image } = aboutContent;
 
   return (
-    <section className="bg-[#fff7ec] py-16 sm:py-20">
+    <section className="bg-brand-ivory py-16 sm:py-20">
       {/* Story comes first in the DOM, so it stacks above the image on mobile. */}
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:gap-16 lg:px-8">
+      <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
         <div className="space-y-6">
           <SectionHeading eyebrow={eyebrow} title={title} />
           <div className="space-y-4 text-base leading-relaxed text-brand-charcoal/80">
@@ -24,7 +25,7 @@ export function About() {
           </p>
         </div>
         <AboutImage image={image} />
-      </div>
+      </Container>
     </section>
   );
 }

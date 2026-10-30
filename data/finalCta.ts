@@ -1,12 +1,12 @@
-export type CtaLink = { label: string; href: string };
+import type { LinkItem } from "@/lib/types";
 
 export type FinalCtaContent = {
   title: string;
   body: string;
-  primaryCta: CtaLink;
+  primaryCta: LinkItem;
   // Optional second route (WhatsApp, Instagram or phone). Renders nothing while null,
   // so the site never shows a link nobody is answering.
-  contact: CtaLink | null;
+  contact: LinkItem | null;
 };
 
 /*

@@ -1,11 +1,12 @@
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { featuredProducts } from "@/data/products";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCard } from "@/components/products/ProductCard";
+import { Container } from "@/components/ui/Container";
 
 export default function ShopPage() {
   return (
-    <main className="bg-[#fffaf4] py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
+    <main className="bg-brand-linen py-16 sm:py-20">
+      <Container className="space-y-10">
         <SectionHeading
           eyebrow="Shop"
           title="Launch Menu"
@@ -14,7 +15,7 @@ export default function ShopPage() {
         {/*
           TODO (Phase 3): Implement proper shop page with:
           - Category filtering (Cakes / Dishes)
-          - Signature dish card styling for isSignature products
+          - Render isSignature products with SignatureProductCard
           - Individual product detail page links
           - Price range and serves filters
         */}
@@ -23,7 +24,7 @@ export default function ShopPage() {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
-      </div>
+      </Container>
     </main>
   );
 }

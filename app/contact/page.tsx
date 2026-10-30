@@ -1,9 +1,10 @@
-import { SectionHeading } from "@/components/SectionHeading";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default function ContactPage() {
   return (
-    <main className="bg-[#fffaf4] py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 sm:px-6 lg:px-8">
+    <main className="bg-brand-linen py-16 sm:py-20">
+      <Container width="narrow" className="space-y-6">
         <SectionHeading
           eyebrow="Contact"
           title="Need help with an order?"
@@ -14,7 +15,7 @@ export default function ContactPage() {
             Add your preferred contact details here (phone, WhatsApp, and email) once ready.
           </p>
         </div>
-      </div>
+      </Container>
     </main>
   );
 }

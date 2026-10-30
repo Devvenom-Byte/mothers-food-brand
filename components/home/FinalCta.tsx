@@ -1,5 +1,6 @@
 import { finalCta } from "@/data/finalCta";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 
 export function FinalCta() {
   const { title, body, primaryCta, contact } = finalCta;
@@ -10,7 +11,7 @@ export function FinalCta() {
     // Same sky-to-coral gradient as the hero, so the page opens and closes on one scene.
     // Charcoal text, because white fails contrast on these light tones.
     <section className="bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral py-16 sm:py-20">
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
+      <Container width="text" className="flex flex-col items-center gap-6 text-center">
         <h2 className="font-heading text-3xl text-brand-charcoal sm:text-4xl">{title}</h2>
         <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
           {body}
@@ -20,7 +21,8 @@ export function FinalCta() {
         <Button
           href={primaryCta.href}
           variant="accent"
-          className="px-8 text-base ring-2 ring-brand-charcoal focus-visible:outline-offset-4"
+          size="lg"
+          className="ring-2 ring-brand-charcoal focus-visible:outline-offset-4"
         >
           {primaryCta.label}
         </Button>
@@ -36,7 +38,7 @@ export function FinalCta() {
             {isExternal && <span className="sr-only"> (opens in new tab)</span>}
           </a>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

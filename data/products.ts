@@ -1,3 +1,5 @@
+import type { SectionHeadingContent } from "@/lib/types";
+
 export type Product = {
   id: string;
   name: string;
@@ -6,9 +8,15 @@ export type Product = {
   price: string;
   leadTime: string;
   category: "Savoury" | "Sweet";
-  // Optional flags — not all products need these
+  // Signature dishes get the full-width highlight card.
   isSignature?: boolean;
-  featured?: boolean;
+};
+
+export const featuredProductsHeading: SectionHeadingContent = {
+  eyebrow: "Featured Products",
+  title: "Our launch menu favourites",
+  description:
+    "Start with our top homemade dishes and sweets, crafted for family meals and sharing."
 };
 
 export const featuredProducts: Product[] = [
@@ -21,8 +29,7 @@ export const featuredProducts: Product[] = [
     servingSize: "Family tray, serves 4-6",
     price: "£__",
     leadTime: "24 hours",
-    isSignature: true,
-    featured: true
+    isSignature: true
   },
   {
     id: "sindhi-chicken-biryani",

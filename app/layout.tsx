@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Manrope, Playfair_Display } from "next/font/google";
 import "@/app/globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { siteName } from "@/data/site";
 
 const headingFont = Playfair_Display({
   subsets: ["latin"],
@@ -20,8 +21,8 @@ const bodyFont = Manrope({
 export const metadata: Metadata = {
   // Pages set a short title ("About") and the template appends the brand.
   title: {
-    default: "Homemade Mauritian & Pakistani Food | Mother's Food Brand",
-    template: "%s | Mother's Food Brand"
+    default: `Homemade Mauritian & Pakistani Food | ${siteName}`,
+    template: `%s | ${siteName}`
   },
   description:
     "Homemade Mauritian and Pakistani dishes and cakes, cooked fresh to order for collection or delivery."

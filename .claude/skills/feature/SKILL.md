@@ -38,7 +38,7 @@ Run `npm run check` and fix everything it reports. Review `git diff` yourself be
 - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
 - `content-seo` — a short final check if copy changed
 
-Tell each reviewer which files changed and what the others are checking, so they don't overlap. Fix every finding that's valid. If a finding is a design or brand choice, add it to the owner decisions instead of fixing it. Re-run `npm run check`.
+Tell each reviewer which files changed and what the others are checking, so they don't overlap. Fix every finding that's valid. If a finding is a design or brand choice, add it to the owner decisions instead of fixing it. Then run `/simplify` on the changed code to catch duplication and needless complexity, and re-run `npm run check`.
 
 ## 5. Report
 

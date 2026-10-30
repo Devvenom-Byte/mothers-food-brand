@@ -1,3 +1,5 @@
+import type { SectionHeadingContent } from "@/lib/types";
+
 export type HowItWorksStep = {
   number: number;
   title: string;
@@ -5,7 +7,7 @@ export type HowItWorksStep = {
   icon: "bag" | "calendar" | "pin";
 };
 
-export const howItWorksHeading = {
+export const howItWorksHeading: SectionHeadingContent = {
   eyebrow: "How It Works",
   title: "Order in three simple steps",
   description:

@@ -1,15 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { headerCta, navLinks, siteName } from "@/data/site";
 import { cn } from "@/lib/cn";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
-];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,12 +25,12 @@ export function Navbar() {
 
   return (
     <header className={cn("sticky top-0 z-20 transition-colors duration-300", bgClass)}>
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <Container className="flex items-center justify-between py-3">
         <Link href="/" className="text-lg font-semibold tracking-tight text-white">
-          Mother&apos;s Food Brand
+          {siteName}
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -45,17 +40,16 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-        {/* White focus ring — the default charcoal ring is invisible on this dark header. */}
+        {/* Outlined over the hero, filled once scrolled. White focus ring — the default
+            charcoal ring is invisible on this dark header. */}
         <Button
-          href="/shop"
-          className={cn(
-            "hidden focus-visible:outline-white sm:inline-flex",
-            !scrolled && "border border-white bg-transparent text-white hover:bg-white/10"
-          )}
+          href={headerCta.href}
+          variant={scrolled ? "primary" : "outline-light"}
+          className="hidden focus-visible:outline-white sm:inline-flex"
         >
-          Order Now
+          {headerCta.label}
         </Button>
-      </div>
+      </Container>
     </header>
   );
 }

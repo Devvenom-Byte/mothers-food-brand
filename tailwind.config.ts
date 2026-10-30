@@ -26,12 +26,16 @@ const config: Config = {
           fresh: "#4D7A35",
           // Lagoon — Mauritian lagoon teal, reserved for future use
           lagoon: "#20B2AA",
-          // Bougainvillea — vivid Mauritian pink, used for the semi-transparent navbar
+          // Bougainvillea — deep Mauritian pink, reserved for future use
           bougainvillea: "#880E4F",
           // Tropical sky gradient stops — hero background and soft section washes
           sky: "#87CEEB",
           sunset: "#F4A460",
-          coral: "#E8896A"
+          coral: "#E8896A",
+          // Warm off-white section backgrounds and highlight card fill
+          linen: "#fffaf4",
+          ivory: "#fff7ec",
+          saffron: "#FDF0DC"
         }
       },
       boxShadow: {

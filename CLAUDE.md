@@ -32,8 +32,21 @@ Never without explicit approval: `git push`, deleting files the owner created, i
 
 ### Architecture
 
-- `app/` pages (App Router) · `components/` reusable UI · `data/` all content and product data · `lib/` helpers · `public/` static assets
+```
+app/                  routes (App Router) — pages compose sections, no markup-heavy content
+components/
+  ui/                 generic building blocks: Button (variants, sizes), Container, Pill, SectionHeading
+  layout/             site chrome: Navbar, Footer
+  home/               homepage sections and their sub-parts
+  products/           product cards and details — reused by shop pages
+data/                 all content: site.ts (name, nav — client-safe, keep small), footer.ts, one file per section, products.ts
+lib/                  helpers (cn) and shared types (LinkItem)
+public/               static assets
+```
+
+- New feature areas get their own folder (`components/shop/`, `components/cart/`); only truly generic pieces go in `ui/`
 - Never hardcode content in components — it lives in `/data` and is passed in or imported
+- Buttons and button-like links use `<Button variant="…">`; add a variant rather than hand-rolling classes
 - One job per component; if one passes ~80 lines, split it
 - Anything used twice becomes a component
 - Server Components by default; add `"use client"` only for hooks or browser APIs
@@ -75,7 +88,7 @@ Never without explicit approval: `git push`, deleting files the owner created, i
 
 ### Brand tokens
 
-`turmeric` #B45309 (primary CTA fills with white text — 5:1; use `spice` for small text on cream) · `fresh` #4D7A35 (secondary CTA fills with white text — 4.9:1) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `lagoon` (reserved)
+`turmeric` #B45309 (primary CTA fills with white text — 5:1; use `spice` for small text on cream) · `fresh` #4D7A35 (secondary CTA fills with white text — 5.1:1) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card) · `lagoon` / `bougainvillea` (reserved)
 
 ## Project phases
 
@@ -103,6 +116,12 @@ The owner can also say "show me" at any time for an unscheduled look.
 
 ## Known follow-ups
 
-- Hero background photo and real palm artwork (Phase 6 TODOs in `HeroSection.tsx`)
-- Unused powder-splash CSS in `globals.css` can be removed
-- Product links go to `/shop` until product detail pages exist (Phase 3)
+- Owner facts and photos: TODOs in `data/about.ts`, `data/hero.ts`, `data/finalCta.ts`
+- Real palm artwork (Phase 6 TODO in `components/home/HeroSection.tsx`)
+- Phase 3 groundwork:
+  - Product links go to `/shop` until product detail pages exist
+  - Rename `featuredProducts` to `products` (the shop lists all of them); add a `featured` flag if the homepage needs a subset
+  - Extract a shared `ProductGrid` when the shop page is rebuilt (grid markup is duplicated in shop and FeaturedProducts)
+  - Two-tone Button focus ring that works on any background, replacing the `focus-visible:outline-white` overrides
+  - Align hero `?category=cakes|dishes` links with `Product.category` ("Savoury" | "Sweet")
+  - Move shop, about and contact page headings into `/data` when those pages are built

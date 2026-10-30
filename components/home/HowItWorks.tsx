@@ -1,6 +1,7 @@
 import { howItWorksHeading, howItWorksSteps } from "@/data/howItWorksSteps";
-import { SectionHeading } from "@/components/SectionHeading";
-import { StepCard } from "@/components/StepCard";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StepCard } from "@/components/home/StepCard";
 
 // Staggered entrance — index maps to step position; extra steps fall back to no delay.
 const animationClasses = [
@@ -18,7 +19,7 @@ export function HowItWorks() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-sky/30 via-brand-sunset/20 to-brand-coral/30"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <Container className="relative space-y-12">
         <SectionHeading align="center" {...howItWorksHeading} />
 
         {/* An ordered list, because the steps are a sequence. */}
@@ -32,7 +33,7 @@ export function HowItWorks() {
             />
           ))}
         </ol>
-      </div>
+      </Container>
     </section>
   );
 }

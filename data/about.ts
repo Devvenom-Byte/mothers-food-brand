@@ -1,6 +1,6 @@
-export type AboutContent = {
-  eyebrow: string;
-  title: string;
+import type { SectionHeadingContent } from "@/lib/types";
+
+export type AboutContent = SectionHeadingContent & {
   paragraphs: string[];
   signOff: { name: string; role: string };
   // null until a real photo exists (a branded placeholder renders instead).
