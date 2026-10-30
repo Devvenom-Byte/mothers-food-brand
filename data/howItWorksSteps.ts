@@ -1,0 +1,37 @@
+export type HowItWorksStep = {
+  number: number;
+  title: string;
+  description: string;
+  icon: "bag" | "calendar" | "pin";
+};
+
+export const howItWorksHeading = {
+  eyebrow: "How It Works",
+  title: "Order in three simple steps",
+  description:
+    "Fresh homemade food, made to order and delivered or collected at a time that suits you."
+};
+
+export const howItWorksSteps: HowItWorksStep[] = [
+  {
+    number: 1,
+    icon: "bag",
+    title: "Choose your item",
+    description:
+      "Browse our homemade Mauritian and Pakistani dishes and sweets. Pick whatever you'd like for your family or occasion."
+  },
+  {
+    number: 2,
+    icon: "calendar",
+    title: "Pick a date",
+    description:
+      "Select your preferred collection or delivery date. We prepare everything fresh to order, so we ask for at least 24 hours notice."
+  },
+  {
+    number: 3,
+    icon: "pin",
+    title: "Pickup or delivery",
+    description:
+      "Collect at a convenient time or have it delivered to your door. Your food arrives fresh, packed, and ready to enjoy."
+  }
+];

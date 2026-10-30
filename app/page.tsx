@@ -2,22 +2,8 @@ import { Button } from "@/components/Button";
 import { HeroSection } from "@/components/HeroSection";
 import { TrustStrip } from "@/components/TrustStrip";
 import { FeaturedProducts } from "@/components/FeaturedProducts";
+import { HowItWorks } from "@/components/HowItWorks";
 import { SectionHeading } from "@/components/SectionHeading";
-
-const orderingSteps = [
-  {
-    title: "Choose your favorites",
-    description: "Pick your dishes and desserts from our curated launch menu."
-  },
-  {
-    title: "Select your date",
-    description: "Choose your preferred date and we prepare everything fresh."
-  },
-  {
-    title: "Enjoy and share",
-    description: "Collect or receive your order and serve comfort food at home."
-  }
-];
 
 export default function HomePage() {
   return (
@@ -36,32 +22,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="How It Works"
-            title="Simple ordering in three steps"
-          />
-          <div className="grid gap-5 md:grid-cols-3">
-            {orderingSteps.map((step, index) => (
-              <article
-                key={step.title}
-                className="rounded-2xl border border-brand-sand bg-brand-cream p-6"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-spice">
-                  Step {index + 1}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold text-brand-charcoal">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">
-                  {step.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HowItWorks />
 
       <section className="bg-[#fff7ec] py-16 sm:py-20">
         <div className="mx-auto w-full max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
@@ -79,9 +40,14 @@ export default function HomePage() {
             Ready to order for your next meal or celebration?
           </h2>
           <p className="max-w-2xl text-base text-white/80">
-            Explore the launch menu and place your order. We will prepare everything fresh for your selected date.
+            Explore the launch menu and place your order. We will prepare everything fresh for your
+            selected date.
           </p>
-          <Button href="/shop" variant="secondary" className="border-brand-cream text-brand-cream hover:bg-brand-cream hover:text-brand-charcoal">
+          <Button
+            href="/shop"
+            variant="secondary"
+            className="border-brand-cream text-brand-cream hover:bg-brand-cream hover:text-brand-charcoal"
+          >
             Start Your Order
           </Button>
         </div>

@@ -26,14 +26,17 @@ export function HeroSection({
   return (
     // Tropical sky gradient — CSS fallback while the real hero photo is missing.
     // TODO: drop a warm family-meal photo (~1920x1080) at public/images/hero-placeholder.jpg
-    <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#87CEEB] via-[#F4A460] to-[#E8896A]">
+    <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral">
       <img
         src={backgroundImage}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute right-[28%] top-[10%] z-[1] h-[120px] w-[120px] rounded-full bg-[#FFD700] shadow-[0_0_80px_40px_rgba(255,215,0,0.4)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[28%] top-[10%] z-[1] h-[120px] w-[120px] rounded-full bg-[#FFD700] shadow-[0_0_80px_40px_rgba(255,215,0,0.4)]"
+      />
       {/*
         TODO (Phase 6 or later): Replace these SVG palm silhouettes with
         either a proper hand-crafted SVG illustration or a real image asset.
@@ -53,7 +56,13 @@ export function HeroSection({
         {/* Line break on the ellipsis turns the headline into two visual beats. */}
         <h1 className="animate-fade-rise font-heading text-4xl leading-tight tracking-tight text-brand-cream sm:text-5xl md:text-6xl lg:text-7xl">
           {firstBeat}
-          {secondBeat !== undefined && (<><span aria-hidden="true">…</span><br />{secondBeat}</>)}
+          {secondBeat !== undefined && (
+            <>
+              <span aria-hidden="true">…</span>
+              <br />
+              {secondBeat}
+            </>
+          )}
         </h1>
 
         <p className="animate-fade-rise animate-delay-200 mt-6 max-w-2xl font-body text-base text-brand-cream/80 sm:text-lg md:text-xl">

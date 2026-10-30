@@ -7,9 +7,9 @@
 }
 
 body {
-  /* bg-[#87CEEB] matches the top of the hero sky gradient so the sticky navbar
+  /* bg-brand-sky matches the top of the hero sky gradient so the sticky navbar
      area behind it blends in rather than showing a white flash. */
-  @apply bg-[#87CEEB] font-body text-brand-charcoal;
+  @apply bg-brand-sky font-body text-brand-charcoal;
 }
 
 h1,
@@ -80,13 +80,21 @@ h4 {
 /* Gentle drift outward, away from centre. `alternate` reverses each cycle so
    the splashes breathe apart and back rather than snapping to a start point. */
 @keyframes powderDriftTopLeft {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(-14px, -10px) scale(1.06); }
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-14px, -10px) scale(1.06);
+  }
 }
 
 @keyframes powderDriftBottomRight {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(14px, 10px) scale(1.06); }
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(14px, 10px) scale(1.06);
+  }
 }
 
 /* Chain both animations: burst first (1.2s), then drift forever with a delay
@@ -101,4 +109,14 @@ h4 {
   animation:
     powderBurst 1.2s ease-out both,
     powderDriftBottomRight 14s ease-in-out 1.2s infinite alternate;
+}
+
+/* Respect the OS "reduce motion" setting — content appears instantly instead
+   of animating in, and decorative loops stop. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-powder-tl,
+  .animate-powder-br {
+    animation: none;
+  }
 }
