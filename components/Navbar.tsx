@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { cn } from "@/lib/cn";
 
 const links = [
   { href: "/", label: "Home" },
@@ -28,7 +29,7 @@ export function Navbar() {
     : "bg-gradient-to-b from-black/50 to-transparent";
 
   return (
-    <header className={`sticky top-0 z-20 transition-colors duration-300 ${bgClass}`}>
+    <header className={cn("sticky top-0 z-20 transition-colors duration-300", bgClass)}>
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="text-lg font-semibold tracking-tight text-white">
           Mother&apos;s Food Brand
@@ -44,9 +45,13 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
+        {/* White focus ring — the default charcoal ring is invisible on this dark header. */}
         <Button
           href="/shop"
-          className={`hidden sm:inline-flex ${!scrolled ? "border border-white bg-transparent text-white hover:bg-white/10" : ""}`}
+          className={cn(
+            "hidden focus-visible:outline-white sm:inline-flex",
+            !scrolled && "border border-white bg-transparent text-white hover:bg-white/10"
+          )}
         >
           Order Now
         </Button>

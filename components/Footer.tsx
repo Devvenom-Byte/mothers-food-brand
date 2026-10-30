@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-sand bg-brand-charcoal text-brand-cream">
+    <footer className="bg-brand-charcoal text-brand-cream">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8">
         <div className="space-y-3">
           <h3 className="text-base font-semibold">Mother&apos;s Food Brand</h3>

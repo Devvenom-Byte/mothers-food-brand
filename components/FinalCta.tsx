@@ -1,0 +1,42 @@
+import { finalCta } from "@/data/finalCta";
+import { Button } from "@/components/Button";
+
+export function FinalCta() {
+  const { title, body, primaryCta, contact } = finalCta;
+  // External contact links (WhatsApp, Instagram) open in a new tab; tel: links don't.
+  const isExternal = contact?.href.startsWith("http") ?? false;
+
+  return (
+    // Same sky-to-coral gradient as the hero, so the page opens and closes on one scene.
+    // Charcoal text, because white fails contrast on these light tones.
+    <section className="bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral py-16 sm:py-20">
+      <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
+        <h2 className="font-heading text-3xl text-brand-charcoal sm:text-4xl">{title}</h2>
+        <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
+          {body}
+        </p>
+        {/* Charcoal ring lifts the turmeric pill off the warm gradient (it blends in without);
+            a larger focus offset keeps the keyboard ring distinct from it. */}
+        <Button
+          href={primaryCta.href}
+          variant="accent"
+          className="px-8 text-base ring-2 ring-brand-charcoal focus-visible:outline-offset-4"
+        >
+          {primaryCta.label}
+        </Button>
+        {contact && (
+          <a
+            href={contact.href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            // Hover thickens the underline rather than changing colour, which would drop contrast.
+            className="text-sm font-semibold text-brand-charcoal underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal"
+          >
+            {contact.label}
+            {isExternal && <span className="sr-only"> (opens in new tab)</span>}
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
