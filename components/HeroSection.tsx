@@ -46,7 +46,7 @@ export function HeroSection({
       {/*
         TODO (Phase 6): Give palm trees proper green leaf canopies to add
         brightness and realism. Currently plain dark silhouettes.
-        Leaves should use brand-fresh (#6B8E4E) or a brighter tropical green.
+        Leaves should use brand-fresh or a brighter tropical green.
       */}
       <PalmSilhouettes />
       {/* Overlay at /40 — lighter than before so the tropical brightness shows through. */}

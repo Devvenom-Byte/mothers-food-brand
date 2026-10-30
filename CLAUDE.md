@@ -19,6 +19,8 @@ The owner is the lead and approver. Claude plans, builds, verifies and commits.
 
 "Carry on" means: commit the approved work, then start the next task in the current phase.
 
+Owner decides: design and brand choices (colours, layout, copy tone, imagery), new services or dependencies with visible impact, and anything that changes how the site looks or behaves for customers. Present 2–3 options with a recommendation, then wait.
+
 Never without explicit approval: `git push`, deleting files the owner created, installing third-party Claude skills or plugins, adding paid services, or changing the locked decisions below.
 
 ## Coding rules
@@ -68,7 +70,7 @@ Never without explicit approval: `git push`, deleting files the owner created, i
 
 ### Brand tokens
 
-`turmeric` #D97706 (primary CTA fills — not for small text, fails contrast on cream) · `fresh` #6B8E4E (secondary CTA) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `lagoon` (reserved)
+`turmeric` #B45309 (primary CTA fills with white text — 5:1; use `spice` for small text on cream) · `fresh` #4D7A35 (secondary CTA fills with white text — 4.9:1) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `lagoon` (reserved)
 
 ## Project phases
 

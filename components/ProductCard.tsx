@@ -35,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="mt-6">
         <Link
           href="/shop"
-          className="inline-flex w-full items-center justify-center rounded-full bg-brand-turmeric px-8 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#b45f05]"
+          className="inline-flex w-full items-center justify-center rounded-full bg-brand-turmeric px-8 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-spice"
         >
           View Product
         </Link>
