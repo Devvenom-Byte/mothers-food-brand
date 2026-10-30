@@ -1,0 +1,3 @@
+# Store and check out text files with LF endings on every OS, matching Prettier's
+# default. Stops Windows CRLF conversion warnings and line-ending-only diffs.
+* text=auto eol=lf
