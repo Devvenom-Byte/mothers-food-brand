@@ -7,6 +7,8 @@ import { Footer } from "@/components/Footer";
 
 const headingFont = Playfair_Display({
   subsets: ["latin"],
+  // Italic is loaded so the About sign-off uses the real italic, not a faked slant.
+  style: ["normal", "italic"],
   variable: "--font-heading"
 });
 
@@ -16,8 +18,13 @@ const bodyFont = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Mother's Food Brand",
-  description: "Homemade Mauritian and Pakistani comfort food, made fresh to order."
+  // Pages set a short title ("About") and the template appends the brand.
+  title: {
+    default: "Homemade Mauritian & Pakistani Food | Mother's Food Brand",
+    template: "%s | Mother's Food Brand"
+  },
+  description:
+    "Homemade Mauritian and Pakistani dishes and cakes, cooked fresh to order for collection or delivery."
 };
 
 export default function RootLayout({

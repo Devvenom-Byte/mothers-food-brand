@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import { SectionHeading } from "@/components/SectionHeading";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Meet the cook behind Mother's Food Brand: a home kitchen where Mauritian and Pakistani family recipes are cooked side by side."
+};
+
+// TODO (Phase 6): replace with the full family story once the owner provides it —
+// the homepage About section is the short version; this page should go deeper.
 
 export default function AboutPage() {
   return (

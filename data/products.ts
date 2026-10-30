@@ -37,7 +37,8 @@ export const featuredProducts: Product[] = [
   {
     id: "mixed-pakora-box",
     name: "Mixed Pakora Box",
-    description: "Aubergine, wings, and classic pakora in one crispy sharing box with bold flavor.",
+    description:
+      "Aubergine, wings, and classic pakora in one crispy sharing box with bold flavour.",
     servingSize: "Sharing box, serves 3-4",
     price: "£__",
     leadTime: "12-24 hours",
@@ -55,7 +56,7 @@ export const featuredProducts: Product[] = [
   {
     id: "chocolate-brownie-box",
     name: "Chocolate Brownie Box",
-    description: "Fudgy homemade brownies with deep cocoa flavor and a soft, rich center.",
+    description: "Fudgy homemade brownies with deep cocoa flavour and a soft, rich centre.",
     servingSize: "Box of 6 pieces",
     price: "£__",
     leadTime: "24 hours",
