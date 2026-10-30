@@ -1,0 +1,49 @@
+---
+name: feature
+description: Run the full team pipeline for one feature — brief, owner decisions, build, verify, review, report. Use when the owner names a feature or section to build (e.g. "/feature about section").
+---
+
+# Feature pipeline
+
+The owner leads and approves. You (the lead engineer) run the team and build. Subagents don't talk to each other directly: you hand each one the context it needs, including other agents' findings, and merge their output.
+
+## 1. Brief (parallel)
+
+Launch at the same time:
+- `product-strategist` — the goal, plus relevant files and the current phase
+- `content-seo` — only if the feature has customer-facing text or metadata
+
+Merge the two into **one** message for the owner:
+- the recommendation and acceptance criteria, in 3–5 lines
+- owner decisions as labelled options (A/B/C), recommended option first, with a short reason each
+- any business or legal flags
+- copy placeholders that need real facts
+
+**Stop and wait for the owner's choices.** Skip this stage only for small fixes with no design or copy impact.
+
+## 2. Build
+
+Implement to the acceptance criteria, following CLAUDE.md. Content goes in `/data`, components stay small, and nothing is invented about the business.
+
+## 3. Verify
+
+Run `npm run check` and fix everything it reports. Review `git diff` yourself before moving on.
+
+## 4. Review (parallel)
+
+- `code-reviewer` — always
+- `design-reviewer` — any visible change
+- `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
+- `content-seo` — a short final check if copy changed
+
+Tell each reviewer which files changed and what the others are checking, so they don't overlap. Fix every finding that's valid. If a finding is a design or brand choice, add it to the owner decisions instead of fixing it. Re-run `npm run check`.
+
+## 5. Report
+
+Keep it short:
+- what was built
+- what review found and fixed
+- open owner decisions
+- the proposed commit message
+
+Wait for "approve" before committing. "Carry on" means commit, then start the next feature in the phase.

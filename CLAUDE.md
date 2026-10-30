@@ -7,15 +7,20 @@ Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.
 
 The owner is the lead and approver. Claude plans, builds, verifies and commits.
 
-1. **Plan** — for each task, post a short plan (files to create or change, approach, open questions). Small, obvious fixes skip straight to building.
-2. **Build** — implement the plan following the rules below. Don't stop to ask about choices that have a sensible default; decide, and mention it in the summary.
-3. **Verify** — run `npm run check` (typecheck, lint, format check, production build). Fix everything it reports.
-4. **Review** — for features, run the reviewers in parallel and fix what they find:
+Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/feature <goal>`):
+
+1. **Brief** — `product-strategist` (and `content-seo` for customer-facing text) in parallel. Merge into one message of owner decisions, then wait. Small fixes with no design or copy impact skip this step.
+2. **Build** — implement to the acceptance criteria, following the rules below. Technical choices with a sensible default: decide, and mention them in the report.
+3. **Verify** — run `npm run check` (typecheck, lint, format check, production build), fix everything, then review `git diff`.
+4. **Review** — reviewers in parallel; fix valid findings and re-run checks:
    - `code-reviewer` — every feature
    - `design-reviewer` — any visible UI change
-   - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars
-5. **Report** — a short summary: what changed, decisions made, anything that needs the owner's call.
+   - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
+   - `content-seo` — final pass when copy changed
+5. **Report** — what was built, what review fixed, open owner decisions, proposed commit message.
 6. **Commit** — only after the owner approves ("approve", "yes", "carry on"). One commit per feature, lowercase imperative message (e.g. "add about section").
+
+The team lives in `.claude/agents/`. Subagents don't talk to each other directly; the lead (Claude) passes context and findings between them.
 
 "Carry on" means: commit the approved work, then start the next task in the current phase.
 
