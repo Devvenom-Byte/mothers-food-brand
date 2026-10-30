@@ -87,6 +87,20 @@ Never without explicit approval: `git push`, deleting files the owner created, i
 - Phase 6: Admin + improvements
 - Phase 7: Mobile app
 
+## Review milestones
+
+At each milestone, stop all feature work. Start the dev server (`npm run dev`), give the owner the local URL, and capture desktop (1440px) and mobile (390px) screenshots if a browser tool is available. Post a short checklist of what to look at, and wait for sign-off. The owner's feedback becomes the next tasks.
+
+- **M1 — Homepage complete** (Phase 2, after Final CTA): full walkthrough, desktop and mobile
+- **M2 — Shop listing** (Phase 3): menu page, categories, filters
+- **M3 — Product pages** (Phase 3): product detail with allergens, before the cart is wired
+- **M4 — Cart** (Phase 4): add, edit and remove items, order summary
+- **M5 — Checkout** (Phase 4): full test order in payment test mode
+- **M6 — Preview deployment** (Phase 5): live preview URL on a real phone, before public launch
+- **M7 — Admin** (Phase 6): order management walkthrough
+
+The owner can also say "show me" at any time for an unscheduled look.
+
 ## Known follow-ups
 
 - Hero background photo and real palm artwork (Phase 6 TODOs in `HeroSection.tsx`)

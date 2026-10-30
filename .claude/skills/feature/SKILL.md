@@ -10,10 +10,12 @@ The owner leads and approves. You (the lead engineer) run the team and build. Su
 ## 1. Brief (parallel)
 
 Launch at the same time:
+
 - `product-strategist` — the goal, plus relevant files and the current phase
 - `content-seo` — only if the feature has customer-facing text or metadata
 
 Merge the two into **one** message for the owner:
+
 - the recommendation and acceptance criteria, in 3–5 lines
 - owner decisions as labelled options (A/B/C), recommended option first, with a short reason each
 - any business or legal flags
@@ -41,9 +43,14 @@ Tell each reviewer which files changed and what the others are checking, so they
 ## 5. Report
 
 Keep it short:
+
 - what was built
 - what review found and fixed
 - open owner decisions
 - the proposed commit message
 
 Wait for "approve" before committing. "Carry on" means commit, then start the next feature in the phase.
+
+## 6. Milestone check
+
+If this feature completes a review milestone (see "Review milestones" in CLAUDE.md), then after committing, run the milestone review: start the dev server, give the URL, take screenshots, post the checklist. Don't start the next feature until the owner signs off.
