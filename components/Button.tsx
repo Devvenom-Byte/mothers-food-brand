@@ -7,6 +7,8 @@ type ButtonProps = {
   children: ReactNode;
   variant?: "primary" | "secondary";
   className?: string;
+  // Defaults to "button" so it never submits a form by accident.
+  type?: "button" | "submit" | "reset";
 };
 
 const baseStyles =
@@ -23,7 +25,8 @@ export function Button({
   href,
   children,
   variant = "primary",
-  className
+  className,
+  type = "button"
 }: ButtonProps) {
   const styles = cn(baseStyles, variantStyles[variant], className);
 
@@ -35,5 +38,9 @@ export function Button({
     );
   }
 
-  return <button className={styles}>{children}</button>;
+  return (
+    <button type={type} className={styles}>
+      {children}
+    </button>
+  );
 }

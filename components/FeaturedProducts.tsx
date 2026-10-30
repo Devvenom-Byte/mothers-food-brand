@@ -11,7 +11,7 @@ export function FeaturedProducts() {
       {signature.map((product) => (
         <article
           key={product.id}
-          className="flex flex-col gap-8 rounded-2xl border border-brand-sand bg-[#FDF0DC] p-8 border-l-4 border-l-brand-turmeric shadow-soft md:flex-row"
+          className="flex flex-col gap-8 rounded-2xl border border-l-4 border-brand-sand border-l-brand-turmeric bg-[#FDF0DC] p-8 shadow-soft md:flex-row"
         >
           <div className="flex flex-1 flex-col">
             <div className="mb-4 flex items-center gap-3">

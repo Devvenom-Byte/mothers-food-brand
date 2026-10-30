@@ -12,9 +12,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.category}
       </div>
       <h3 className="text-xl font-semibold text-brand-charcoal">{product.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">
-        {product.description}
-      </p>
+      <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">{product.description}</p>
       <dl className="mt-5 space-y-2 text-sm text-brand-charcoal/85">
         <div className="flex justify-between gap-4">
           <dt className="font-medium">Serves</dt>

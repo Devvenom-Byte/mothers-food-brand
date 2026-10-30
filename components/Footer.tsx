@@ -5,10 +5,9 @@ export function Footer() {
     <footer className="border-t border-brand-sand bg-brand-charcoal text-brand-cream">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8">
         <div className="space-y-3">
-          <h3 className="text-base font-semibold">Mother's Food Brand</h3>
+          <h3 className="text-base font-semibold">Mother&apos;s Food Brand</h3>
           <p className="text-sm text-brand-cream/80">
-            Homemade Mauritian and Pakistani comfort food for family tables and
-            celebrations.
+            Homemade Mauritian and Pakistani comfort food for family tables and celebrations.
           </p>
         </div>
         <div className="space-y-3">
@@ -34,8 +33,7 @@ export function Footer() {
         <div className="space-y-3">
           <h3 className="text-base font-semibold">Ordering</h3>
           <p className="text-sm text-brand-cream/80">
-            Made to order. Pickup and local delivery windows confirmed after
-            checkout.
+            Made to order. Pickup and local delivery windows confirmed after checkout.
           </p>
         </div>
       </div>

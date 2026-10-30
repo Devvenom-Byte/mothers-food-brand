@@ -23,7 +23,9 @@ export function Navbar() {
 
   // Transparent state uses a subtle dark gradient scrim so white text stays legible
   // against the bright hero sky — fully transparent would make links invisible.
-  const bgClass = scrolled ? "bg-brand-charcoal/90 backdrop-blur-sm border-b border-white/10" : "bg-gradient-to-b from-black/50 to-transparent";
+  const bgClass = scrolled
+    ? "bg-brand-charcoal/90 backdrop-blur-sm border-b border-white/10"
+    : "bg-gradient-to-b from-black/50 to-transparent";
 
   return (
     <header className={`sticky top-0 z-20 transition-colors duration-300 ${bgClass}`}>

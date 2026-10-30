@@ -42,14 +42,22 @@ export function PalmSilhouettes() {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-0 left-0 right-0 z-[1] flex justify-between"
     >
-      <svg viewBox="0 0 220 520" className="h-[50vh] w-auto" fill="#1a0f08" xmlns="http://www.w3.org/2000/svg">
+      <svg
+        viewBox="0 0 220 520"
+        className="h-[50vh] w-auto"
+        fill="#1a0f08"
+        xmlns="http://www.w3.org/2000/svg"
+      >
         {palmPaths}
       </svg>
       {/* Right cluster — same paths mirrored horizontally so the palms lean the other way. */}
-      <svg viewBox="0 0 220 520" className="h-[50vh] w-auto" fill="#1a0f08" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(220 0) scale(-1 1)">
-          {palmPaths}
-        </g>
+      <svg
+        viewBox="0 0 220 520"
+        className="h-[50vh] w-auto"
+        fill="#1a0f08"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g transform="translate(220 0) scale(-1 1)">{palmPaths}</g>
       </svg>
     </div>
   );
