@@ -3,6 +3,7 @@
 
 # next.js
 /.next
+/.next-dev
 /out
 
 # production
@@ -23,6 +24,7 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
+next-env.d.ts
 
 # test output
 /test-results

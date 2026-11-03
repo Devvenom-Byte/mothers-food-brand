@@ -144,7 +144,7 @@ The owner can also say "show me" at any time for an unscheduled look.
 ## Known follow-ups
 
 - Owner facts and photos: TODOs in `data/about.ts`, `data/hero.ts`, `data/finalCta.ts`
-- Real palm artwork (Phase 6 TODO in `components/home/HeroSection.tsx`)
+- Stock images: every file in `public/images` is listed in `data/imageCredits.ts` (free Unsplash License only, never Unsplash+); a unit test enforces it
 - Phase 3 groundwork:
   - Product links go to `/shop` until product detail pages exist
   - Rename `featuredProducts` to `products` (the shop lists all of them); add a `featured` flag if the homepage needs a subset

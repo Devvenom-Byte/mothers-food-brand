@@ -38,7 +38,7 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
 
   return (
     <div className="md:hidden">
-      {/* Soft dark backing keeps the white icon visible over the bright hero sky. */}
+      {/* Soft dark backing keeps the white icon visible over any page top. */}
       <button
         ref={toggleRef}
         type="button"

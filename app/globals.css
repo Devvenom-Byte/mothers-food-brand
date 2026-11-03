@@ -7,8 +7,8 @@
 }
 
 body {
-  /* bg-brand-sky matches the top of the hero sky gradient so the sticky navbar
-     area behind it blends in rather than showing a white flash. */
+  /* Shows behind the sticky header on pages without a hero, and in the overscroll
+     bounce at the top of the page. (The homepage hero runs under the header instead.) */
   @apply bg-brand-sky font-body text-brand-charcoal;
 }
 

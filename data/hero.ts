@@ -10,7 +10,7 @@ export type HeroContent = {
   subtext: string;
   primaryCta: CategoryCta;
   secondaryCta: CategoryCta;
-  // null until a real photo exists — the sky gradient and palms show instead.
+  // A photo in public/images, or null for the drawn sunset (sun and palm silhouettes).
   backgroundImage: string | null;
 };
 
@@ -21,7 +21,7 @@ export const heroContent: HeroContent = {
   // Slugs match productCategories in data/products.ts.
   primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet", category: "Sweet" },
   secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury", category: "Savoury" },
-  // TODO (owner): add a warm family-meal photo (~1920x1080) to public/images/
-  // and set its path here, e.g. "/images/hero.jpg".
-  backgroundImage: null
+  // Sunset through palm fronds (owner's pick, 2026-11-03). Credited in data/imageCredits.ts.
+  // TODO (owner): longer term, a photo of Mum's own cooking could replace this.
+  backgroundImage: "/images/hero-sunset-palms.jpg"
 };

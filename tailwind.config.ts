@@ -8,6 +8,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Height of the sticky header. The hero pulls itself up by this much so its photo
+      // runs underneath the transparent header.
+      spacing: {
+        header: "4.25rem"
+      },
       fontFamily: {
         heading: ["var(--font-heading)", "serif"],
         body: ["var(--font-body)", "sans-serif"]
