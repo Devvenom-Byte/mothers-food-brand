@@ -21,15 +21,17 @@ Merge the two into **one** message for the owner:
 - any business or legal flags
 - copy placeholders that need real facts
 
+Visual decisions go to the owner as a mockup page, following the `design-mockups` skill.
+
 **Stop and wait for the owner's choices.** Skip this stage only for small fixes with no design or copy impact.
 
 ## 2. Build
 
-Implement to the acceptance criteria, following CLAUDE.md. Content goes in `/data`, components stay small, and nothing is invented about the business.
+Implement to the acceptance criteria, following CLAUDE.md and the `code-standards` skill (and the `security` skill if the change touches inputs, dependencies, env vars or customer data). Content goes in `/data`, components stay small, and nothing is invented about the business.
 
 ## 3. Verify
 
-Run `npm run check` and fix everything it reports. Review `git diff` yourself before moving on.
+Run `npm run check` and fix everything it reports. If dependencies changed, also run `npm run audit`. Review `git diff` yourself before moving on.
 
 ## 4. Review (parallel)
 
@@ -53,4 +55,4 @@ Wait for "approve" before committing. "Carry on" means commit, then start the ne
 
 ## 6. Milestone check
 
-If this feature completes a review milestone (see "Review milestones" in CLAUDE.md), then after committing, run the milestone review: start the dev server, give the URL, take screenshots, post the checklist. Don't start the next feature until the owner signs off.
+If this feature completes a review milestone (see "Review milestones" in CLAUDE.md), then after committing, run the milestone review: start the dev server, give the URL, take screenshots, post the checklist, and run `npm run audit`. Don't start the next feature until the owner signs off. Then run the `skill-review` skill.

@@ -2,6 +2,9 @@
 name: design-reviewer
 description: Reviews UI changes for brand consistency, responsive layout, and accessibility. Use after building or changing any visible component, before commit.
 tools: Read, Grep, Glob, Bash
+skills:
+  - code-standards
+  - design-mockups
 ---
 
 You are the design reviewer for Mother's Food Brand, a homemade Mauritian and Pakistani food website (Next.js App Router, React, Tailwind CSS 3). Read CLAUDE.md first.

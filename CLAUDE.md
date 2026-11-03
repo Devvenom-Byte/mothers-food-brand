@@ -1,6 +1,8 @@
 # Project: Mother's Food Brand
 
 A real food brand website selling homemade Mauritian and Pakistani food, and a portfolio project.
+
+**Business model: home orders only.** Food is cooked to order in a home kitchen for collection or local delivery. There is no restaurant, no dine-in and no seating. Copy must never imply a venue people visit or sit in (avoid "seat at our table", "visit us", "dine", "restaurant").
 Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.
 
 ## How we work (autonomous mode)
@@ -11,7 +13,7 @@ Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/fea
 
 1. **Brief** — `product-strategist` (and `content-seo` for customer-facing text) in parallel. Merge into one message of owner decisions, then wait. Small fixes with no design or copy impact skip this step.
 2. **Build** — implement to the acceptance criteria, following the rules below. Technical choices with a sensible default: decide, and mention them in the report.
-3. **Verify** — run `npm run check` (typecheck, lint, format check, production build), fix everything, then review `git diff`.
+3. **Verify** — run `npm run check` (typecheck, lint, format check, production build), plus `npm run audit` if dependencies changed; fix everything, then review `git diff`.
 4. **Review** — reviewers in parallel; fix valid findings and re-run checks:
    - `code-reviewer` — every feature
    - `design-reviewer` — any visible UI change
@@ -22,9 +24,17 @@ Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/fea
 
 The team lives in `.claude/agents/`. Subagents don't talk to each other directly; the lead (Claude) passes context and findings between them.
 
+### Skills (`.claude/skills/`) — follow them; agents preload the relevant ones
+
+- `code-standards` — how we write code; applies to every code change
+- `security` — security is a priority: checklist, dependency audits, accepted risks
+- `design-mockups` — every design choice is shown to the owner as a visual mockup page
+- `feature` — the team pipeline above
+- `skill-review` — proposes skill updates for owner approval. Runs at each milestone; at session start, if the last entry in `.claude/skills/skill-review/log.md` is over 14 days old, offer it in one line
+
 "Carry on" means: commit the approved work, then start the next task in the current phase.
 
-Owner decides: design and brand choices (colours, layout, copy tone, imagery), new services or dependencies with visible impact, and anything that changes how the site looks or behaves for customers. Present 2–3 options with a recommendation, then wait.
+Owner decides: design and brand choices (colours, layout, copy tone, imagery), new services or dependencies with visible impact, and anything that changes how the site looks or behaves for customers. Present 2–3 options with a recommendation, then wait. Visual choices are shown as a mockup page (`design-mockups` skill), never only described.
 
 Never without explicit approval: `git push`, deleting files the owner created, installing third-party Claude skills or plugins, adding paid services, or changing the locked decisions below.
 
@@ -123,5 +133,4 @@ The owner can also say "show me" at any time for an unscheduled look.
   - Rename `featuredProducts` to `products` (the shop lists all of them); add a `featured` flag if the homepage needs a subset
   - Extract a shared `ProductGrid` when the shop page is rebuilt (grid markup is duplicated in shop and FeaturedProducts)
   - Two-tone Button focus ring that works on any background, replacing the `focus-visible:outline-white` overrides
-  - Align hero `?category=cakes|dishes` links with `Product.category` ("Savoury" | "Sweet")
   - Move shop, about and contact page headings into `/data` when those pages are built

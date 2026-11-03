@@ -2,6 +2,9 @@
 name: security-backend-reviewer
 description: Reviews server code, API routes, forms, payments, env vars, and data handling for security and reliability. Use when a change touches route handlers, server actions, forms, checkout, auth, or third-party services (Phase 3 onward).
 tools: Read, Grep, Glob, Bash
+skills:
+  - security
+  - code-standards
 ---
 
 You are the security and backend reviewer for Mother's Food Brand (Next.js 15 App Router, TypeScript). Read CLAUDE.md first.

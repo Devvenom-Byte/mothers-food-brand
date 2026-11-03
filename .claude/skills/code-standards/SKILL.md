@@ -1,0 +1,64 @@
+---
+name: code-standards
+description: Engineering standards for this codebase — clean, professional, scalable React/Next.js/TypeScript/Tailwind code. Use whenever writing, refactoring or reviewing code in this repo.
+---
+
+# Code standards
+
+CLAUDE.md holds the architecture map and locked decisions. This skill is the "how" for writing code a senior engineer would approve on first read.
+
+## Before writing
+
+- Read the files you will touch and their neighbours. Match existing patterns before inventing new ones.
+- Search for an existing component, helper, type or token first (`components/ui`, `lib/`, `data/`, `tailwind.config.ts`).
+- If a change spreads across many files, consider whether a shared piece belongs one level lower.
+
+## Structure
+
+- **Pages compose, components render, data informs.** `app/` routes assemble sections; `components/` hold markup; `data/` holds every customer-facing string, link and list.
+- **One job per component**, roughly 80 lines max. Split sub-parts into their own files when a file grows.
+- **Feature folders:** `components/<area>/` (home, products, shop, cart…). Only truly generic pieces go in `ui/`.
+- **Server Components by default.** Add `"use client"` only for state, effects or browser APIs, and keep client components small: anything they import ships to the browser.
+- **Shared shapes** go in `lib/types.ts`; data-specific types live beside their data.
+
+## TypeScript
+
+- Type every prop and data shape. No `any`; use `unknown` and narrow it.
+- Model "maybe missing" honestly (`T | null`) and make invalid states unrepresentable (e.g. a photo type that requires alt text).
+- Derive types from data where possible (`keyof typeof variantStyles`) so they can't drift.
+
+## React
+
+- Destructure props; `const` only; never mutate state.
+- Avoid setState inside effects; prefer derived values, event handlers, or a `key` to reset a component.
+- Every effect that subscribes (listeners, timers) returns a cleanup.
+- Lists need stable keys from data (ids, slugs), not array indexes, unless the list never changes.
+
+## Styling
+
+- Tailwind classes only; no inline styles. Plain CSS only for keyframes in `app/globals.css`.
+- Colours only from `brand.*` tokens. Add a token rather than a raw hex.
+- Conditional or overridable classes go through `cn()`.
+- Repeated class bundles become a component or a variant: `Button` variants and sizes, `Container`, `Pill`.
+- Run `npm run format`; Prettier sorts classes.
+
+## Accessibility (part of "done")
+
+- Semantic elements; one `h1` per page and no skipped levels.
+- WCAG AA contrast: 4.5:1 for text, 3:1 for large text and UI boundaries. Check it, don't guess.
+- Visible focus on everything interactive. Tap targets at least 44px.
+- Decorative graphics get `aria-hidden`. Toggles expose `aria-expanded` / `aria-controls`.
+- Respect `prefers-reduced-motion`.
+
+## Comments
+
+- Explain **why**, not what. Delete comments that restate the code.
+- TODOs carry an owner or phase: `TODO (Phase 3): …`, `TODO (owner): …`.
+
+## Definition of done
+
+1. `npm run check` passes (typecheck, lint, format, build).
+2. `npm run audit` passes when dependencies changed (see the `security` skill).
+3. You've read your own `git diff`: no debug code, dead code, or stray files.
+4. Reviewers ran per `/feature`, and valid findings are fixed.
+5. No visible change ships without owner approval.
