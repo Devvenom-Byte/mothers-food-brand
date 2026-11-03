@@ -50,14 +50,15 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
           {subtext}
         </p>
 
-        {/* White focus rings — the default charcoal ring is hard to see on the dark overlay. */}
+        {/* White focus rings, because the default charcoal ring is hard to see on the dark overlay.
+            The thin soft-white edge separates the buttons from the similarly dark sky (3.3:1). */}
         <div className="animate-fade-rise animate-delay-400 mt-8 flex flex-wrap items-center justify-center gap-4">
           {/* Each button takes its category's colour, so swapping them in data keeps them right. */}
           <Button
             href={primaryCta.href}
             variant={categoryStyles[primaryCta.category].button}
             size="lg"
-            className="focus-visible:outline-white"
+            className="ring-1 ring-white/70 focus-visible:outline-white"
           >
             {primaryCta.label}
           </Button>
@@ -65,7 +66,7 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
             href={secondaryCta.href}
             variant={categoryStyles[secondaryCta.category].button}
             size="lg"
-            className="focus-visible:outline-white"
+            className="ring-1 ring-white/70 focus-visible:outline-white"
           >
             {secondaryCta.label}
           </Button>

@@ -10,8 +10,14 @@ export function FinalCta() {
   return (
     // Same sky-to-coral gradient as the hero, so the page opens and closes on one scene.
     // Charcoal text, because white fails contrast on these light tones.
-    <section className="bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral py-16 sm:py-20">
-      <Container width="text" className="flex flex-col items-center gap-6 text-center">
+    <section className="relative bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral pb-16 pt-24 sm:pb-20 sm:pt-28">
+      {/* Fades in from the About section's ivory, so the two sections blend rather than meet
+          on a hard line. Keep this colour in step with the section above. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-brand-ivory to-transparent"
+      />
+      <Container width="text" className="relative flex flex-col items-center gap-6 text-center">
         <h2 className="font-heading text-3xl text-brand-charcoal sm:text-4xl">{title}</h2>
         <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
           {body}
