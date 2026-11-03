@@ -132,7 +132,7 @@ Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (
 
 ## Review milestones
 
-At each milestone, stop all feature work. Start the dev server (`npm run dev`), give the owner the local URL, and capture desktop (1440px) and mobile (390px) screenshots if a browser tool is available. Post a short checklist of what to look at, and wait for sign-off. The owner's feedback becomes the next tasks.
+At each milestone, stop all feature work. Start the dev server (`npm run dev`) and give the owner the local URL to look at (no screenshot files: the owner doesn't want them filling the disk). Post a short checklist of what to look at, and wait for sign-off. The owner's feedback becomes the next tasks.
 
 - **M1 — Homepage complete** (Phase 2, after Final CTA): full walkthrough, desktop and mobile
 - **M2 — Shop listing** (Phase 3): menu page, categories, filters

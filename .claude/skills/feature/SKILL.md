@@ -60,10 +60,10 @@ Wait for "approve" before committing. "Carry on" means commit, then start the ne
 
 - **One dev server**, on http://localhost:3000 (`npm run dev`, output in `.next-dev`). The owner looks at this one.
 - **Checks never touch it.** `npm run check` builds into `.next`, and the browser tests serve that build on port 3100.
-- **Screenshots** at 360, 390 and 1440px, plus phone landscape for layout changes.
+- **No screenshot files** (owner's rule: they fill the disk). The owner looks at the dev server. Layout and contrast checks at 360, 390 and 1440px and in phone landscape run inside the browser tests, which write nothing to disk unless a test fails.
 - **Stopping a server:** on Windows, stopping a background task can leave the server running. Afterwards, confirm the port is free (`Get-NetTCPConnection -LocalPort 3000`). Stop only servers this session started. Anything else, and deleting `.next` or `.next-dev`, needs the owner's OK first (safety protocol).
 - **A stale page** (old styles, missing classes) means two servers are sharing a folder or the server predates a config change. Find out which before restarting anything.
 
 ## 6. Milestone check
 
-If this feature completes a review milestone (see "Review milestones" in CLAUDE.md), then after committing, run the milestone review: start the dev server, give the URL, take screenshots, post the checklist, and run `npm run audit`. Don't start the next feature until the owner signs off. Then run the `skill-review` skill.
+If this feature completes a review milestone (see "Review milestones" in CLAUDE.md), then after committing, run the milestone review: start the dev server, give the URL, post the checklist, and run `npm run audit`. Don't start the next feature until the owner signs off. Then run the `skill-review` skill.
