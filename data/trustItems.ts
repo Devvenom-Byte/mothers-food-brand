@@ -3,5 +3,5 @@
 export const trustItems = [
   { label: "Freshly made to order" },
   { label: "Homemade family recipes" },
-  { label: "Clear pickup & delivery slots" }
+  { label: "Clear collection & delivery slots" }
 ];

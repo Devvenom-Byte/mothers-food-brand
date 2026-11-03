@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { featuredProducts, productCategories } from "@/data/products";
+import { products, productCategories } from "@/data/products";
 import { heroContent } from "@/data/hero";
 import { categoryStyles } from "@/components/products/categoryStyles";
 
@@ -8,12 +8,12 @@ import { categoryStyles } from "@/components/products/categoryStyles";
 
 describe("products", () => {
   it("have unique ids", () => {
-    const ids = featuredProducts.map((product) => product.id);
+    const ids = products.map((product) => product.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("have a name, description and serving size", () => {
-    for (const product of featuredProducts) {
+    for (const product of products) {
       expect(product.name.trim(), product.id).not.toBe("");
       expect(product.description.trim(), product.id).not.toBe("");
       expect(product.servingSize.trim(), product.id).not.toBe("");

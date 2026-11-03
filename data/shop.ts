@@ -1,12 +1,27 @@
-import type { SectionHeadingContent } from "@/lib/types";
+import type { LinkItem, SectionHeadingContent } from "@/lib/types";
 
-export const shopMetaTitle = "Shop";
+export const shopMetaTitle = "Homemade Mauritian & Pakistani Menu";
+export const shopMetaDescription =
+  "Homemade Mauritian and Pakistani dishes and sweets, cooked to order in one home kitchen for collection or local delivery.";
 
 export const shopHeading: SectionHeadingContent = {
-  eyebrow: "Shop",
-  title: "Launch Menu",
-  description: "Browse our current homemade Mauritian and Pakistani favourites."
+  eyebrow: "The Menu",
+  title: "Cooked to order, from our home kitchen",
+  description:
+    "Fragrant biryanis, crispy pakora and homemade sweets. Every dish is made fresh for your order, for collection or local delivery."
 };
 
 // Label for the unfiltered tab shown alongside the product categories.
 export const allCategoriesLabel = "All";
+
+// Kitchen statement (food-info skill): one home kitchen, so cross-contact is possible.
+// TODO (owner): once allergens are confirmed, name the allergens used in the kitchen and
+// add the contact route for allergy questions.
+export const shopKitchenNote =
+  "Allergen details for each dish are being confirmed. Please tell us about any allergy before you order.";
+
+export const shopEmptyState: { title: string; body: string; cta: LinkItem } = {
+  title: "Nothing here just yet",
+  body: "There are no dishes in this category right now.",
+  cta: { label: "See the full menu", href: "/shop" }
+};

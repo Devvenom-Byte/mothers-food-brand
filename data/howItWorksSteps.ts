@@ -27,12 +27,12 @@ export const howItWorksSteps: HowItWorksStep[] = [
     icon: "calendar",
     title: "Pick a date",
     description:
-      "Select your preferred collection or delivery date. We prepare everything fresh to order, so we ask for at least 24 hours notice."
+      "Select your preferred collection or delivery date. We prepare everything fresh to order, and each dish shows how much notice it needs."
   },
   {
     number: 3,
     icon: "pin",
-    title: "Pickup or delivery",
+    title: "Collection or delivery",
     description:
       "Collect at a convenient time or have it delivered to your door. Your food arrives fresh, packed, and ready to enjoy."
   }

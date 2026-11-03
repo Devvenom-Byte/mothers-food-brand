@@ -9,5 +9,5 @@ export const footerContent = {
   quickLinks: navLinks.filter((link) => link.href !== "/"),
   orderingHeading: "Ordering",
   // TODO (Phase 4): revisit once checkout exists — confirmation happens after checkout.
-  orderingNote: "Made to order. Pickup and local delivery windows confirmed after checkout."
+  orderingNote: "Made to order. Collection and local delivery windows confirmed after checkout."
 };
