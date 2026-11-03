@@ -55,9 +55,18 @@ CLAUDE.md holds the architecture map and locked decisions. This skill is the "ho
 - Explain **why**, not what. Delete comments that restate the code.
 - TODOs carry an owner or phase: `TODO (Phase 3): …`, `TODO (owner): …`.
 
+## Tests
+
+- **Unit tests** (Vitest, `tests/unit/*.test.ts`, `npm run test`): plain logic in `lib/` and content rules in `/data` that TypeScript can't enforce (unique ids, links that match their category). Logic that needs a test lives in `lib/` as a pure function, not inside a page.
+- **Browser tests** (Playwright, `tests/e2e/*.spec.ts`, `npm run test:e2e`): what a customer does, run against the production build at desktop and mobile sizes, plus an axe WCAG scan of every page. A new page gets added to `accessibility.spec.ts`.
+- Query by role and visible text (`getByRole("link", { name: "Shop Sweets" })`), the way a person finds things, not by CSS classes.
+- Test behaviour, not markup: a restyle shouldn't break a test; a broken feature should.
+- Every new feature adds tests for its main path. Every bug fix adds the test that would have caught it.
+- Prove a new test can fail: break the code briefly and watch it go red.
+
 ## Definition of done
 
-1. `npm run check` passes (typecheck, lint, format, build).
+1. `npm run check` passes (typecheck, lint, format, unit tests, build, browser tests).
 2. `npm run audit` passes when dependencies changed (see the `security` skill).
 3. You've read your own `git diff`: no debug code, dead code, or stray files.
 4. Reviewers ran per `/feature`, and valid findings are fixed.

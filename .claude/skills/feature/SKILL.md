@@ -27,11 +27,11 @@ Visual decisions go to the owner as a mockup page, following the `design-mockups
 
 ## 2. Build
 
-Implement to the acceptance criteria, following CLAUDE.md and the `code-standards` skill (and the `security` skill if the change touches inputs, dependencies, env vars or customer data). Content goes in `/data`, components stay small, and nothing is invented about the business.
+Implement to the acceptance criteria, following CLAUDE.md and the `code-standards` skill (and the `security` skill if the change touches inputs, dependencies, env vars or customer data). Content goes in `/data`, components stay small, and nothing is invented about the business. Write tests alongside the code (see "Tests" in `code-standards`): turn each acceptance criterion into a test where it's practical.
 
 ## 3. Verify
 
-Run `npm run check` and fix everything it reports. If dependencies changed, also run `npm run audit`. Review `git diff` yourself before moving on.
+Run `npm run check` (typecheck, lint, format, unit tests, build, browser tests) and fix everything it reports. Never weaken or delete a test to make it pass; fix the code, or tell the owner why the expected behaviour changed. If dependencies changed, also run `npm run audit`. Review `git diff` yourself before moving on.
 
 ## 4. Review (parallel)
 
@@ -39,6 +39,7 @@ Run `npm run check` and fix everything it reports. If dependencies changed, also
 - `design-reviewer` — any visible change
 - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
 - `content-seo` — a short final check if copy changed
+- `/code-review` (built-in, `medium` level) — an independent bug hunt over the diff, run alongside the reviewers. Never use the `max` or `ultra` levels unless the owner asks.
 
 Tell each reviewer which files changed and what the others are checking, so they don't overlap. Fix every finding that's valid. If a finding is a design or brand choice, add it to the owner decisions instead of fixing it. Then run `/simplify` on the changed code to catch duplication and needless complexity, and re-run `npm run check`.
 

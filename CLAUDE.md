@@ -13,7 +13,7 @@ Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/fea
 
 1. **Brief** — `product-strategist` (and `content-seo` for customer-facing text) in parallel. Merge into one message of owner decisions, then wait. Small fixes with no design or copy impact skip this step.
 2. **Build** — implement to the acceptance criteria, following the rules below. Technical choices with a sensible default: decide, and mention them in the report.
-3. **Verify** — run `npm run check` (typecheck, lint, format check, production build), plus `npm run audit` if dependencies changed; fix everything, then review `git diff`.
+3. **Verify** — run `npm run check` (typecheck, lint, format check, unit tests, production build, browser tests), plus `npm run audit` if dependencies changed; fix everything, then review `git diff`.
 4. **Review** — reviewers in parallel; fix valid findings and re-run checks:
    - `code-reviewer` — every feature
    - `design-reviewer` — any visible UI change

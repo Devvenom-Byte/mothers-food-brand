@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { featuredProducts, productCategories } from "@/data/products";
+import { featuredProducts } from "@/data/products";
 import { shopHeading, shopMetaTitle } from "@/data/shop";
+import { filterProductsByCategory, findCategoryBySlug } from "@/lib/products";
 import { ProductCard } from "@/components/products/ProductCard";
 import { CategoryTabs } from "@/components/shop/CategoryTabs";
 import { Container } from "@/components/ui/Container";
@@ -15,11 +16,8 @@ type ShopPageProps = {
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const { category } = await searchParams;
-  // Unknown, repeated or missing slugs fall back to showing everything.
-  const activeCategory = productCategories.find((item) => item.slug === category) ?? null;
-  const products = activeCategory
-    ? featuredProducts.filter((product) => product.category === activeCategory.value)
-    : featuredProducts;
+  const activeCategory = findCategoryBySlug(category);
+  const products = filterProductsByCategory(featuredProducts, activeCategory);
 
   return (
     <main className="bg-brand-linen py-16 sm:py-20">

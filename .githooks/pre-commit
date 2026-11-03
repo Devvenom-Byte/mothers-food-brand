@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks a commit unless the fast checks pass. The production build and browser tests
+# are left to `npm run check` in the /feature pipeline, because they're too slow for every commit.
+# Enabled by `npm install` (the "prepare" script sets git's core.hooksPath).
+
+echo "pre-commit: typecheck, lint, format check, unit tests..."
+npm run --silent typecheck && npm run --silent lint && npm run --silent format:check && npm run --silent test
+status=$?
+
+if [ $status -ne 0 ]; then
+  echo "pre-commit: checks failed, commit blocked. Fix the errors above (npm run format fixes formatting)."
+  exit $status
+fi
