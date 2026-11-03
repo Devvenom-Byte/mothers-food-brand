@@ -27,6 +27,8 @@ Visual decisions go to the owner as a mockup page, following the `design-mockups
 
 ## 2. Build
 
+Anything under the CLAUDE.md safety protocol (deleting or overwriting, installs, uninstalls or upgrades, settings, anything public, money, design decisions, anything harmful) stops the build until the owner says yes. Ask, even mid-feature and even when it looks small.
+
 Implement to the acceptance criteria, following CLAUDE.md and the `code-standards` skill (and the `security` skill if the change touches inputs, dependencies, env vars or customer data). Content goes in `/data`, components stay small, and nothing is invented about the business. Write tests alongside the code (see "Tests" in `code-standards`): turn each acceptance criterion into a test where it's practical.
 
 ## 3. Verify
@@ -53,6 +55,14 @@ Keep it short:
 - the proposed commit message
 
 Wait for "approve" before committing. "Carry on" means commit, then start the next feature in the phase.
+
+## Local preview runbook
+
+- **One dev server**, on http://localhost:3000 (`npm run dev`, output in `.next-dev`). The owner looks at this one.
+- **Checks never touch it.** `npm run check` builds into `.next`, and the browser tests serve that build on port 3100.
+- **Screenshots** at 360, 390 and 1440px, plus phone landscape for layout changes.
+- **Stopping a server:** on Windows, stopping a background task can leave the server running. Afterwards, confirm the port is free (`Get-NetTCPConnection -LocalPort 3000`). Stop only servers this session started. Anything else, and deleting `.next` or `.next-dev`, needs the owner's OK first (safety protocol).
+- **A stale page** (old styles, missing classes) means two servers are sharing a folder or the server predates a config change. Find out which before restarting anything.
 
 ## 6. Milestone check
 

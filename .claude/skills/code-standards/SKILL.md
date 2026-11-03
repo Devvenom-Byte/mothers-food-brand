@@ -42,6 +42,14 @@ CLAUDE.md holds the architecture map and locked decisions. This skill is the "ho
 - Repeated class bundles become a component or a variant: `Button` variants and sizes, `Container`, `Pill`.
 - Run `npm run format`; Prettier sorts classes.
 
+## Images
+
+- **Self-host** every image in `public/images/`; never hotlink a stock site (no `remotePatterns` needed).
+- **Licence first.** Stock images come only from free-licence sources (Unsplash License, Pexels). Unsplash+ looks free but is paid; check each photo page. Never use stock food that isn't Mum's own dishes, because customers could be misled.
+- **Credit every file** in `data/imageCredits.ts` (source, photographer, licence, date). The unit test fails on uncredited files and on letter-case mismatches (the live server is case-sensitive).
+- **`next/image` always.** Decorative: `alt=""`. Meaningful: alt that describes it. Only the hero image gets `priority`; size every image with accurate `sizes`.
+- **Text over photos:** measure contrast against the brightest pixel behind the text at 360, 390 and 1440px wide, and in phone landscape. Wrapping moves the text, so a pass at one width proves nothing about another.
+
 ## Accessibility (part of "done")
 
 - Semantic elements; one `h1` per page and no skipped levels.

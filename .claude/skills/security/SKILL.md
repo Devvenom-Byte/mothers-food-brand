@@ -11,7 +11,7 @@ The full checklist is in [checklist.md](checklist.md). Read it when a change tou
 
 ## Non-negotiables
 
-1. **Patched dependencies.** Run `npm run audit` (production dependencies, fails on critical) whenever dependencies change and at every milestone. Treat any high or critical advisory in `next`, `react` or anything that runs on the server as a stop-ship. Upgrade within the current major first; a major upgrade is an owner decision.
+1. **Patched dependencies.** Run `npm run audit` (production dependencies, fails on critical) whenever dependencies change and at every milestone. Treat any high or critical advisory in `next`, `react` or anything that runs on the server as a stop-ship: tell the owner straight away, in plain English, and propose the fix. Every install, uninstall and upgrade needs the owner's approval first (CLAUDE.md safety protocol); prefer upgrades within the current major.
 2. **No secrets in the repo or the browser.**
    - `.env*.local` stays git-ignored.
    - Only values that are safe to publish use the `NEXT_PUBLIC_` prefix.
@@ -23,7 +23,7 @@ The full checklist is in [checklist.md](checklist.md). Read it when a change tou
 
 ## Every change
 
-- Did this add or upgrade a dependency? Then run `npm run audit`, and check the package is maintained and widely used. A new dependency with visible impact or cost is an owner decision.
+- Does this add, remove or upgrade a dependency? Ask the owner first, every time, with what it's for and the alternatives. Once approved: pin a release at least a week old (brand-new releases are where supply-chain attacks land), check the package is maintained and widely used, and run `npm run audit`.
 - Did this add an input (a form, a query parameter, a route parameter)? Validate it, and handle unknown values safely. Example: `/shop?category=` ignores unknown slugs.
 - Did this add a link to an external site? Use `rel="noopener noreferrer"` with `target="_blank"`.
 - Did this add an image host? Allow only that exact host in `next.config.ts` `images.remotePatterns`, never a wildcard.

@@ -5,6 +5,7 @@ tools: Read, Grep, Glob, Bash
 skills:
   - code-standards
   - security
+  - food-info
 ---
 
 You are the code and architecture reviewer for Mother's Food Brand (Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 3). Read CLAUDE.md first.

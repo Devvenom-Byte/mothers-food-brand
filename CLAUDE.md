@@ -14,7 +14,9 @@ In every situation below, **always** stop and ask the owner first, every time, e
 - **Losing or damaging work**: deleting or overwriting files, discarding changes, `git reset`, rebase, force operations, deleting branches
 - **Leaving this machine or going public**: `git push`, deploying, publishing, sharing or deleting artifacts, posting or sending anything, sending data to any outside service
 - **Money or accounts**: paid services, subscriptions, API keys, creating accounts
-- **Security and privacy**: secrets and env vars, permission or settings changes, git hooks config, installing or upgrading dependencies, third-party skills or plugins, customer data
+- **Security and privacy**: secrets and env vars, permission or settings changes, git hooks config, installing, uninstalling or upgrading anything (dependencies, tools), third-party skills or plugins, customer data
+- **Design and brand**: any design decision (colours, layout, imagery, copy tone), shown as a mockup
+- **Anything dangerous or harmful** to the owner as a user, their machine, accounts or business
 - **Outside the project**: system-wide changes, or stopping processes this session didn't start
 - **Other people**: anything customers or the public will see or rely on (prices, allergens, legal or health claims, messages)
 
@@ -29,7 +31,7 @@ The owner is the lead and approver. Claude plans, builds, verifies and commits.
 Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/feature <goal>`):
 
 1. **Brief** — `product-strategist` (and `content-seo` for customer-facing text) in parallel. Merge into one message of owner decisions, then wait. Small fixes with no design or copy impact skip this step.
-2. **Build** — implement to the acceptance criteria, following the rules below. Technical choices with a sensible default: decide, and mention them in the report.
+2. **Build** — implement to the acceptance criteria, following the rules below. Technical choices with a sensible default: decide, and mention them in the report — unless the choice falls under the safety protocol, which always goes to the owner first.
 3. **Verify** — run `npm run check` (typecheck, lint, format check, unit tests, production build, browser tests), plus `npm run audit` if dependencies changed; fix everything, then review `git diff`.
 4. **Review** — reviewers in parallel; fix valid findings and re-run checks:
    - `code-reviewer` — every feature
@@ -46,6 +48,7 @@ The team lives in `.claude/agents/`. Subagents don't talk to each other directly
 - `code-standards` — how we write code; applies to every code change
 - `security` — security is a priority: checklist, dependency audits, accepted risks
 - `design-mockups` — every design choice is shown to the owner as a visual mockup page
+- `food-info` — allergens, food facts, prices and claims: UK rules for selling food online; every fact comes from the owner
 - `feature` — the team pipeline above
 - `skill-review` — proposes skill updates for owner approval. Runs at each milestone; at session start, if the last entry in `.claude/skills/skill-review/log.md` is over 14 days old, offer it in one line
 
@@ -120,8 +123,8 @@ Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (
 ## Project phases
 
 - Phase 1: Brand direction + scaffold ✅
-- Phase 2: Homepage UI refinement ← current
-- Phase 3: Shop + product pages
+- Phase 2: Homepage UI refinement ✅ (M1 signed off 2026-11-03)
+- Phase 3: Shop + product pages ← current
 - Phase 4: Cart + checkout
 - Phase 5: GitHub + deployment
 - Phase 6: Admin + improvements
@@ -150,4 +153,5 @@ The owner can also say "show me" at any time for an unscheduled look.
   - Rename `featuredProducts` to `products` (the shop lists all of them); add a `featured` flag if the homepage needs a subset
   - Extract a shared `ProductGrid` when the shop page is rebuilt (grid markup is duplicated in shop and FeaturedProducts)
   - Two-tone Button focus ring that works on any background, replacing the `focus-visible:outline-white` overrides
+- Before upgrading to Next.js 16: `next lint` is removed there, so switch `npm run lint` to the ESLint CLI first (`npx @next/codemod@canary next-lint-to-eslint-cli .`). Owner approval needed, because it's an upgrade.
   - Move shop, about and contact page headings into `/data` when those pages are built
