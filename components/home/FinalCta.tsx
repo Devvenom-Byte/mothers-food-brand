@@ -16,11 +16,11 @@ export function FinalCta() {
         <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
           {body}
         </p>
-        {/* Charcoal ring lifts the turmeric pill off the warm gradient (it blends in without);
+        {/* Charcoal ring defines the button edge where the gradient turns coral;
             a larger focus offset keeps the keyboard ring distinct from it. */}
         <Button
           href={primaryCta.href}
-          variant="accent"
+          variant="lagoon"
           size="lg"
           className="ring-2 ring-brand-charcoal focus-visible:outline-offset-4"
         >

@@ -7,10 +7,10 @@ const baseStyles =
   "inline-flex items-center justify-center rounded-full py-3 font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal";
 
 const variantStyles = {
-  // Main call to action — turmeric fill (white text passes WCAG AA at 5:1).
-  accent: "bg-brand-turmeric text-white hover:bg-brand-spice",
-  // Secondary filled action — fresh green (white text passes WCAG AA at 5.1:1).
-  fresh: "bg-brand-fresh text-white hover:bg-brand-leaf",
+  // Main calls to action and savoury dishes.
+  lagoon: "bg-brand-lagoon text-white hover:bg-brand-lagoon-dark",
+  // Sweets.
+  bougainvillea: "bg-brand-bougainvillea text-white hover:bg-brand-bougainvillea-dark",
   primary: "bg-brand-charcoal text-white hover:bg-brand-spice",
   secondary:
     "border border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white",
@@ -24,10 +24,12 @@ const sizeStyles = {
   lg: "px-8 text-base"
 };
 
+export type ButtonVariant = keyof typeof variantStyles;
+
 type ButtonProps = {
   href?: string;
   children: ReactNode;
-  variant?: keyof typeof variantStyles;
+  variant?: ButtonVariant;
   size?: keyof typeof sizeStyles;
   className?: string;
   // Defaults to "button" so it never submits a form by accident.

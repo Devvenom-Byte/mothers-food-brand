@@ -98,7 +98,7 @@ public/               static assets
 
 ### Brand tokens
 
-`turmeric` #B45309 (primary CTA fills with white text — 5:1; use `spice` for small text on cream) · `fresh` #4D7A35 (secondary CTA fills with white text — 5.1:1) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card) · `lagoon` / `bougainvillea` (reserved)
+Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (savoury dishes and general CTAs; white text 6.3:1; `-dark` hover, `-soft` pill tint) · `bougainvillea` #A3245F (sweets; white text 7.1:1; `-dark`, `-soft`) · category CTAs and cards take their colour from `components/products/categoryStyles.ts` · `turmeric` #B45309 (small highlights only: Signature Dish badge, step numbers, ticks) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card)
 
 ## Project phases
 

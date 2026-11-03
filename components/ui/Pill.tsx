@@ -3,14 +3,19 @@ import { cn } from "@/lib/cn";
 
 const variantStyles = {
   // Highlight label, e.g. "Signature Dish".
-  accent: "bg-brand-turmeric text-white",
-  // Quiet label, e.g. a product category.
-  soft: "bg-brand-cream text-brand-spice"
+  highlight: "bg-brand-turmeric text-white",
+  // Neutral default for non-category labels (e.g. allergens, serving notes in Phase 3).
+  soft: "bg-brand-cream text-brand-spice",
+  // Category labels, tinted to match their category's button colour.
+  lagoon: "bg-brand-lagoon-soft text-brand-lagoon",
+  bougainvillea: "bg-brand-bougainvillea-soft text-brand-bougainvillea"
 };
+
+export type PillVariant = keyof typeof variantStyles;
 
 type PillProps = {
   children: ReactNode;
-  variant?: keyof typeof variantStyles;
+  variant?: PillVariant;
   className?: string;
 };
 

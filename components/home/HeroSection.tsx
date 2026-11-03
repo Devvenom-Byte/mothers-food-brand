@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { heroContent, type HeroContent } from "@/data/hero";
 import { PalmSilhouettes } from "@/components/home/PalmSilhouettes";
+import { categoryStyles } from "@/components/products/categoryStyles";
 import { Button } from "@/components/ui/Button";
 
 type HeroSectionProps = {
@@ -26,8 +27,8 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
       />
       {/*
         TODO (Phase 6): Replace these placeholder SVG palms with a hand-crafted
-        illustration or real image, with green leaf canopies (brand-fresh or a
-        brighter tropical green) for brightness and realism.
+        illustration or real image, with green leaf canopies (a bright tropical
+        green, added as a brand token) for brightness and realism.
       */}
       <PalmSilhouettes />
       {/* Dark overlay at /40 keeps cream text legible while the tropical brightness shows through. */}
@@ -51,9 +52,10 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
 
         {/* White focus rings — the default charcoal ring is hard to see on the dark overlay. */}
         <div className="animate-fade-rise animate-delay-400 mt-8 flex flex-wrap items-center justify-center gap-4">
+          {/* Each button takes its category's colour, so swapping them in data keeps them right. */}
           <Button
             href={primaryCta.href}
-            variant="accent"
+            variant={categoryStyles[primaryCta.category].button}
             size="lg"
             className="focus-visible:outline-white"
           >
@@ -61,7 +63,7 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
           </Button>
           <Button
             href={secondaryCta.href}
-            variant="fresh"
+            variant={categoryStyles[secondaryCta.category].button}
             size="lg"
             className="focus-visible:outline-white"
           >
