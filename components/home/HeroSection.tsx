@@ -18,10 +18,11 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
       {backgroundImage && (
         <Image src={backgroundImage} alt="" fill priority sizes="100vw" className="object-cover" />
       )}
-      {/* Decorative sun with a soft glow. */}
+      {/* Decorative sun above the dark overlay (z-[3]) so it stays golden. A warm gold with a
+          softer glow, set high and to the side so the glow doesn't sit behind the headline. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[28%] top-[10%] z-[1] h-[120px] w-[120px] rounded-full bg-[#FFD700] shadow-[0_0_80px_40px_rgba(255,215,0,0.4)]"
+        className="pointer-events-none absolute right-[12%] top-[6%] z-[3] h-20 w-20 rounded-full bg-[#FFC94D] shadow-[0_0_60px_30px_rgba(255,201,77,0.25)] sm:h-[120px] sm:w-[120px]"
       />
       {/*
         TODO (Phase 6): Replace these placeholder SVG palms with a hand-crafted

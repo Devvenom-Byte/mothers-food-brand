@@ -16,7 +16,7 @@ export type FinalCtaContent = {
   Keep "Mum" in step with the sign-off name in data/about.ts.
 */
 export const finalCta: FinalCtaContent = {
-  title: "There's always a seat at our table",
+  title: "Home cooking, made to order for you",
   body: "Biryani for Sunday lunch or a milk cake for a birthday: tell us your date and Mum will start cooking.",
   primaryCta: { label: "See the Menu", href: "/shop" },
   contact: null

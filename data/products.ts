@@ -7,10 +7,19 @@ export type Product = {
   servingSize: string;
   price: string;
   leadTime: string;
-  category: "Savoury" | "Sweet";
+  category: ProductCategory;
   // Signature dishes get the full-width highlight card.
   isSignature?: boolean;
 };
+
+export type ProductCategory = "Savoury" | "Sweet";
+
+// Shop filters. `slug` is the URL value (/shop?category=...), `label` the tab text —
+// matching the hero's "Shop Dishes" / "Shop Sweets" — and `value` the Product.category.
+export const productCategories: { slug: string; label: string; value: ProductCategory }[] = [
+  { slug: "savoury", label: "Dishes", value: "Savoury" },
+  { slug: "sweet", label: "Sweets", value: "Sweet" }
+];
 
 export const featuredProductsHeading: SectionHeadingContent = {
   eyebrow: "Featured Products",

@@ -16,6 +16,7 @@ export default function AboutPage() {
     <main className="bg-white py-16 sm:py-20">
       <Container width="narrow">
         <SectionHeading
+          as="h1"
           eyebrow="About Mother"
           title="A family kitchen with Mauritian and Pakistani roots"
           description="We started Mother's Food Brand to share homemade recipes that bring comfort, celebration, and togetherness to every table."

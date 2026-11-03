@@ -19,7 +19,8 @@ export function SignatureProductCard({ product }: SignatureProductCardProps) {
       <p className="mt-3 max-w-prose text-base leading-relaxed text-brand-charcoal/80">
         {product.description}
       </p>
-      <ProductDetails product={product} className="mt-6" />
+      {/* Capped width so labels and values stay close on wide screens. */}
+      <ProductDetails product={product} className="mt-6 max-w-md" />
       {/* TODO (Phase 3): link to the product detail page, e.g. /shop/[slug]. */}
       <div className="mt-8">
         <Button href="/shop" variant="accent">

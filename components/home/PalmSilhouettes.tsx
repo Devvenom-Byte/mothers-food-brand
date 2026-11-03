@@ -42,9 +42,10 @@ export function PalmSilhouettes() {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-0 left-0 right-0 z-[1] flex justify-between"
     >
+      {/* Shorter on phones so the fronds stay in the corners, clear of the headline and buttons. */}
       <svg
         viewBox="0 0 220 520"
-        className="h-[50vh] w-auto"
+        className="h-[28vh] w-auto sm:h-[40vh] md:h-[50vh]"
         fill="#1a0f08"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -53,7 +54,7 @@ export function PalmSilhouettes() {
       {/* Right cluster — same paths mirrored horizontally so the palms lean the other way. */}
       <svg
         viewBox="0 0 220 520"
-        className="h-[50vh] w-auto"
+        className="h-[28vh] w-auto sm:h-[40vh] md:h-[50vh]"
         fill="#1a0f08"
         xmlns="http://www.w3.org/2000/svg"
       >

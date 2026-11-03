@@ -14,9 +14,9 @@ export const heroContent: HeroContent = {
   headline: "This is true taste...the taste of home",
   subtext:
     "Freshly made Mauritian and Pakistani dishes and cakes, crafted to order for your family.",
-  // Category filtering arrives with the shop in Phase 3; until then both land on /shop.
-  primaryCta: { label: "Shop Cakes", href: "/shop?category=cakes" },
-  secondaryCta: { label: "Shop Dishes", href: "/shop?category=dishes" },
+  // Slugs match productCategories in data/products.ts.
+  primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet" },
+  secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury" },
   // TODO (owner): add a warm family-meal photo (~1920x1080) to public/images/
   // and set its path here, e.g. "/images/hero.jpg".
   backgroundImage: null

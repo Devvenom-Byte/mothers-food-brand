@@ -6,6 +6,7 @@ export default function ContactPage() {
     <main className="bg-brand-linen py-16 sm:py-20">
       <Container width="narrow" className="space-y-6">
         <SectionHeading
+          as="h1"
           eyebrow="Contact"
           title="Need help with an order?"
           description="For order questions, special requests, and delivery guidance, reach out and we will help you choose the best option."

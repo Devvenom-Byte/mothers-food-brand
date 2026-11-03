@@ -1,13 +1,16 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { headerCta, navLinks, siteName } from "@/data/site";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     // { passive: true } tells the browser this listener won't block scrolling — a performance hint.
@@ -29,7 +32,7 @@ export function Navbar() {
         <Link href="/" className="text-lg font-semibold tracking-tight text-white">
           {siteName}
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -40,15 +43,19 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-        {/* Outlined over the hero, filled once scrolled. White focus ring — the default
-            charcoal ring is invisible on this dark header. */}
-        <Button
-          href={headerCta.href}
-          variant={scrolled ? "primary" : "outline-light"}
-          className="hidden focus-visible:outline-white sm:inline-flex"
-        >
-          {headerCta.label}
-        </Button>
+        <div className="flex items-center gap-2">
+          {/* Outlined over the hero, filled once scrolled. White focus ring — the default
+              charcoal ring is invisible on this dark header. On phones it lives in the menu. */}
+          <Button
+            href={headerCta.href}
+            variant={scrolled ? "primary" : "outline-light"}
+            className="hidden focus-visible:outline-white md:inline-flex"
+          >
+            {headerCta.label}
+          </Button>
+          {/* Keyed on the route so navigating remounts the menu closed. */}
+          <MobileMenu key={pathname} pathname={pathname} />
+        </div>
       </Container>
     </header>
   );
