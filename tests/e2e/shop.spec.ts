@@ -72,3 +72,22 @@ test("homepage cards keep their buttons", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "View Product" }).first()).toBeVisible();
 });
+
+test("cards lift on hover with a mouse, and stay still on phones", async ({ page, isMobile }) => {
+  await page.goto("/shop");
+  const card = page.getByRole("article").filter({ hasText: "Milk Cake" });
+  const transform = () => card.evaluate((element) => getComputedStyle(element).transform);
+
+  expect(await transform()).toBe("none");
+  await card.hover();
+  if (isMobile) {
+    // Touch screens report no hover, so the lift must never trigger (a tap would leave it stuck).
+    await page.waitForTimeout(300);
+    expect(await transform()).toBe("none");
+  } else {
+    // The bottom-edge jitter fix (hover detected on a still wrapper, see cardHover.ts) isn't
+    // tested here: headless browsers don't reproduce the flicker, so such a test passed even
+    // on the broken version.
+    await expect.poll(transform).not.toBe("none");
+  }
+});

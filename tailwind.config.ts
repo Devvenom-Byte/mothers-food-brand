@@ -42,10 +42,15 @@ const config: Config = {
         }
       },
       boxShadow: {
-        soft: "0 10px 30px rgba(42, 33, 27, 0.08)"
+        soft: "0 10px 30px rgba(42, 33, 27, 0.08)",
+        // Hovered product cards (owner pick: lift and soft tint).
+        lift: "0 18px 40px rgba(42, 33, 27, 0.14)"
       }
     }
   },
+  // hover: styles only apply on devices with a real pointer, so a tap on a phone
+  // never leaves an element stuck in its hover state.
+  future: { hoverOnlyWhenSupported: true },
   plugins: []
 };
 

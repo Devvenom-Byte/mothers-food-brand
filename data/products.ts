@@ -63,7 +63,7 @@ export const products: Product[] = [
     id: "mixed-pakora-box",
     name: "Mixed Pakora Box",
     description:
-      "Aubergine, wings, and classic pakora in one crispy sharing box with bold flavour.",
+      "Aubergine, chicken wings and classic pakora in one crispy sharing box with bold flavour.",
     servingSize: "Sharing box, serves 3–4",
     price: "£__",
     leadTime: "12–24 hours",

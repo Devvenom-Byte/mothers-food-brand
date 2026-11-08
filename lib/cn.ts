@@ -1,10 +1,10 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// Teach tailwind-merge about our custom shadow so it conflicts with shadow-lg etc.
+// Teach tailwind-merge about our custom shadows so it conflicts with shadow-lg etc.
 // (brand-* colours need no config — any colour name is accepted).
 const twMerge = extendTailwindMerge({
-  extend: { classGroups: { shadow: [{ shadow: ["soft"] }] } }
+  extend: { classGroups: { shadow: [{ shadow: ["soft", "lift"] }] } }
 });
 
 // Joins class names and resolves Tailwind conflicts — the last conflicting
