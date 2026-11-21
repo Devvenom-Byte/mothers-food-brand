@@ -54,7 +54,8 @@ CLAUDE.md holds the architecture map and locked decisions. This skill is the "ho
 
 - Semantic elements; one `h1` per page and no skipped levels.
 - WCAG AA contrast: 4.5:1 for text, 3:1 for large text and UI boundaries. Check it, don't guess.
-- Visible focus on everything interactive. Tap targets at least 44px.
+- Visible focus on everything interactive. Tap targets at least 44px, inline text links included (e.g. a back link: `py-3 -my-3` adds height without adding space).
+- Label in name (WCAG 2.5.3): a control's accessible name contains its visible text, so voice-control users can say what they see. Whole-card links (`components/products/CardLink.tsx`) put the button text in the link's `aria-label`.
 - Decorative graphics get `aria-hidden`. Toggles expose `aria-expanded` / `aria-controls`.
 - Respect `prefers-reduced-motion`.
 
@@ -70,7 +71,8 @@ CLAUDE.md holds the architecture map and locked decisions. This skill is the "ho
 - Query by role and visible text (`getByRole("link", { name: "Shop Sweets" })`), the way a person finds things, not by CSS classes.
 - Test behaviour, not markup: a restyle shouldn't break a test; a broken feature should.
 - Every new feature adds tests for its main path. Every bug fix adds the test that would have caught it.
-- Prove a new test can fail: break the code briefly and watch it go red.
+- Prove a new behaviour test can fail: break the feature briefly (remove the class, loosen the rule), rebuild, watch the test go red, then restore. Twice in M2/M3 a test passed against broken code.
+- Make interactions real: scroll an element into view before clicking by coordinates (an off-screen `page.mouse.click` silently hits nothing). If headless browsers can't reproduce a bug (e.g. hover flicker), don't keep a test that passes either way; leave a comment saying why it isn't tested.
 
 ## Definition of done
 

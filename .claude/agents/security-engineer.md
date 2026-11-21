@@ -3,6 +3,7 @@ name: security-engineer
 description: Plans and hardens the site's security as a whole — threat model, bots and spam, security headers, supply chain, the owner's accounts, customer data, monitoring and incident response. Use at the start of each phase, before every deployment (M6 onward), and whenever the owner asks about security. The security-backend-reviewer still reviews individual changes.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 skills:
+  - payments
   - security
   - code-standards
 ---

@@ -50,6 +50,7 @@ The team lives in `.claude/agents/`. Subagents don't talk to each other directly
 - `security` — security is a priority: checklist, dependency audits, accepted risks
 - `design-mockups` — every design choice is shown to the owner as a visual mockup page
 - `food-info` — allergens, food facts, prices and claims: UK rules for selling food online; every fact comes from the owner
+- `payments` — Stripe Checkout, server-built orders, signed webhooks, test mode and the ordering gate (Phase 4 onward)
 - `feature` — the team pipeline above
 - `skill-review` — proposes skill updates for owner approval. Runs at each milestone; at session start, if the last entry in `.claude/skills/skill-review/log.md` is over 14 days old, offer it in one line
 
@@ -121,12 +122,16 @@ public/               static assets
 
 Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (savoury dishes and general CTAs; white text 6.3:1; `-dark` hover, `-soft` pill tint) · `bougainvillea` #A3245F (sweets; white text 7.1:1; `-dark`, `-soft`) · category CTAs and cards take their colour from `components/products/categoryStyles.ts` · `turmeric` #B45309 (small highlights only: Signature Dish badge, step numbers, ticks) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card)
 
+### Typography
+
+Owner-approved 2026-11-21: `font-heading` Playfair Display (headings) · `font-body` Manrope (body and UI) · `font-marker` Permanent Marker for the **hero headline only**, tilted about 2°, no underline (loaded in `HeroSection.tsx`, so it works nowhere else). All self-hosted by `next/font`.
+
 ## Project phases
 
 - Phase 1: Brand direction + scaffold ✅
 - Phase 2: Homepage UI refinement ✅ (M1 signed off 2026-11-03)
-- Phase 3: Shop + product pages ← current
-- Phase 4: Cart + checkout
+- Phase 3: Shop + product pages ✅ (M2 and M3 signed off; M3 on 2026-11-21)
+- Phase 4: Cart + checkout ← current
 - Phase 5: GitHub + deployment
 - Phase 6: Admin + improvements
 - Phase 7: Mobile app

@@ -3,6 +3,7 @@ name: security-backend-reviewer
 description: Reviews server code, API routes, forms, payments, env vars, and data handling for security and reliability. Use when a change touches route handlers, server actions, forms, checkout, auth, or third-party services (Phase 3 onward).
 tools: Read, Grep, Glob, Bash
 skills:
+  - payments
   - security
   - code-standards
 ---

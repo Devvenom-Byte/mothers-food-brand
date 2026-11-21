@@ -28,6 +28,12 @@ The full checklist is in [checklist.md](checklist.md). Read it when a change tou
 - Did this add a link to an external site? Use `rel="noopener noreferrer"` with `target="_blank"`.
 - Did this add an image host? Allow only that exact host in `next.config.ts` `images.remotePatterns`, never a wildcard.
 
+## Every phase and milestone
+
+- **Phase start and before every deployment:** run the `security-engineer` agent for a threat model and plan. It proposes; the owner approves anything paid, account-related, installed or settings-related.
+- **Each milestone: read the full `npm audit --omit=dev` output**, not just the pass/fail of `npm run audit` (that only fails on critical). Fix or record every moderate and high item in `accepted-risks.md`. In M3 three moderate Next.js advisories passed the gate silently.
+- **Security headers** live in `lib/securityHeaders.ts` (applied in `next.config.ts`, tested in unit and browser tests). A new outside service (Stripe, analytics, a CAPTCHA) needs its exact host added to the content policy, and nothing wider.
+
 ## Reporting
 
 When a security issue is found, fix it in its own commit with a clear message ("upgrade next to 15.5.28 for critical advisories"). Tell the owner in plain English what the risk was and what changed. If something can't be fixed yet, record it in `accepted-risks.md` with the reason and when to recheck.

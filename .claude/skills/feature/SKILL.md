@@ -60,6 +60,7 @@ Wait for "approve" before committing. "Carry on" means commit, then start the ne
 ## Local preview runbook
 
 - **One dev server**, on http://localhost:3000 (`npm run dev`, output in `.next-dev`). The owner looks at this one.
+- **Restart it after config changes** (`tailwind.config.ts`, `next.config.ts`, fonts) and before installs or upgrades (Windows locks files). Only restart a server this session started; after stopping, confirm port 3000 is free, because stopping can leave its node child running.
 - **Checks never touch it.** `npm run check` builds into `.next`, and the browser tests serve that build on port 3100.
 - **No kept screenshot files** (owner's rule: they fill the disk). The owner looks at the dev server. For your own visual check, a Playwright screenshot may go in the session scratchpad only, deleted right after viewing (owner-approved 2026-11-21). Layout and contrast checks at 360, 390 and 1440px and in phone landscape run inside the browser tests, which write nothing to disk unless a test fails.
 - **Stopping a server:** on Windows, stopping a background task can leave the server running. Afterwards, confirm the port is free (`Get-NetTCPConnection -LocalPort 3000`). Stop only servers this session started. Anything else, and deleting `.next` or `.next-dev`, needs the owner's OK first (safety protocol).

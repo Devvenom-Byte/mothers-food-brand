@@ -3,6 +3,7 @@ name: code-reviewer
 description: Reviews code for correctness, architecture, and CLAUDE.md rules (component size, data in /data, typing, reuse). Use before every commit.
 tools: Read, Grep, Glob, Bash
 skills:
+  - payments
   - code-standards
   - security
   - food-info
