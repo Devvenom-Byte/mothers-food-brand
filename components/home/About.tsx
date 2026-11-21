@@ -18,7 +18,7 @@ export function About() {
             ))}
           </div>
           <p className="pt-2">
-            <span className="block font-heading text-2xl italic text-brand-spice">
+            <span className="block w-fit -rotate-2 font-heading text-2xl text-brand-spice">
               — {signOff.name}
             </span>
             <span className="text-sm text-brand-charcoal/70">{signOff.role}</span>

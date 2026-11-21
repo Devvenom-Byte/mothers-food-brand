@@ -10,6 +10,9 @@ body {
   /* Shows behind the sticky header on pages without a hero, and in the overscroll
      bounce at the top of the page. (The homepage hero runs under the header instead.) */
   @apply bg-brand-sky font-body text-brand-charcoal;
+  /* The marker font has one weight. Without this, browsers smear a fake bold for every
+     font-semibold/font-bold; with it, emphasis comes from size and colour instead. */
+  font-synthesis-weight: none;
 }
 
 h1,

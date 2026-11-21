@@ -13,11 +13,11 @@ const config: Config = {
       spacing: {
         header: "4.25rem"
       },
+      // Owner pick (2026-11-21, option C): the marker lettering everywhere. The role names stay,
+      // so a future change of either role is a one-line edit here (font loaded in app/layout.tsx).
       fontFamily: {
-        heading: ["var(--font-heading)", "serif"],
-        body: ["var(--font-body)", "sans-serif"],
-        // Hero headline only (owner pick, 2026-11-21). The font is loaded in HeroSection,
-        // so this class only works inside the hero.
+        heading: ["var(--font-marker)", "cursive"],
+        body: ["var(--font-marker)", "cursive"],
         marker: ["var(--font-marker)", "cursive"]
       },
       colors: {

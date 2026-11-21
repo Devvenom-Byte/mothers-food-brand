@@ -124,7 +124,7 @@ Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (
 
 ### Typography
 
-Owner-approved 2026-11-21: `font-heading` Playfair Display (headings) · `font-body` Manrope (body and UI) · `font-marker` Permanent Marker for the **hero headline only**, tilted about 2°, no underline (loaded in `HeroSection.tsx`, so it works nowhere else). All self-hosted by `next/font`.
+Owner-approved 2026-11-21 (option C, after seeing the readability trade-off in a mockup): **Permanent Marker for every word on the site**. The `font-heading`, `font-body` and `font-marker` roles all point to it in `tailwind.config.ts`, so changing a role back is a one-line edit. Loaded once in `app/layout.tsx` via `next/font` (self-hosted); single weight, so `globals.css` turns off fake bold. The hero headline keeps its slight tilt and has no underline. Previously Playfair Display (headings) and Manrope (body).
 
 ## Project phases
 

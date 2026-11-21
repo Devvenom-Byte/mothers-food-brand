@@ -21,7 +21,7 @@ export function ProductAllergens({ product }: { product: Product }) {
       {allergens && allergens.length > 0 && (
         <div>
           <p>{allergenSection.confirmedIntro}</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 font-semibold text-brand-charcoal">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-lg font-semibold text-brand-charcoal">
             {allergens.map((allergen) => {
               const label = allergenLabel(allergen);
               return <li key={label}>{label}</li>;

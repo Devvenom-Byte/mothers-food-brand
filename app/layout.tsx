@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Permanent_Marker } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteName } from "@/data/site";
 
-const headingFont = Playfair_Display({
+// Owner pick (2026-11-21, option C): brushed marker lettering for every word on the site.
+// Free font (Apache 2.0); next/font self-hosts it, so browsers never call Google.
+// It has a single weight; globals.css stops browsers faking bold versions of it.
+const markerFont = Permanent_Marker({
+  weight: "400",
   subsets: ["latin"],
-  // Italic is loaded so the About sign-off uses the real italic, not a faked slant.
-  style: ["normal", "italic"],
-  variable: "--font-heading"
-});
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body"
+  variable: "--font-marker"
 });
 
 export const metadata: Metadata = {
@@ -35,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${headingFont.variable} ${bodyFont.variable} antialiased`}>
+      <body className={`${markerFont.variable} antialiased`}>
         <Navbar />
         {children}
         <Footer />

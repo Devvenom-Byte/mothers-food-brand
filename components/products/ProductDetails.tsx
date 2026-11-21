@@ -30,7 +30,7 @@ export function ProductDetails({
       {rows.map((row) => (
         <div key={row.term} className="flex justify-between gap-4">
           <dt className="shrink-0 font-medium">{row.term}</dt>
-          <dd className="text-right">{row.value}</dd>
+          <dd className="text-right text-brand-charcoal">{row.value}</dd>
         </div>
       ))}
     </dl>

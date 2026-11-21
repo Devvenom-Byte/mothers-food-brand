@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div className={cn("space-y-3", isCentered ? "text-center" : "text-left")}>
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-spice">
+        <p className="text-sm font-semibold uppercase tracking-[0.1em] text-brand-spice">
           {eyebrow}
         </p>
       ) : null}

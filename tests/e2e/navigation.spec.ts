@@ -14,12 +14,22 @@ test("homepage sections appear in the locked order", async ({ page }) => {
   ]);
 });
 
-test("the hero headline uses the marker lettering (owner pick)", async ({ page }) => {
+test("headings, text and buttons all use the marker lettering (owner pick C)", async ({ page }) => {
+  const fontOf = (locator: ReturnType<typeof page.locator>) =>
+    locator.evaluate((element) => getComputedStyle(element).fontFamily);
+
   await page.goto("/");
-  const font = await page
-    .getByRole("heading", { level: 1 })
-    .evaluate((element) => getComputedStyle(element).fontFamily);
-  expect(font).toContain("Permanent Marker");
+  expect(await fontOf(page.getByRole("heading", { level: 1 }))).toContain("Permanent Marker");
+
+  await page.goto("/shop/milk-cake");
+  const main = page.getByRole("main");
+  expect(await fontOf(page.getByRole("heading", { name: "Allergens" }))).toContain(
+    "Permanent Marker"
+  );
+  expect(await fontOf(main.getByRole("paragraph").first())).toContain("Permanent Marker");
+  expect(await fontOf(page.getByRole("link", { name: "Back to Sweets" }))).toContain(
+    "Permanent Marker"
+  );
 });
 
 test.describe("mobile menu", () => {

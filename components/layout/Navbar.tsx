@@ -37,7 +37,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-white transition-colors duration-200 hover:text-white/70"
+              className="-my-3 py-3 text-sm font-medium text-white transition-colors duration-200 hover:text-white/70"
             >
               {link.label}
             </Link>
