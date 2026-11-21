@@ -5,7 +5,7 @@ import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
 import { ProductDetails } from "@/components/products/ProductDetails";
-import { Pill } from "@/components/ui/Pill";
+import { ProductPills } from "@/components/products/ProductPills";
 
 type ProductCardProps = {
   product: Product;
@@ -26,9 +26,7 @@ export function ProductCard({ product, headingLevel, actionLabel }: ProductCardP
           styles.hoverTint
         )}
       >
-        <Pill variant={styles.pill} className="mb-4">
-          {product.category}
-        </Pill>
+        <ProductPills product={product} className="mb-4" />
         <CardTitleLink
           product={product}
           headingLevel={headingLevel}

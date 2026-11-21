@@ -37,6 +37,7 @@ Every feature runs the team pipeline in `.claude/skills/feature/SKILL.md` (`/fea
    - `code-reviewer` — every feature
    - `design-reviewer` — any visible UI change
    - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
+   - `security-engineer` — not per feature: at the start of each phase, before every deployment, and when the owner asks about security (threat model, bots, headers, accounts, data, incident plan; owner-approved 2026-11-21)
    - `content-seo` — final pass when copy changed
 5. **Report** — what was built, what review fixed, open owner decisions, proposed commit message.
 6. **Commit** — only after the owner approves ("approve", "yes", "carry on"). One commit per feature, lowercase imperative message (e.g. "add about section").
@@ -132,7 +133,7 @@ Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (
 
 ## Review milestones
 
-At each milestone, stop all feature work. Start the dev server (`npm run dev`) and give the owner the local URL to look at (no screenshot files: the owner doesn't want them filling the disk). Post a short checklist of what to look at, and wait for sign-off. The owner's feedback becomes the next tasks.
+At each milestone, stop all feature work. Start the dev server (`npm run dev`) and give the owner the local URL to look at. Screenshots are only for Claude's own checks: temp files in the session scratchpad, deleted right after viewing (owner-approved 2026-11-21), never kept on disk. Post a short checklist of what to look at, and wait for sign-off. The owner's feedback becomes the next tasks.
 
 - **M1 — Homepage complete** (Phase 2, after Final CTA): full walkthrough, desktop and mobile
 - **M2 — Shop listing** (Phase 3): menu page, categories, filters

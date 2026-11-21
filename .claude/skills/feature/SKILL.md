@@ -40,6 +40,7 @@ Run `npm run check` (typecheck, lint, format, unit tests, build, browser tests) 
 - `code-reviewer` — always
 - `design-reviewer` — any visible change
 - `security-backend-reviewer` — forms, API routes, server actions, payments, auth, env vars, customer data
+- `security-engineer` runs per phase, not per feature: at the start of each phase, before every deployment, and when the owner asks about security
 - `content-seo` — a short final check if copy changed
 - `/code-review` (built-in, `medium` level) — an independent bug hunt over the diff, run alongside the reviewers. Never use the `max` or `ultra` levels unless the owner asks.
 
@@ -60,7 +61,7 @@ Wait for "approve" before committing. "Carry on" means commit, then start the ne
 
 - **One dev server**, on http://localhost:3000 (`npm run dev`, output in `.next-dev`). The owner looks at this one.
 - **Checks never touch it.** `npm run check` builds into `.next`, and the browser tests serve that build on port 3100.
-- **No screenshot files** (owner's rule: they fill the disk). The owner looks at the dev server. Layout and contrast checks at 360, 390 and 1440px and in phone landscape run inside the browser tests, which write nothing to disk unless a test fails.
+- **No kept screenshot files** (owner's rule: they fill the disk). The owner looks at the dev server. For your own visual check, a Playwright screenshot may go in the session scratchpad only, deleted right after viewing (owner-approved 2026-11-21). Layout and contrast checks at 360, 390 and 1440px and in phone landscape run inside the browser tests, which write nothing to disk unless a test fails.
 - **Stopping a server:** on Windows, stopping a background task can leave the server running. Afterwards, confirm the port is free (`Get-NetTCPConnection -LocalPort 3000`). Stop only servers this session started. Anything else, and deleting `.next` or `.next-dev`, needs the owner's OK first (safety protocol).
 - **A stale page** (old styles, missing classes) means two servers are sharing a folder or the server predates a config change. Find out which before restarting anything.
 

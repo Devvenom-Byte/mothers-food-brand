@@ -6,7 +6,8 @@ import type { MessageContent } from "@/lib/types";
 
 // Labels for a dish's key facts, shared by the cards and the dish pages.
 export const productFactLabels = {
-  servingSize: "Serves",
+  // "Size" fits every dish ("Family tray, serves 4–6", "6 pieces"); owner pick 2026-11-21.
+  servingSize: "Size",
   price: "Price",
   leadTime: "Order ahead",
   allergens: "Allergens"

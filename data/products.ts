@@ -97,7 +97,7 @@ export const products: Product[] = [
     id: "chocolate-brownie-box",
     name: "Chocolate Brownie Box",
     description: "Fudgy homemade brownies with deep cocoa flavour and a soft, rich centre.",
-    servingSize: "Box of 6 pieces",
+    servingSize: "6 pieces",
     price: "£__",
     leadTime: "24 hours",
     category: "Sweet",

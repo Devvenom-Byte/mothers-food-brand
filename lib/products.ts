@@ -21,6 +21,11 @@ export function categoryOf(product: Product): CategoryFilter | undefined {
   return productCategories.find((category) => category.value === product.category);
 }
 
+// The customer-facing category name, matching the shop tabs ("Dishes", "Sweets").
+export function categoryLabel(product: Product): string {
+  return categoryOf(product)?.label ?? product.category;
+}
+
 // Products in the given category, or all of them when no category is active.
 export function filterProductsByCategory(
   products: Product[],

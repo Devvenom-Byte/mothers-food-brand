@@ -18,7 +18,7 @@ Any decision about colour, layout, spacing rhythm, typography, imagery, iconogra
 3. **Check accessibility before showing anything.** Compute contrast for every text and background pair (at 360, 390 and 1440px when text sits on a photo or gradient), show the ratios on the page, and drop any option that fails WCAG AA.
 4. **Build one self-contained HTML page** in the session scratchpad and publish it with the Artifact tool (private to the owner). Keep the option letters (A/B/C) consistent between the page and your message.
 5. **In your message**, give the link, one line per option, and your recommendation, then wait for the owner's pick.
-6. **After the pick**, implement it through tokens and variants, so the change is a single source edit. Then point the owner to the real result on the dev server (no screenshot files).
+6. **After the pick**, implement it through tokens and variants, so the change is a single source edit. Then point the owner to the real result on the dev server (no kept screenshot files).
 7. **Delete the mockup page once the owner has picked** (Artifact `delete`; the owner confirms each one). The decision lives on in the commit message, so decided mockups don't pile up in the owner's gallery.
 
 ## Good mockup page

@@ -4,6 +4,7 @@ import { allergenLabels, allergensPendingLabel, noAllergensLabel } from "@/data/
 import { productMetaDescription, productMetaTitle } from "@/data/productPage";
 import { siteName } from "@/data/site";
 import {
+  categoryLabel,
   categoryOf,
   describeAllergens,
   filterProductsByCategory,
@@ -82,6 +83,11 @@ describe("dish pages", () => {
 
   it("each product maps to a shop category for its back link", () => {
     for (const product of products) expect(categoryOf(product), product.id).toBeDefined();
+  });
+
+  it("labels categories the way the shop tabs do (owner decision)", () => {
+    const labels = new Set(products.map(categoryLabel));
+    expect(labels).toEqual(new Set(["Dishes", "Sweets"]));
   });
 
   it("search titles and descriptions fit in search results", () => {
