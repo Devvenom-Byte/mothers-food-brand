@@ -13,11 +13,11 @@ const config: Config = {
       spacing: {
         header: "4.25rem"
       },
-      // Owner pick (2026-11-21, option C): the marker lettering everywhere. The role names stay,
-      // so a future change of either role is a one-line edit here (font loaded in app/layout.tsx).
+      // Owner picks (2026-11-21): marker lettering for headings, Kalam handwriting for everyday
+      // text. Changing a role is a one-line edit here (fonts loaded in app/layout.tsx).
       fontFamily: {
         heading: ["var(--font-marker)", "cursive"],
-        body: ["var(--font-marker)", "cursive"],
+        body: ["var(--font-body)", "cursive"],
         marker: ["var(--font-marker)", "cursive"]
       },
       colors: {

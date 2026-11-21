@@ -23,7 +23,7 @@ export function ProductOptionNote({ option, className }: ProductOptionNoteProps)
     >
       <p
         aria-hidden="true"
-        className="text-sm font-semibold uppercase tracking-[0.1em] text-brand-spice"
+        className="font-heading text-sm font-semibold uppercase tracking-[0.1em] text-brand-spice"
       >
         {option.label}
       </p>

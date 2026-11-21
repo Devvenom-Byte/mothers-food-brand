@@ -14,7 +14,9 @@ test("homepage sections appear in the locked order", async ({ page }) => {
   ]);
 });
 
-test("headings, text and buttons all use the marker lettering (owner pick C)", async ({ page }) => {
+test("headings use the marker lettering and everyday text uses Kalam (owner picks)", async ({
+  page
+}) => {
   const fontOf = (locator: ReturnType<typeof page.locator>) =>
     locator.evaluate((element) => getComputedStyle(element).fontFamily);
 
@@ -26,10 +28,8 @@ test("headings, text and buttons all use the marker lettering (owner pick C)", a
   expect(await fontOf(page.getByRole("heading", { name: "Allergens" }))).toContain(
     "Permanent Marker"
   );
-  expect(await fontOf(main.getByRole("paragraph").first())).toContain("Permanent Marker");
-  expect(await fontOf(page.getByRole("link", { name: "Back to Sweets" }))).toContain(
-    "Permanent Marker"
-  );
+  expect(await fontOf(main.getByRole("paragraph").first())).toContain("Kalam");
+  expect(await fontOf(page.getByRole("link", { name: "Back to Sweets" }))).toContain("Kalam");
 });
 
 test.describe("mobile menu", () => {

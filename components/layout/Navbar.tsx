@@ -20,16 +20,18 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Transparent state uses a subtle dark gradient scrim so white text stays legible
-  // over the hero photo and the sky-blue page top elsewhere — fully transparent would risk legibility.
-  const bgClass = scrolled
+  // Over the homepage hero photo, a soft dark scrim until the visitor scrolls. Everywhere else
+  // the bar is solid dark brown from the start (owner pick, 2026-11-21): on the sky-blue page
+  // top the scrim left white text at about 2.5:1.
+  const solid = scrolled || pathname !== "/";
+  const bgClass = solid
     ? "bg-brand-charcoal/90 backdrop-blur-sm border-b border-white/10"
     : "bg-gradient-to-b from-black/50 to-transparent";
 
   return (
     <header className={cn("sticky top-0 z-20 transition-colors duration-300", bgClass)}>
       <Container className="flex h-header items-center justify-between">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-white">
+        <Link href="/" className="font-heading text-lg font-semibold tracking-tight text-white">
           {siteName}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-6 md:flex">

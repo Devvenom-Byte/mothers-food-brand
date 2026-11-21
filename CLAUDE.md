@@ -124,7 +124,12 @@ Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (
 
 ### Typography
 
-Owner-approved 2026-11-21 (option C, after seeing the readability trade-off in a mockup): **Permanent Marker for every word on the site**. The `font-heading`, `font-body` and `font-marker` roles all point to it in `tailwind.config.ts`, so changing a role back is a one-line edit. Loaded once in `app/layout.tsx` via `next/font` (self-hosted); single weight, so `globals.css` turns off fake bold. The hero headline keeps its slight tilt and has no underline. Previously Playfair Display (headings) and Manrope (body).
+Owner-approved 2026-11-21, picked from mockups:
+
+- `font-heading` / `font-marker` = **Permanent Marker**: headings, logo, eyebrow labels, the hero headline (slight tilt, no underline) and the About sign-off (same tilt).
+- `font-body` = **Kalam**, weights 400 and 700: all everyday text (descriptions, prices, buttons, menu links, allergen notes). It has real lowercase and a real bold.
+- Both are loaded in `app/layout.tsx` via `next/font` (self-hosted), with roles mapped in `tailwind.config.ts`. The marker has one weight, so `globals.css` turns off fake bold.
+- Previously Playfair Display (headings) and Manrope (body).
 
 ## Project phases
 
@@ -132,6 +137,14 @@ Owner-approved 2026-11-21 (option C, after seeing the readability trade-off in a
 - Phase 2: Homepage UI refinement ✅ (M1 signed off 2026-11-03)
 - Phase 3: Shop + product pages ✅ (M2 and M3 signed off; M3 on 2026-11-21)
 - Phase 4: Cart + checkout ← current
+  - **First step: Mum's questions** (owner's request, 2026-11-21). Before building the cart, send the owner one easy-to-read document for Mum, in plain English with one question at a time, tick boxes and examples. It covers:
+    - per-dish price (biryani by meat?), allergens with the specific cereal and nut, size and notice
+    - the kitchen's allergens and who answers allergy questions
+    - collection or delivery, area, days and times, contact route
+    - how to credit her, her story, photos
+    - council registration and hygiene rating
+
+    Her answers unlock ordering (food-info gate: real price and confirmed allergens).
 - Phase 5: GitHub + deployment
 - Phase 6: Admin + improvements
 - Phase 7: Mobile app

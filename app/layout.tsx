@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Permanent_Marker } from "next/font/google";
+import { Kalam, Permanent_Marker } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteName } from "@/data/site";
 
-// Owner pick (2026-11-21, option C): brushed marker lettering for every word on the site.
-// Free font (Apache 2.0); next/font self-hosts it, so browsers never call Google.
-// It has a single weight; globals.css stops browsers faking bold versions of it.
+// Owner picks (2026-11-21): brushed marker lettering for headings, the logo and small labels;
+// Kalam handwriting (real lowercase and a real bold) for everyday text. Both are free (Apache
+// 2.0 / OFL) and self-hosted by next/font, so browsers never call Google.
+// The marker has one weight; globals.css stops browsers faking a bold for it.
 const markerFont = Permanent_Marker({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-marker"
+});
+
+const bodyFont = Kalam({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-body"
 });
 
 export const metadata: Metadata = {
@@ -32,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${markerFont.variable} antialiased`}>
+      <body className={`${markerFont.variable} ${bodyFont.variable} antialiased`}>
         <Navbar />
         {children}
         <Footer />

@@ -33,7 +33,7 @@ export function StepCard({ step, animationClass, showConnector = false }: StepCa
       </span>
       <StepIcon icon={step.icon} className="mb-4 h-8 w-8 text-brand-charcoal/60" />
       <h3 className="font-heading text-xl text-brand-charcoal">{step.title}</h3>
-      <p className="mt-2 font-body text-sm leading-relaxed text-brand-charcoal/70">
+      <p className="mt-2 font-body text-base leading-relaxed text-brand-charcoal/70">
         {step.description}
       </p>
     </li>

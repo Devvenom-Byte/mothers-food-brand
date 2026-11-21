@@ -35,7 +35,7 @@ export function ProductCard({ product, headingLevel, actionLabel }: ProductCardP
         />
         {/* flex-1 lets the description absorb spare height, so the details and button
           line up across a row whatever the description's length. */}
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-charcoal/80">
+        <p className="mt-2 flex-1 text-base leading-relaxed text-brand-charcoal/80">
           {product.description}
         </p>
         <ProductDetails product={product} className="mt-5" />
