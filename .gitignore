@@ -20,7 +20,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # local env files
-.env*.local
+# Every env file stays out of git (owner-approved 2026-11-21); only an empty example is shared.
+.env*
+!.env.example
 
 # typescript
 *.tsbuildinfo
