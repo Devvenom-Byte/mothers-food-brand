@@ -15,7 +15,10 @@ const config: Config = {
       },
       fontFamily: {
         heading: ["var(--font-heading)", "serif"],
-        body: ["var(--font-body)", "sans-serif"]
+        body: ["var(--font-body)", "sans-serif"],
+        // Hero headline only (owner pick, 2026-11-21). The font is loaded in HeroSection,
+        // so this class only works inside the hero.
+        marker: ["var(--font-marker)", "cursive"]
       },
       colors: {
         brand: {

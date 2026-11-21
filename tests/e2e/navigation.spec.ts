@@ -14,6 +14,14 @@ test("homepage sections appear in the locked order", async ({ page }) => {
   ]);
 });
 
+test("the hero headline uses the marker lettering (owner pick)", async ({ page }) => {
+  await page.goto("/");
+  const font = await page
+    .getByRole("heading", { level: 1 })
+    .evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(font).toContain("Permanent Marker");
+});
+
 test.describe("mobile menu", () => {
   test.skip(({ isMobile }) => !isMobile, "The menu button only shows below the md breakpoint");
 
