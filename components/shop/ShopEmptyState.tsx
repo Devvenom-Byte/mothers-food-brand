@@ -1,13 +1,20 @@
-import { shopEmptyState } from "@/data/shop";
+import type { MessageContent } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 
-// Shown when the selected category has no dishes, with a way back to the full menu.
-export function ShopEmptyState() {
-  const { title, body, cta } = shopEmptyState;
+type ShopEmptyStateProps = {
+  content: MessageContent;
+  // h1 when the message is the whole page (an unknown dish), h2 inside the shop.
+  headingLevel?: "h1" | "h2";
+};
+
+// A short message with a way back to the full menu: an empty category, or a dish that
+// doesn't exist.
+export function ShopEmptyState({ content, headingLevel: Heading = "h2" }: ShopEmptyStateProps) {
+  const { title, body, cta } = content;
 
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-brand-sand bg-white px-6 py-12 text-center shadow-soft">
-      <h2 className="text-2xl font-semibold text-brand-charcoal">{title}</h2>
+      <Heading className="text-2xl font-semibold text-brand-charcoal">{title}</Heading>
       <p className="max-w-md text-sm leading-relaxed text-brand-charcoal/80">{body}</p>
       <Button href={cta.href} variant="secondary" className="mt-2">
         {cta.label}

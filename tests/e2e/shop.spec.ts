@@ -55,9 +55,7 @@ test("the signature dish shows once, as the highlight card, under All and Dishes
   await expect(page.getByRole("heading", { name: "Mauritian Biryani" })).toHaveCount(0);
 });
 
-test("every shop card shows its allergens, and none has a button until product pages exist", async ({
-  page
-}) => {
+test("every shop card shows its allergens and has one link, to its dish page", async ({ page }) => {
   await page.goto("/shop");
   const cards = page.getByRole("article");
 
@@ -65,12 +63,39 @@ test("every shop card shows its allergens, and none has a button until product p
   await expect(cards.getByText(allergensPendingLabel, { exact: true })).toHaveCount(
     products.filter((product) => product.allergens === null).length
   );
-  await expect(cards.getByRole("link")).toHaveCount(0);
+  for (const product of products) {
+    const card = cards.filter({ has: page.getByRole("heading", { name: product.name }) });
+    const links = card.getByRole("link");
+    await expect(links).toHaveCount(1);
+    // The visible button text is part of the name, so voice control users can say it.
+    await expect(links).toHaveAccessibleName(`${product.name}, View details`);
+    await expect(links).toHaveAttribute("href", `/shop/${product.id}`);
+    await expect(card.getByText("View details")).toBeVisible();
+  }
 });
 
-test("homepage cards keep their buttons", async ({ page }) => {
+test("clicking anywhere on a card opens the dish page", async ({ page }) => {
+  await page.goto("/shop");
+  const card = page.getByRole("article").filter({ hasText: "Milk Cake" });
+  // Click where the description is, not the dish name: the card's link layer covers it, so
+  // a real click there must open the dish page. (A locator click on the description itself
+  // is refused by Playwright for exactly that reason: the link layer is on top.)
+  const description = card.getByText("milk-based cake");
+  await description.scrollIntoViewIfNeeded();
+  const box = await description.boundingBox();
+  if (!box) throw new Error("Milk Cake description not rendered");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page).toHaveURL(/\/shop\/milk-cake$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+});
+
+test("homepage cards keep their buttons and open the dish pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "View Product" }).first()).toBeVisible();
+  const cards = page.getByRole("article");
+  await expect(cards.getByText("View Product").first()).toBeVisible();
+  await expect(cards.getByText("Order Now")).toBeVisible();
+  await page.getByRole("link", { name: "Mauritian Biryani" }).click();
+  await expect(page).toHaveURL(/\/shop\/mauritian-biryani$/);
 });
 
 test("cards lift on hover with a mouse, and stay still on phones", async ({ page, isMobile }) => {

@@ -25,12 +25,19 @@ const sizeStyles = {
 };
 
 export type ButtonVariant = keyof typeof variantStyles;
+export type ButtonSize = keyof typeof sizeStyles;
+
+// The button look on its own, for something that must look like a button without being one
+// (e.g. the cue inside a product card, where the whole card is the link).
+export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "md") {
+  return cn(baseStyles, variantStyles[variant], sizeStyles[size]);
+}
 
 type ButtonProps = {
   href?: string;
   children: ReactNode;
   variant?: ButtonVariant;
-  size?: keyof typeof sizeStyles;
+  size?: ButtonSize;
   className?: string;
   // Defaults to "button" so it never submits a form by accident.
   type?: "button" | "submit" | "reset";
@@ -44,7 +51,7 @@ export function Button({
   className,
   type = "button"
 }: ButtonProps) {
-  const styles = cn(baseStyles, variantStyles[variant], sizeStyles[size], className);
+  const styles = cn(buttonClasses(variant, size), className);
 
   if (href) {
     return (

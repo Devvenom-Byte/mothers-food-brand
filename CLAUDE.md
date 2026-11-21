@@ -149,9 +149,8 @@ The owner can also say "show me" at any time for an unscheduled look.
 - Owner facts and photos: TODOs in `data/about.ts`, `data/hero.ts`, `data/finalCta.ts`
 - Stock images: every file in `public/images` is listed in `data/imageCredits.ts` (free Unsplash License only, never Unsplash+); a unit test enforces it
 - Phase 3 groundwork:
-  - Homepage card buttons go to `/shop`, and shop cards have none, until product detail pages exist (M3); then point `featuredProductActions` at them and give shop cards "View details"
-  - Allergens: ask the owner whether cards must name the specific cereal (wheat, barley…) and tree nut (almond, cashew…); if so, extend `data/allergens.ts` before M3
-  - Mauritian Biryani comes with a choice of chicken, lamb or beef: model it as a product option on the detail page (M3) and in the cart (Phase 4); ask the owner whether the price differs by meat
+  - Dish pages (`/shop/[slug]`) show "Ordering opens soon" and no order button until the cart exists (Phase 4); add Product/Offer structured data only once prices and allergens are real
+  - Mauritian Biryani's meat (`option` in `data/products.ts`) becomes a real choice in the cart (Phase 4); ask the owner whether the price differs by meat
   - Price and serves filters: revisit at 20+ products (not useful at 5)
   - Canonical URL for `/shop?category=` views once the live domain exists (needs `metadataBase`, Phase 5)
   - Add a `featured` flag to products if the homepage ever needs a subset (today it shows all)

@@ -1,5 +1,12 @@
-import type { Allergen } from "@/data/allergens";
-import type { LinkItem, SectionHeadingContent } from "@/lib/types";
+import type { ProductAllergen } from "@/data/allergens";
+import type { SectionHeadingContent } from "@/lib/types";
+
+// A choice the customer makes for a dish, e.g. the biryani's meat. Picked in the cart
+// from Phase 4; until then the dish page lists the choices.
+export type ProductOption = {
+  label: string;
+  choices: [string, ...string[]];
+};
 
 export type Product = {
   id: string;
@@ -10,15 +17,19 @@ export type Product = {
   leadTime: string;
   category: ProductCategory;
   // null until the owner confirms them; an empty list means none of the 14 (owner-confirmed only).
-  allergens: Allergen[] | null;
+  allergens: ProductAllergen[] | null;
   // Signature dishes get the full-width highlight card.
   isSignature?: boolean;
+  option?: ProductOption;
 };
 
 export type ProductCategory = "Savoury" | "Sweet";
 
-// Button shown on each card type; omit for cards with no action yet.
-export type ProductActions = { card: LinkItem; signature: LinkItem };
+// Button text on each card type. The whole card links to the dish page (owner pick).
+export type ProductActions = { card: string; signature: string };
+
+// Badge on dishes flagged isSignature.
+export const signatureDishLabel = "Signature Dish";
 
 // Shop filters. `slug` is the URL value (/shop?category=...), `label` the tab text —
 // matching the hero's "Shop Dishes" / "Shop Sweets" — and `value` the Product.category.
@@ -46,7 +57,9 @@ export const products: Product[] = [
     servingSize: "Family tray, serves 4–6",
     price: "£__",
     leadTime: "24 hours",
-    isSignature: true
+    isSignature: true,
+    // TODO (owner): does the price differ by meat?
+    option: { label: "Choose your meat", choices: ["chicken", "lamb", "beef"] }
   },
   {
     id: "sindhi-chicken-biryani",
@@ -92,9 +105,8 @@ export const products: Product[] = [
   }
 ];
 
-// Card buttons on the homepage. The shop shows none until product pages exist (M3).
-// TODO (Phase 3): point these at the product detail pages.
+// Card button text on the homepage ("Order Now" kept by the owner, 2026-11-08).
 export const featuredProductActions: ProductActions = {
-  card: { label: "View Product", href: "/shop" },
-  signature: { label: "Order Now", href: "/shop" }
+  card: "View Product",
+  signature: "Order Now"
 };

@@ -1,18 +1,28 @@
 import type { Product } from "@/data/products";
+import { productFactLabels } from "@/data/productPage";
 import { cn } from "@/lib/cn";
 import { describeAllergens } from "@/lib/products";
 
 type ProductDetailsProps = {
   product: Product;
+  // Dish pages give allergens their own section, so they leave them out here.
+  includeAllergens?: boolean;
   className?: string;
 };
 
-export function ProductDetails({ product, className }: ProductDetailsProps) {
+// Label and value rows for a dish's key facts.
+export function ProductDetails({
+  product,
+  includeAllergens = true,
+  className
+}: ProductDetailsProps) {
   const rows = [
-    { term: "Serves", value: product.servingSize },
-    { term: "Price", value: product.price },
-    { term: "Lead time", value: product.leadTime },
-    { term: "Allergens", value: describeAllergens(product.allergens) }
+    { term: productFactLabels.servingSize, value: product.servingSize },
+    { term: productFactLabels.price, value: product.price },
+    { term: productFactLabels.leadTime, value: product.leadTime },
+    ...(includeAllergens
+      ? [{ term: productFactLabels.allergens, value: describeAllergens(product.allergens) }]
+      : [])
   ];
 
   return (

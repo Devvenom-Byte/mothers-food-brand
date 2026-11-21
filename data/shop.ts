@@ -1,4 +1,11 @@
-import type { LinkItem, SectionHeadingContent } from "@/lib/types";
+import type { ProductActions } from "@/data/products";
+import type { MessageContent, SectionHeadingContent } from "@/lib/types";
+
+// Card button text on the shop; the whole card links to the dish page.
+export const shopCardActions: ProductActions = {
+  card: "View details",
+  signature: "View details"
+};
 
 export const shopMetaTitle = "Homemade Mauritian & Pakistani Menu";
 export const shopMetaDescription =
@@ -20,7 +27,7 @@ export const allCategoriesLabel = "All";
 export const shopKitchenNote =
   "Allergen details for each dish are being confirmed. Please tell us about any allergy before you order.";
 
-export const shopEmptyState: { title: string; body: string; cta: LinkItem } = {
+export const shopEmptyState: MessageContent = {
   title: "Nothing here just yet",
   body: "There are no dishes in this category right now.",
   cta: { label: "See the full menu", href: "/shop" }

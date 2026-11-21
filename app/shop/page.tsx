@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { products } from "@/data/products";
-import { shopHeading, shopKitchenNote, shopMetaDescription, shopMetaTitle } from "@/data/shop";
+import {
+  shopCardActions,
+  shopEmptyState,
+  shopHeading,
+  shopKitchenNote,
+  shopMetaDescription,
+  shopMetaTitle
+} from "@/data/shop";
 import { filterProductsByCategory, findCategoryBySlug } from "@/lib/products";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { CategoryTabs } from "@/components/shop/CategoryTabs";
@@ -31,12 +38,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             {shopKitchenNote}
           </p>
         </div>
-        {/* No card buttons until product detail pages exist (M3). The empty state is defensive:
-            every category has dishes today, so only a future menu change can reach it. */}
+        {/* The empty state is defensive: every category has dishes today, so only a future
+            menu change can reach it. */}
         {visibleProducts.length > 0 ? (
-          <ProductGrid products={visibleProducts} headingLevel="h2" />
+          <ProductGrid products={visibleProducts} headingLevel="h2" actions={shopCardActions} />
         ) : (
-          <ShopEmptyState />
+          <ShopEmptyState content={shopEmptyState} />
         )}
       </Container>
     </main>

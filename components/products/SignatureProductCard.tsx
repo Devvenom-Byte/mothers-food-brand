@@ -1,53 +1,46 @@
 import type { Product } from "@/data/products";
-import type { LinkItem } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
-import { categoryStyles } from "@/components/products/categoryStyles";
+import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
 import { ProductDetails } from "@/components/products/ProductDetails";
-import { Button } from "@/components/ui/Button";
-import { Pill } from "@/components/ui/Pill";
+import { ProductPills } from "@/components/products/ProductPills";
 
 type SignatureProductCardProps = {
   product: Product;
   headingLevel: ProductHeadingLevel;
-  action?: LinkItem;
+  actionLabel: string;
 };
 
-// Full-width highlight card for products flagged isSignature.
+// Full-width highlight card for products flagged isSignature. The whole card links to the
+// dish page (see CardLink).
 export function SignatureProductCard({
   product,
-  headingLevel: Heading,
-  action
+  headingLevel,
+  actionLabel
 }: SignatureProductCardProps) {
-  const styles = categoryStyles[product.category];
-
   return (
     // Lift only, no edge tint: a hover border colour would also repaint the turmeric edge.
     <div className={cardHoverArea}>
       <article
         className={cn(
-          "rounded-2xl border border-l-4 border-brand-sand border-l-brand-turmeric bg-brand-saffron p-8 shadow-soft",
+          "relative rounded-2xl border border-l-4 border-brand-sand border-l-brand-turmeric bg-brand-saffron p-8 shadow-soft",
           cardHoverLift
         )}
       >
-        <div className="mb-4 flex items-center gap-3">
-          <Pill variant="highlight">Signature Dish</Pill>
-          <Pill variant={styles.pill}>{product.category}</Pill>
-        </div>
-        <Heading className="text-3xl font-semibold text-brand-charcoal">{product.name}</Heading>
+        <ProductPills product={product} className="mb-4" />
+        <CardTitleLink
+          product={product}
+          headingLevel={headingLevel}
+          actionLabel={actionLabel}
+          className="text-3xl"
+        />
         <p className="mt-3 max-w-prose text-base leading-relaxed text-brand-charcoal/80">
           {product.description}
         </p>
         {/* Capped width so labels and values stay close on wide screens. */}
         <ProductDetails product={product} className="mt-6 max-w-md" />
-        {action && (
-          <div className="mt-8">
-            <Button href={action.href} variant={styles.button}>
-              {action.label}
-            </Button>
-          </div>
-        )}
+        <CardButtonCue product={product} label={actionLabel} className="mt-8" />
       </article>
     </div>
   );

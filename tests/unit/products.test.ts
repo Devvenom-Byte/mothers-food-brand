@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { products, productCategories } from "@/data/products";
 import { allergenLabels, allergensPendingLabel, noAllergensLabel } from "@/data/allergens";
+import { productMetaDescription, productMetaTitle } from "@/data/productPage";
+import { siteName } from "@/data/site";
 import {
+  categoryOf,
   describeAllergens,
   filterProductsByCategory,
   findCategoryBySlug,
+  findProductBySlug,
+  formatChoices,
   splitSignature
 } from "@/lib/products";
 
@@ -52,8 +57,60 @@ describe("describeAllergens", () => {
   });
 
   it("lists confirmed allergens by their customer-facing names", () => {
-    expect(describeAllergens(["milk", "treeNuts"])).toBe("Milk, Tree nuts");
+    expect(describeAllergens(["milk", "sesame"])).toBe("Milk, Sesame");
     expect(describeAllergens([])).toBe(noAllergensLabel);
+  });
+
+  it("names the specific cereal and tree nut (FSA guidance, owner decision)", () => {
+    expect(
+      describeAllergens([
+        { allergen: "gluten", cereals: ["wheat", "barley"] },
+        { allergen: "treeNuts", nuts: ["almonds", "pistachios"] }
+      ])
+    ).toBe("Cereals containing gluten (wheat, barley), Tree nuts (almonds, pistachios)");
+  });
+});
+
+describe("dish pages", () => {
+  it("each product has a URL-safe slug that finds it again", () => {
+    for (const product of products) {
+      expect(product.id).toMatch(/^[a-z0-9-]+$/);
+      expect(findProductBySlug(products, product.id)).toBe(product);
+    }
+    expect(findProductBySlug(products, "not-a-dish")).toBeUndefined();
+  });
+
+  it("each product maps to a shop category for its back link", () => {
+    for (const product of products) expect(categoryOf(product), product.id).toBeDefined();
+  });
+
+  it("search titles and descriptions fit in search results", () => {
+    for (const product of products) {
+      // The layout template appends " | {siteName}" to the title.
+      expect(
+        `${productMetaTitle(product.name)} | ${siteName}`.length,
+        product.id
+      ).toBeLessThanOrEqual(60);
+      const description = productMetaDescription(
+        product.name,
+        product.servingSize,
+        product.leadTime
+      );
+      expect(description.length, product.id).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+describe("formatChoices", () => {
+  it("joins choices the way a person would say them", () => {
+    expect(formatChoices(["chicken"])).toBe("chicken");
+    expect(formatChoices(["chicken", "lamb"])).toBe("chicken or lamb");
+    expect(formatChoices(["chicken", "lamb", "beef"])).toBe("chicken, lamb or beef");
+  });
+
+  it("gives the biryani its meat choice", () => {
+    const biryani = findProductBySlug(products, "mauritian-biryani");
+    expect(biryani?.option?.choices).toEqual(["chicken", "lamb", "beef"]);
   });
 });
 

@@ -9,8 +9,8 @@ export type ProductHeadingLevel = "h2" | "h3";
 type ProductGridProps = {
   products: Product[];
   headingLevel: ProductHeadingLevel;
-  // Omit for cards with no button (the shop, until product pages exist).
-  actions?: ProductActions;
+  // Button text per card type; every card links to its dish page.
+  actions: ProductActions;
 };
 
 // Signature dishes as full-width cards first, then the rest in two columns.
@@ -25,7 +25,7 @@ export function ProductGrid({ products, headingLevel, actions }: ProductGridProp
           key={product.id}
           product={product}
           headingLevel={headingLevel}
-          action={actions?.signature}
+          actionLabel={actions.signature}
         />
       ))}
       {regular.length > 0 && (
@@ -35,7 +35,7 @@ export function ProductGrid({ products, headingLevel, actions }: ProductGridProp
               key={product.id}
               product={product}
               headingLevel={headingLevel}
-              action={actions?.card}
+              actionLabel={actions.card}
             />
           ))}
         </div>
