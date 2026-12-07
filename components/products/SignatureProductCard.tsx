@@ -1,7 +1,13 @@
 import { signatureDishLabel, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { CardDishArt } from "@/components/products/CardDishArt";
-import { cardBand, cardFrame, cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
+import {
+  cardBand,
+  cardFrame,
+  cardHoverArea,
+  cardHoverLift,
+  cardPress
+} from "@/components/products/cardHover";
 import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
@@ -24,7 +30,10 @@ export function SignatureProductCard({
 }: SignatureProductCardProps) {
   return (
     <div className={cardHoverArea}>
-      <article data-sheet-card className={cn(cardFrame, "bg-brand-saffron", cardHoverLift)}>
+      <article
+        data-sheet-card
+        className={cn(cardFrame, "bg-brand-saffron", cardHoverLift, cardPress)}
+      >
         {/* pointer-events-none: clicks on the sticker fall through to the card's link. */}
         <Sticker shape="tag" className="pointer-events-none absolute -top-4 right-6 z-10">
           {signatureDishLabel}

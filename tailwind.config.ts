@@ -58,6 +58,20 @@ const config: Config = {
       borderWidth: {
         // The stall outline on the header, hero, strip and cards.
         stall: "3px"
+      },
+      // A tapped dish card pops forward before the dish page slides up (owner pick 2B,
+      // components/transitions/sheetTransition.ts). It holds its last frame until the sheet
+      // covers it. Reduced-motion visitors never get it: they skip the whole transition.
+      keyframes: {
+        "card-pop": {
+          to: {
+            transform: "translate(-4px, -4px) scale(1.03)",
+            boxShadow: "10px 10px 0 #2a211b"
+          }
+        }
+      },
+      animation: {
+        "card-pop": "card-pop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards"
       }
     }
   },

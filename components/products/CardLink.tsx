@@ -34,7 +34,10 @@ export function CardTitleLink({
         direction="up"
         aria-label={`${product.name}, ${actionLabel}`}
         className={cn(
-          "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:z-20 focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-4",
+          // While pressed, the card slides 6px right and up to 10px down (out of its hover lift); the
+          // click area stretches back over where it sat (plus the 3px outline), or a click released
+          // near the top or left edge would land outside the link and do nothing.
+          "[-webkit-tap-highlight-color:transparent] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:z-20 focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-4 motion-safe:group-active:after:-left-[9px] motion-safe:group-active:after:-top-[13px]",
           categoryStyles[product.category].focusRing
         )}
       >
