@@ -2,20 +2,22 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-// Every variant gets a visible keyboard focus ring.
+// "Market Stall" style (owner pick, 2026-12-07): a charcoal outline and a hard offset shadow.
+// On hover the button lifts towards the cursor and its shadow grows; pressing pushes it flat.
+// The movement is skipped for people who turn on "reduce motion". Every variant gets a visible
+// keyboard focus ring; on dark or coloured backgrounds pass `focus-visible:outline-white`.
 const baseStyles =
-  "inline-flex items-center justify-center rounded-full py-3 font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal";
+  "inline-flex items-center justify-center rounded-full border-2 border-brand-charcoal py-3 font-semibold shadow-stamp-sm transition duration-150 hover:shadow-stamp-md motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 active:shadow-none motion-safe:active:translate-x-0.5 motion-safe:active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal";
 
 const variantStyles = {
   // Main calls to action and savoury dishes.
   lagoon: "bg-brand-lagoon text-white hover:bg-brand-lagoon-dark",
   // Sweets.
   bougainvillea: "bg-brand-bougainvillea text-white hover:bg-brand-bougainvillea-dark",
+  // Savoury on the lagoon hero, where a lagoon button would disappear (lagoon on cream 5.6:1).
+  cream: "bg-brand-cream text-brand-lagoon hover:bg-white",
   primary: "bg-brand-charcoal text-white hover:bg-brand-spice",
-  secondary:
-    "border border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white",
-  // White outline for dark or photo backgrounds (e.g. the transparent header).
-  "outline-light": "border border-white bg-transparent text-white hover:bg-white/10"
+  secondary: "bg-transparent text-brand-charcoal hover:bg-brand-charcoal hover:text-white"
 };
 
 const sizeStyles = {

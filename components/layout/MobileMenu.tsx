@@ -38,7 +38,7 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
 
   return (
     <div className="md:hidden">
-      {/* Soft dark backing keeps the white icon visible over any page top. */}
+      {/* Charcoal button on the cream header ("Market Stall" style). */}
       <button
         ref={toggleRef}
         type="button"
@@ -46,7 +46,7 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
         aria-controls={panelId}
         aria-label={isOpen ? "Close menu" : "Open menu"}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-black/25 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-charcoal text-brand-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal"
       >
         <svg
           className="h-6 w-6"
@@ -61,12 +61,13 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
         </svg>
       </button>
 
-      {/* Positioned against the sticky header, so it drops down full-width beneath it.
+      {/* Positioned against the sticky header, so it drops down full-width beneath it. It starts
+          on top of the header's bottom edge, so it redraws that charcoal line itself.
           No display class here — it would override the `hidden` attribute. */}
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-t border-white/10 bg-brand-charcoal shadow-soft"
+        className="absolute inset-x-0 top-full border-y-stall border-brand-charcoal bg-brand-cream"
       >
         <nav
           aria-label="Main"
@@ -78,16 +79,12 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="rounded-lg px-2 py-3 text-base font-medium text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className="rounded-lg px-2 py-3 text-base font-bold text-brand-charcoal hover:bg-brand-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-charcoal aria-[current=page]:underline"
             >
               {link.label}
             </Link>
           ))}
-          <Button
-            href={headerCta.href}
-            variant="outline-light"
-            className="mt-3 w-full focus-visible:outline-white"
-          >
+          <Button href={headerCta.href} variant="lagoon" className="mt-3 w-full">
             {headerCta.label}
           </Button>
         </nav>

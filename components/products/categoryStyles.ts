@@ -3,12 +3,12 @@ import type { ButtonVariant } from "@/components/ui/Button";
 import type { PillVariant } from "@/components/ui/Pill";
 
 type CategoryStyle = {
-  button: ButtonVariant;
-  // The card's button darkens when the card is hovered (the whole card is the link).
-  buttonHover: `group-hover:bg-brand-${string}`;
+  // The category's button on the lagoon homepage hero.
+  heroButton: ButtonVariant;
   pill: PillVariant;
-  // The soft category tint a product card's edge takes on hover.
-  hoverTint: `group-hover:border-brand-${string}`;
+  // The coloured top band of a product card ("Market Stall" style, owner pick 2026-12-07).
+  // White text on it: lagoon 6.3:1, bougainvillea 7.1:1.
+  band: `bg-brand-${string}`;
   // Keyboard focus ring drawn around the whole card.
   focusRing: `focus-visible:after:outline-brand-${string}`;
   // The key-facts panel on a dish page (owner pick: text-led with a tinted panel).
@@ -20,18 +20,17 @@ type CategoryStyle = {
 // needs one entry.
 export const categoryStyles: Record<ProductCategory, CategoryStyle> = {
   Savoury: {
-    button: "lagoon",
-    buttonHover: "group-hover:bg-brand-lagoon-dark",
+    // Cream, not lagoon: the hero itself is lagoon.
+    heroButton: "cream",
     pill: "lagoon",
-    hoverTint: "group-hover:border-brand-lagoon/45",
+    band: "bg-brand-lagoon",
     focusRing: "focus-visible:after:outline-brand-lagoon",
     panel: "border-brand-lagoon/25 bg-brand-lagoon-soft"
   },
   Sweet: {
-    button: "bougainvillea",
-    buttonHover: "group-hover:bg-brand-bougainvillea-dark",
+    heroButton: "bougainvillea",
     pill: "bougainvillea",
-    hoverTint: "group-hover:border-brand-bougainvillea/45",
+    band: "bg-brand-bougainvillea",
     focusRing: "focus-visible:after:outline-brand-bougainvillea",
     panel: "border-brand-bougainvillea/25 bg-brand-bougainvillea-soft"
   }

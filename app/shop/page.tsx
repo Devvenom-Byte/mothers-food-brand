@@ -28,7 +28,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const visibleProducts = filterProductsByCategory(products, activeCategory);
 
   return (
-    <main className="bg-brand-linen py-16 sm:py-20">
+    <main className="bg-brand-cream py-16 sm:py-20">
       <Container className="space-y-10">
         <SectionHeading as="h1" {...shopHeading} />
         <div className="space-y-4">

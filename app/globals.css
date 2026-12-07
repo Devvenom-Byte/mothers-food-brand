@@ -7,9 +7,8 @@
 }
 
 body {
-  /* Shows behind the sticky header on pages without a hero, and in the overscroll
-     bounce at the top of the page. (The homepage hero runs under the header instead.) */
-  @apply bg-brand-sky font-body text-brand-charcoal;
+  /* Shows in the overscroll bounce at the top and bottom of the page. */
+  @apply bg-brand-cream font-body text-brand-charcoal;
   /* The marker font has one weight. Without this, browsers smear a fake bold on bold headings.
      Kalam has a real bold (700), which bold everyday text still uses. */
   font-synthesis-weight: none;
@@ -48,10 +47,25 @@ h4 {
   animation-delay: 0.4s;
 }
 
+/* The scrolling trust strip. The track holds two identical halves, so sliding it by half its
+   width lands exactly where it started and the loop has no jump. The speed depends on the
+   track's length: if `repeats` or the items in TrustStrip change, retune the duration
+   (aim for about 70px a second, slow enough to read the longest item on a phone). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
 /* Respect the OS "reduce motion" setting — content appears instantly instead
-   of animating in. */
+   of animating in, and the trust strip stands still (TrustStrip shows a static row). */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-rise {
+  .animate-fade-rise,
+  .animate-marquee {
     animation: none;
   }
 }

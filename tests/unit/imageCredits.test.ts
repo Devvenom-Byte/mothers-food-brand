@@ -1,7 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { heroContent } from "@/data/hero";
 import { imageCredits } from "@/data/imageCredits";
 
 const publicDir = join(process.cwd(), "public");
@@ -34,12 +33,5 @@ describe("image credits", () => {
       expect(imageFiles, credit.file).toContain(credit.file);
       expect(credit.source, credit.file).toMatch(/^https:\/\/unsplash\.com\/photos\//);
     }
-  });
-});
-
-describe("hero background image", () => {
-  it("is either unset or a credited file", () => {
-    const { backgroundImage } = heroContent;
-    if (backgroundImage !== null) expect(imageFiles).toContain(backgroundImage);
   });
 });

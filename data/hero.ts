@@ -5,13 +5,13 @@ import type { LinkItem } from "@/lib/types";
 export type CategoryCta = LinkItem & { category: ProductCategory };
 
 export type HeroContent = {
-  // "..." splits the headline into two lines (two visual beats).
+  // "..." splits the headline into two beats, joined by an ellipsis; the line wraps naturally.
   headline: string;
   subtext: string;
   primaryCta: CategoryCta;
   secondaryCta: CategoryCta;
-  // A photo in public/images, or null for the drawn sunset (sun and palm silhouettes).
-  backgroundImage: string | null;
+  // The round turmeric sticker beside the headline ("Market Stall" style, owner pick 2026-12-07).
+  sticker: string;
 };
 
 export const heroContent: HeroContent = {
@@ -21,7 +21,5 @@ export const heroContent: HeroContent = {
   // Slugs match productCategories in data/products.ts.
   primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet", category: "Sweet" },
   secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury", category: "Savoury" },
-  // Sunset through palm fronds (owner's pick, 2026-11-03). Credited in data/imageCredits.ts.
-  // TODO (owner): longer term, a photo of Mum's own cooking could replace this.
-  backgroundImage: "/images/hero-sunset-palms.jpg"
+  sticker: "Cooked to order"
 };

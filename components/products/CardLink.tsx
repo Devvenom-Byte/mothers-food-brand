@@ -43,20 +43,18 @@ export function CardTitleLink({
 }
 
 type CardButtonCueProps = {
-  product: Product;
   label: string;
   className?: string;
 };
 
 // Looks like a button and tells phone users what a tap does. Hidden from screen readers:
-// the link above already carries this text in its name.
-export function CardButtonCue({ product, label, className }: CardButtonCueProps) {
-  const styles = categoryStyles[product.category];
-
+// the link above already carries this text in its name. A flat charcoal pill: the card around
+// it already has the stall outline and shadow, and it darkens when the card is hovered.
+export function CardButtonCue({ label, className }: CardButtonCueProps) {
   return (
     <span
       aria-hidden="true"
-      className={cn(buttonClasses(styles.button), styles.buttonHover, className)}
+      className={cn(buttonClasses("primary"), "shadow-none group-hover:bg-brand-spice", className)}
     >
       {label}
     </span>
