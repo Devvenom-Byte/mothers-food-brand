@@ -27,13 +27,15 @@ const config: Config = {
           spice: "#8d3d23",
           charcoal: "#2a211b",
           leaf: "#49633a",
-          // Turmeric amber — small highlights: Signature Dish badge, step numbers, ticks
+          // Turmeric amber — stickers and small highlights (hero sticker, Signature Dish sticker,
+          // step numbers); white text only, 5.0:1
           turmeric: "#B45309",
           // Lagoon teal — main calls to action and savoury dishes (white text 6.3:1)
           lagoon: { DEFAULT: "#0E6B68", dark: "#0A5450", soft: "#E3F1EF" },
           // Bougainvillea magenta — sweets (white text 7.1:1)
           bougainvillea: { DEFAULT: "#A3245F", dark: "#841A4B", soft: "#F8E4ED" },
-          // Tropical sky gradient stops — hero background and soft section washes
+          // Former tropical gradient stops, unused since the Market Stall restyle (2026-12-07);
+          // kept until the owner decides whether to remove them
           sky: "#87CEEB",
           sunset: "#F4A460",
           coral: "#E8896A",

@@ -12,14 +12,10 @@ const animationClasses = [
 
 export function HowItWorks() {
   return (
-    <section className="relative bg-brand-cream py-16 sm:py-20">
-      {/* Soft tropical wash over the cream base, echoing the hero gradient. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-sky/30 via-brand-sunset/20 to-brand-coral/30"
-      />
-
-      <Container className="relative space-y-12">
+    // "Market Stall" style (owner pick, 2026-12-07): a flat sand block between charcoal edges
+    // (charcoal text 11:1).
+    <section className="border-y-stall border-brand-charcoal bg-brand-sand py-16 sm:py-20">
+      <Container className="space-y-12">
         <SectionHeading align="center" {...howItWorksHeading} />
 
         {/* An ordered list, because the steps are a sequence. */}

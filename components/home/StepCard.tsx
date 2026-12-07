@@ -1,6 +1,7 @@
 import type { HowItWorksStep } from "@/data/howItWorksSteps";
 import { StepIcon } from "@/components/home/StepIcon";
 import { cn } from "@/lib/cn";
+import { Sticker } from "@/components/ui/Sticker";
 
 type StepCardProps = {
   step: HowItWorksStep;
@@ -10,30 +11,31 @@ type StepCardProps = {
 
 export function StepCard({ step, animationClass, showConnector = false }: StepCardProps) {
   return (
-    // bg-white/80 lets the tropical gradient behind show through softly.
+    // A stall card: charcoal outline and hard shadow, like the product cards.
     <li
       className={cn(
-        "relative flex flex-col items-center rounded-2xl bg-white/80 p-8 text-center shadow-soft",
+        "relative flex flex-col items-center rounded-2xl border-stall border-brand-charcoal bg-brand-linen p-6 text-center shadow-stamp lg:p-8",
         animationClass
       )}
     >
       {/*
-        Dashed connector to the next step, desktop only. It sits in the gap
-        between cards: left-full starts at this card's right edge, w-8 matches
-        the grid's gap-8, and top-[60px] = p-8 (32px) + half the circle (28px).
+        Dashed connector to the next step, desktop only, spanning the gap between cards.
+        Positions count from inside the card's 3px outline: left +3px reaches its outer edge,
+        w-8 matches the grid's gap-8, and top = padding (24px, 32px at lg) + 28px half-circle
+        - 1.5px half line, so the line is centred on the number.
       */}
       {showConnector && (
         <span
           aria-hidden="true"
-          className="absolute left-full top-[60px] hidden w-8 border-t-2 border-dashed border-brand-clay/60 md:block"
+          className="absolute left-[calc(100%+3px)] top-[50.5px] hidden w-8 border-t-stall border-dashed border-brand-charcoal md:block lg:top-[58.5px]"
         />
       )}
-      <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-brand-turmeric text-2xl font-bold text-white">
+      <Sticker shape="number" className="mb-5 -rotate-6">
         {step.number}
-      </span>
-      <StepIcon icon={step.icon} className="mb-4 h-8 w-8 text-brand-charcoal/60" />
+      </Sticker>
+      <StepIcon icon={step.icon} className="mb-4 h-8 w-8 text-brand-charcoal/70" />
       <h3 className="font-heading text-xl text-brand-charcoal">{step.title}</h3>
-      <p className="mt-2 font-body text-base leading-relaxed text-brand-charcoal/70">
+      <p className="mt-2 font-body text-base leading-relaxed text-brand-charcoal/80">
         {step.description}
       </p>
     </li>

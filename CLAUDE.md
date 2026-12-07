@@ -133,7 +133,11 @@ public/               static assets
 
 ### Brand tokens
 
-Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (savoury dishes and general CTAs; white text 6.3:1; `-dark` hover, `-soft` pill tint) · `bougainvillea` #A3245F (sweets; white text 7.1:1; `-dark`, `-soft`) · category CTAs and cards take their colour from `components/products/categoryStyles.ts` · `turmeric` #B45309 (small highlights only: Signature Dish badge, step numbers, ticks) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card)
+Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (savoury dishes and general CTAs; white text 6.3:1; `-dark` hover, `-soft` pill tint) · `bougainvillea` #A3245F (sweets; white text 7.1:1; `-dark`, `-soft`) · category CTAs and cards take their colour from `components/products/categoryStyles.ts` · `turmeric` #B45309 (stickers and small highlights: the hero "Cooked to order" sticker, the Signature Dish sticker, step numbers; white text only, 5.0:1, never charcoal) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card)
+
+### Visual style: "Market Stall"
+
+Owner-approved 2026-12-07, picked from mockups (inspired by Rave Coffee, kept to the palette above): the palette in bold flat blocks, a 3px charcoal outline (`border-stall`) and hard offset shadows (`shadow-stamp-sm` / `-md` / plain / `-lg`), tilted turmeric stickers (`components/ui/Sticker.tsx`), and a scrolling trust strip with a pause button. Buttons and cards take the outline and shadow; hover movement is `motion-safe` only.
 
 ### Typography
 
@@ -178,7 +182,7 @@ The owner can also say "show me" at any time for an unscheduled look.
 
 ## Known follow-ups
 
-- Owner facts and photos: TODOs in `data/about.ts`, `data/hero.ts`, `data/finalCta.ts`
+- Owner facts and photos: TODOs in `data/about.ts`, `data/finalCta.ts`
 - Search indexing is off for the pre-launch preview (`lib/searchIndexing.ts`). Turn it on at launch, with the custom domain.
 - Stock images: every file in `public/images` is listed in `data/imageCredits.ts` (free Unsplash License only, never Unsplash+); a unit test enforces it
 - Phase 3 groundwork:

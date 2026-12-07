@@ -8,26 +8,18 @@ export function FinalCta() {
   const isExternal = contact?.href.startsWith("http") ?? false;
 
   return (
-    // Sky-to-coral gradient with charcoal text, because white fails contrast on these light tones.
-    <section className="relative bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral pb-16 pt-24 sm:pb-20 sm:pt-28">
-      {/* Fades in from the About section's ivory, so the two sections blend rather than meet
-          on a hard line. Keep this colour in step with the section above. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-brand-ivory to-transparent"
-      />
-      <Container width="text" className="relative flex flex-col items-center gap-6 text-center">
-        <h2 className="font-heading text-3xl text-brand-charcoal sm:text-4xl">{title}</h2>
-        <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
-          {body}
-        </p>
-        {/* The button's own charcoal outline defines its edge where the gradient turns coral;
-            a larger focus offset keeps the keyboard ring distinct from it. */}
+    // "Market Stall" style (owner pick, 2026-12-07): a flat bougainvillea block that bookends the
+    // lagoon hero. Cream text on bougainvillea 6.3:1; white focus rings 7.1:1.
+    <section className="border-t-stall border-brand-charcoal bg-brand-bougainvillea py-16 sm:py-20">
+      <Container width="text" className="flex flex-col items-center gap-6 text-center">
+        <h2 className="font-heading text-3xl text-brand-cream sm:text-4xl">{title}</h2>
+        <p className="max-w-2xl text-base leading-relaxed text-brand-cream sm:text-lg">{body}</p>
+        {/* Cream with lagoon text (5.6:1): a lagoon button would sit dull on bougainvillea. */}
         <Button
           href={primaryCta.href}
-          variant="lagoon"
+          variant="cream"
           size="lg"
-          className="focus-visible:outline-offset-4"
+          className="focus-visible:outline-white"
         >
           {primaryCta.label}
         </Button>
@@ -37,7 +29,7 @@ export function FinalCta() {
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
             // Hover thickens the underline rather than changing colour, which would drop contrast.
-            className="text-sm font-semibold text-brand-charcoal underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal"
+            className="-my-3 inline-block py-3 text-sm font-semibold text-brand-cream underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {contact.label}
             {isExternal && <span className="sr-only"> (opens in new tab)</span>}
