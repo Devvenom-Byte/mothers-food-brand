@@ -6,8 +6,8 @@ const variantStyles = {
   highlight: "bg-brand-turmeric text-white",
   // Neutral default for non-category labels (e.g. allergens, serving notes in Phase 3).
   soft: "bg-brand-cream text-brand-spice",
-  // Category labels, tinted to match their category's button colour. The hairline ring
-  // keeps the pill's shape visible on pale cards such as the saffron Signature card.
+  // Category labels, tinted to match their category's colour. The hairline ring keeps the
+  // pill's shape crisp on pale backgrounds such as the dish page.
   lagoon: "bg-brand-lagoon-soft text-brand-lagoon ring-1 ring-inset ring-brand-lagoon/30",
   bougainvillea:
     "bg-brand-bougainvillea-soft text-brand-bougainvillea ring-1 ring-inset ring-brand-bougainvillea/30"

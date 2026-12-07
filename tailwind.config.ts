@@ -8,8 +8,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // Height of the sticky header. The hero pulls itself up by this much so its photo
-      // runs underneath the transparent header.
+      // Height of the sticky header.
       spacing: {
         header: "4.25rem"
       },
@@ -46,8 +45,17 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 10px 30px rgba(42, 33, 27, 0.08)",
-        // Hovered product cards (owner pick: lift and soft tint).
-        lift: "0 18px 40px rgba(42, 33, 27, 0.14)"
+        // "Market Stall" style (owner pick, 2026-12-07): hard charcoal offset shadows, like a
+        // hand-painted stall sign. Buttons sit on stamp-sm and grow to stamp-md on hover;
+        // cards and stickers sit on stamp and grow to stamp-lg.
+        "stamp-sm": "3px 3px 0 #2a211b",
+        "stamp-md": "5px 5px 0 #2a211b",
+        stamp: "6px 6px 0 #2a211b",
+        "stamp-lg": "10px 10px 0 #2a211b"
+      },
+      borderWidth: {
+        // The stall outline on the header, hero, strip and cards.
+        stall: "3px"
       }
     }
   },

@@ -1,10 +1,12 @@
-import type { Product } from "@/data/products";
+import { signatureDishLabel, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
-import { cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
+import { cardBand, cardFrame, cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
 import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
+import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
 import { ProductDetails } from "@/components/products/ProductDetails";
 import { ProductPills } from "@/components/products/ProductPills";
+import { Sticker } from "@/components/ui/Sticker";
 
 type SignatureProductCardProps = {
   product: Product;
@@ -12,35 +14,38 @@ type SignatureProductCardProps = {
   actionLabel: string;
 };
 
-// Full-width highlight card for products flagged isSignature. The whole card links to the
-// dish page (see CardLink).
+// Full-width highlight card for products flagged isSignature, with a "Signature Dish" sticker
+// on its corner in place of the pill. The whole card links to the dish page (see CardLink).
 export function SignatureProductCard({
   product,
   headingLevel,
   actionLabel
 }: SignatureProductCardProps) {
   return (
-    // Lift only, no edge tint: a hover border colour would also repaint the turmeric edge.
     <div className={cardHoverArea}>
-      <article
-        className={cn(
-          "relative rounded-2xl border border-l-4 border-brand-sand border-l-brand-turmeric bg-brand-saffron p-8 shadow-soft",
-          cardHoverLift
-        )}
-      >
-        <ProductPills product={product} className="mb-4" />
-        <CardTitleLink
-          product={product}
-          headingLevel={headingLevel}
-          actionLabel={actionLabel}
-          className="text-3xl"
-        />
-        <p className="mt-3 max-w-prose text-base leading-relaxed text-brand-charcoal/80">
-          {product.description}
-        </p>
-        {/* Capped width so labels and values stay close on wide screens. */}
-        <ProductDetails product={product} className="mt-6 max-w-md" />
-        <CardButtonCue product={product} label={actionLabel} className="mt-8" />
+      <article className={cn(cardFrame, "bg-brand-saffron", cardHoverLift)}>
+        {/* pointer-events-none: clicks on the sticker fall through to the card's link. */}
+        <Sticker shape="tag" className="pointer-events-none absolute -top-4 right-6 z-10">
+          {signatureDishLabel}
+        </Sticker>
+        <div className={cn("px-8 pb-6 pt-8", cardBand, categoryStyles[product.category].band)}>
+          <ProductPills product={product} showSignature={false} />
+          <CardTitleLink
+            product={product}
+            headingLevel={headingLevel}
+            actionLabel={actionLabel}
+            className="mt-3 text-3xl text-white sm:text-4xl"
+          />
+        </div>
+        <div className="grid gap-6 p-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
+          <p className="max-w-prose text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
+            {product.description}
+          </p>
+          <div>
+            <ProductDetails product={product} />
+            <CardButtonCue label={actionLabel} className="mt-6 w-full" />
+          </div>
+        </div>
       </article>
     </div>
   );

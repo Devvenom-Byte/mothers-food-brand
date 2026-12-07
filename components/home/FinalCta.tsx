@@ -8,8 +8,7 @@ export function FinalCta() {
   const isExternal = contact?.href.startsWith("http") ?? false;
 
   return (
-    // Same sky-to-coral gradient as the hero, so the page opens and closes on one scene.
-    // Charcoal text, because white fails contrast on these light tones.
+    // Sky-to-coral gradient with charcoal text, because white fails contrast on these light tones.
     <section className="relative bg-gradient-to-b from-brand-sky via-brand-sunset to-brand-coral pb-16 pt-24 sm:pb-20 sm:pt-28">
       {/* Fades in from the About section's ivory, so the two sections blend rather than meet
           on a hard line. Keep this colour in step with the section above. */}
@@ -22,13 +21,13 @@ export function FinalCta() {
         <p className="max-w-2xl text-base leading-relaxed text-brand-charcoal/85 sm:text-lg">
           {body}
         </p>
-        {/* Charcoal ring defines the button edge where the gradient turns coral;
+        {/* The button's own charcoal outline defines its edge where the gradient turns coral;
             a larger focus offset keeps the keyboard ring distinct from it. */}
         <Button
           href={primaryCta.href}
           variant="lagoon"
           size="lg"
-          className="ring-2 ring-brand-charcoal focus-visible:outline-offset-4"
+          className="focus-visible:outline-offset-4"
         >
           {primaryCta.label}
         </Button>

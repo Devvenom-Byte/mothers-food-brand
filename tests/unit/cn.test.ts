@@ -10,6 +10,14 @@ describe("cn", () => {
     expect(cn("shadow-soft", "shadow-lg")).toBe("shadow-lg");
   });
 
+  it("treats the stamp shadows and stall border as their own utilities", () => {
+    expect(cn("shadow-stamp-sm", "shadow-none")).toBe("shadow-none");
+    expect(cn("border-2", "border-stall")).toBe("border-stall");
+    expect(cn("border-b-stall", "border-brand-charcoal")).toBe(
+      "border-b-stall border-brand-charcoal"
+    );
+  });
+
   it("drops falsy values", () => {
     expect(cn("text-sm", false, undefined, null, "font-semibold")).toBe("text-sm font-semibold");
   });
