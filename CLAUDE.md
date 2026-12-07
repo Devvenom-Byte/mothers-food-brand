@@ -163,6 +163,13 @@ Owner-approved 2026-11-21, picked from mockups:
 
     Her answers unlock ordering (food-info gate: real price and confirmed allergens).
 - Phase 5: GitHub + deployment
+  - **Decision point: split into the real business and the portfolio demo** (owner's request, 2026-12-07). Before the site takes its first real order, stop and ask the owner. Claude can't change repo settings or hosting; the owner does those steps. Recommendation:
+    - **Demo:** today's public repo and `mothers-food-brand.vercel.app` stay as the portfolio piece. Ordering stays off and prices stay placeholders. Business details are removed.
+    - **Business:** a private copy runs the real shop on its own domain.
+      - Hosting: Vercel's free Hobby plan is non-commercial only, so the business needs Vercel Pro or another host.
+      - Repo protection: a private repo on a free GitHub account loses the `main` ruleset, so it needs GitHub Pro or another way to protect `main`.
+    - **Ask the owner:** keep one repo (the private business repo plus a public snapshot) or two that drift apart? What happens to the demo link in job applications?
+    - Going private doesn't hide history: everything committed while public may already be copied, so secrets never go in either repo.
 - Phase 6: Admin + improvements
 - Phase 7: Mobile app
 
