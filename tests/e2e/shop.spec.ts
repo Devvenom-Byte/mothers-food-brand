@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { products } from "@/data/products";
 import { allergensPendingLabel } from "@/data/allergens";
 
@@ -156,6 +156,90 @@ test("homepage cards keep their buttons and open the dish pages", async ({ page 
   await expect(cards.getByText("Order Now")).toBeVisible();
   await page.getByRole("link", { name: "Mauritian Biryani" }).click();
   await expect(page).toHaveURL(/\/shop\/mauritian-biryani$/);
+});
+
+// The press is pure CSS (:active), so these tests hold a pointer down. Playwright's touch
+// taps don't hold, so real phones (iPhone Safari above all) are checked by hand at M6.
+const style = (element: Locator, property: "transform" | "boxShadow" | "animationName") =>
+  element.evaluate((node, name) => getComputedStyle(node)[name], property);
+
+// Holds the pointer down at a point inside the target (default: its centre). The caller lets go.
+async function pressDown(page: Page, target: Locator, at?: { x: number; y: number }) {
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error("Nothing to press");
+  await page.mouse.move(box.x + (at?.x ?? box.width / 2), box.y + (at?.y ?? box.height / 2));
+  await page.mouse.down();
+}
+
+// The stamp shadow's colour, brand charcoal; a pressed card has none left.
+const charcoal = "rgb(42, 33, 27)";
+
+const tresLechesCard = (page: Page) =>
+  page.getByRole("article").filter({ hasText: "Tres Leches Cake" });
+
+test("pressing a card sinks it into its shadow, then it pops forward (owner picks A, 2B)", async ({
+  page
+}) => {
+  await page.goto("/shop");
+  const card = tresLechesCard(page);
+  await pressDown(page, card.getByText("milk-based cake"));
+  await expect.poll(() => style(card, "transform")).toBe("matrix(1, 0, 0, 1, 6, 6)");
+  await expect.poll(() => style(card, "boxShadow")).not.toContain(charcoal);
+
+  // Listen before letting go: the pop starts on the click. The name is kept on <html>,
+  // which outlives the card once the dish page replaces the menu.
+  await card.evaluate((node) =>
+    node.addEventListener(
+      "animationstart",
+      (event) =>
+        (document.documentElement.dataset.cardPop = (event as AnimationEvent).animationName),
+      { once: true }
+    )
+  );
+  await page.mouse.up();
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.cardPop))
+    .toBe("card-pop");
+  await expect(page).toHaveURL(/\/shop\/tres-leches-cake$/);
+});
+
+for (const edge of ["top", "left"] as const) {
+  test(`a click released near a pressed card's ${edge} edge still opens the dish`, async ({
+    page
+  }) => {
+    await page.goto("/shop");
+    const card = tresLechesCard(page);
+    const box = await card.boundingBox();
+    if (!box) throw new Error("No card");
+    // The card slides away from this edge while pressed; the click area must follow.
+    const at = edge === "top" ? { x: box.width / 2, y: 4 } : { x: 3, y: box.height / 2 };
+    await pressDown(page, card, at);
+    await page.mouse.up();
+    await expect(page).toHaveURL(/\/shop\/tres-leches-cake$/);
+  });
+}
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("a pressed card only drops its shadow, like the buttons", async ({ page }) => {
+    await page.goto("/shop");
+    const card = tresLechesCard(page);
+    await pressDown(page, card.getByText("milk-based cake"));
+    await expect.poll(() => style(card, "boxShadow")).not.toContain(charcoal);
+    expect(await style(card, "transform")).toBe("none");
+    await page.mouse.up();
+  });
+});
+
+test("pressing a category tab dips it", async ({ page }) => {
+  await page.goto("/shop");
+  const tab = page.getByRole("link", { name: "Sweets", exact: true });
+  await pressDown(page, tab);
+  await expect.poll(() => style(tab, "transform")).toBe("matrix(1, 0, 0, 1, 0, 2)");
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/shop\?category=sweet$/);
 });
 
 test("cards lift on hover with a mouse, and stay still on phones", async ({ page, isMobile }) => {

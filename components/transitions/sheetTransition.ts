@@ -1,8 +1,10 @@
 import type { SheetDirection } from "@/lib/pageTransition";
 import { waitForRouteChange } from "@/components/transitions/routeChange";
 
-// The class that pops a card forward (keyframes in app/globals.css).
-const popClass = "animate-card-pop";
+// The classes that pop a card forward (keyframes in tailwind.config.ts). transition-none stops
+// the press's spring-back: a running transition would hide the animation (CSS gives
+// transitions priority over animations).
+const popClasses = ["animate-card-pop", "transition-none"];
 let running = false;
 
 export const isSheetTransitionRunning = () => running;
@@ -12,7 +14,9 @@ export const isSheetTransitionRunning = () => running;
 export function resetSheetTransition() {
   running = false;
   delete document.documentElement.dataset.pageTransition;
-  document.querySelectorAll(`.${popClass}`).forEach((card) => card.classList.remove(popClass));
+  document
+    .querySelectorAll(`.${popClasses[0]}`)
+    .forEach((card) => card.classList.remove(...popClasses));
 }
 
 function popCard(card: Element): Promise<void> {
@@ -28,7 +32,7 @@ function popCard(card: Element): Promise<void> {
     // Backup in case animationend never fires.
     const timer = setTimeout(finish, 400);
     card.addEventListener("animationend", onEnd);
-    card.classList.add(popClass);
+    card.classList.add(...popClasses);
   });
 }
 

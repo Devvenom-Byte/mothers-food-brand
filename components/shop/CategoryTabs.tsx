@@ -28,10 +28,12 @@ export function CategoryTabs({ activeSlug }: CategoryTabsProps) {
           href={tab.href}
           aria-current={tab.isActive ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal",
+            // A press dips the tab (owner pick A, 2026-12-07), so a tap on a phone shows. The
+            // browser's own tap highlight is off, since the press is the feedback.
+            "inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition duration-200 [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal active:duration-75 motion-safe:active:translate-y-0.5",
             tab.isActive
               ? "border-brand-charcoal bg-brand-charcoal text-white"
-              : "border-brand-sand bg-white text-brand-charcoal hover:border-brand-charcoal"
+              : "border-brand-sand bg-white text-brand-charcoal hover:border-brand-charcoal active:border-brand-charcoal active:bg-brand-sand"
           )}
         >
           {tab.label}

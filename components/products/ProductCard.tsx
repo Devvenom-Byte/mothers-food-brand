@@ -1,7 +1,13 @@
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { CardDishArt } from "@/components/products/CardDishArt";
-import { cardBand, cardFrame, cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
+import {
+  cardBand,
+  cardFrame,
+  cardHoverArea,
+  cardHoverLift,
+  cardPress
+} from "@/components/products/cardHover";
 import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
@@ -19,7 +25,10 @@ type ProductCardProps = {
 export function ProductCard({ product, headingLevel, actionLabel }: ProductCardProps) {
   return (
     <div className={cardHoverArea}>
-      <article data-sheet-card className={cn("flex h-full flex-col", cardFrame, cardHoverLift)}>
+      <article
+        data-sheet-card
+        className={cn("flex h-full flex-col", cardFrame, cardHoverLift, cardPress)}
+      >
         <div
           className={cn(
             // Same height in two-column rows, so bands with a polaroid line up with bands with a
