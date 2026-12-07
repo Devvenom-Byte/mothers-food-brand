@@ -6,7 +6,9 @@ type AboutImageProps = {
   image: AboutContent["image"];
 };
 
-const frameClass = "relative w-full overflow-hidden rounded-2xl shadow-soft";
+// A stall frame ("Market Stall" style): charcoal outline and hard shadow, like the cards.
+const frameClass =
+  "relative w-full overflow-hidden rounded-2xl border-stall border-brand-charcoal shadow-stamp";
 
 // Shows the cook's photo once one exists. Until then, a decorative brand-coloured
 // panel holds the space, so adding the photo needs no layout change.
@@ -32,16 +34,16 @@ export function AboutImage({ image }: AboutImageProps) {
       aria-hidden="true"
       className={cn(
         frameClass,
-        "aspect-[4/3] bg-gradient-to-br from-brand-sunset/40 via-brand-sand/60 to-brand-coral/40 md:aspect-[4/5] lg:aspect-[5/6]"
+        "aspect-[4/3] bg-brand-bougainvillea-soft md:aspect-[4/5] lg:aspect-[5/6]"
       )}
     >
-      {/* Dot pattern in brand clay — reads as a textile print rather than an empty box. */}
-      <div className="absolute inset-0 bg-[radial-gradient(theme(colors.brand.clay/50%)_1.5px,transparent_1.5px)] bg-[length:18px_18px]" />
+      {/* Dot pattern in bougainvillea — reads as a textile print rather than an empty box. */}
+      <div className="absolute inset-0 bg-[radial-gradient(theme(colors.brand.bougainvillea.DEFAULT/35%)_1.5px,transparent_1.5px)] bg-[length:18px_18px]" />
       {/* Steaming-pot mark, centred on a cream disc. Swap for the brand logo once one exists. */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-28 w-28 items-center justify-center rounded-full bg-brand-cream shadow-soft md:h-36 md:w-36">
+        <div className="flex h-28 w-28 -rotate-6 items-center justify-center rounded-full border-stall border-brand-charcoal bg-brand-cream shadow-stamp md:h-36 md:w-36">
           <svg
-            className="h-14 w-14 text-brand-clay md:h-20 md:w-20"
+            className="h-14 w-14 text-brand-bougainvillea md:h-20 md:w-20"
             viewBox="0 0 64 64"
             fill="none"
             stroke="currentColor"

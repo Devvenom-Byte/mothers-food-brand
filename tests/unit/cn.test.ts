@@ -13,9 +13,9 @@ describe("cn", () => {
   it("treats the stamp shadows and stall border as their own utilities", () => {
     expect(cn("shadow-stamp-sm", "shadow-none")).toBe("shadow-none");
     expect(cn("border-2", "border-stall")).toBe("border-stall");
-    expect(cn("border-b-stall", "border-brand-charcoal")).toBe(
-      "border-b-stall border-brand-charcoal"
-    );
+    for (const side of ["border-y-stall", "border-t-stall", "border-b-stall"]) {
+      expect(cn(side, "border-brand-charcoal")).toBe(`${side} border-brand-charcoal`);
+    }
   });
 
   it("drops falsy values", () => {

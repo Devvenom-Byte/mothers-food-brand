@@ -8,12 +8,5 @@ export type ImageCredit = {
   downloaded: string;
 };
 
-export const imageCredits: ImageCredit[] = [
-  {
-    file: "/images/hero-sunset-palms.jpg",
-    source: "https://unsplash.com/photos/sunset-through-silhouetted-palm-tree-fronds-dY-K81z9LuQ",
-    photographer: "Philipp (@picture_scape)",
-    licence: "Unsplash License",
-    downloaded: "2026-11-03"
-  }
-];
+// Empty for now: the Market Stall hero (2026-12-07) replaced the sunset photo.
+export const imageCredits: ImageCredit[] = [];
