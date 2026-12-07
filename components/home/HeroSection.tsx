@@ -2,7 +2,7 @@ import { heroContent, type HeroContent } from "@/data/hero";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Sticker } from "@/components/ui/Sticker";
+import { HeroSticker } from "@/components/home/HeroSticker";
 
 type HeroSectionProps = {
   // Defaults to the homepage hero; other pages can pass their own content.
@@ -10,7 +10,8 @@ type HeroSectionProps = {
 };
 
 // "Market Stall" style (owner pick, 2026-12-07): a flat lagoon block with a charcoal edge,
-// the headline on the left and a tilted turmeric sticker on the right (below it on phones).
+// the headline on the left and a tilted turmeric sticker among spices on the right (below it
+// on phones).
 // Cream text on lagoon measures 5.6:1.
 export function HeroSection({ content = heroContent }: HeroSectionProps) {
   const { headline, subtext, primaryCta, secondaryCta, sticker } = content;
@@ -56,7 +57,7 @@ export function HeroSection({ content = heroContent }: HeroSectionProps) {
         </div>
 
         <div className="animate-fade-rise animate-delay-400 flex justify-center md:justify-end">
-          <Sticker shape="round">{sticker}</Sticker>
+          <HeroSticker text={sticker} />
         </div>
       </Container>
     </section>

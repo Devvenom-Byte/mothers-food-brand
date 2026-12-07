@@ -1,5 +1,6 @@
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/cn";
+import { CardDishArt } from "@/components/products/CardDishArt";
 import { cardBand, cardFrame, cardHoverArea, cardHoverLift } from "@/components/products/cardHover";
 import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
@@ -13,19 +14,32 @@ type ProductCardProps = {
   actionLabel: string;
 };
 
-// The whole card links to the dish page (see CardLink). The top band takes the category colour.
+// The whole card links to the dish page (see CardLink). The top band takes the category colour
+// and carries the dish's polaroid or painted sticker.
 export function ProductCard({ product, headingLevel, actionLabel }: ProductCardProps) {
   return (
     <div className={cardHoverArea}>
       <article className={cn("flex h-full flex-col", cardFrame, cardHoverLift)}>
-        <div className={cn("px-6 pb-5 pt-6", cardBand, categoryStyles[product.category].band)}>
-          <ProductPills product={product} />
-          <CardTitleLink
-            product={product}
-            headingLevel={headingLevel}
-            actionLabel={actionLabel}
-            className="mt-3 text-2xl text-white"
-          />
+        <div
+          className={cn(
+            // Same height in two-column rows, so bands with a polaroid line up with bands with a
+            // drawing (160px fits the polaroid and a two-line name).
+            "flex items-start gap-3 px-6 pb-5 pt-6 md:min-h-40",
+            cardBand,
+            categoryStyles[product.category].band
+          )}
+        >
+          <div className="min-w-0 flex-1">
+            <ProductPills product={product} />
+            <CardTitleLink
+              product={product}
+              headingLevel={headingLevel}
+              actionLabel={actionLabel}
+              className="mt-3 text-2xl text-white"
+            />
+          </div>
+          {/* Pokes up out of the band, like a photo pinned to the stall. */}
+          <CardDishArt product={product} className="-mr-2 -mt-9" />
         </div>
         {/* flex-1 lets the description absorb spare height, so the details and button
           line up across a row whatever the description's length. */}

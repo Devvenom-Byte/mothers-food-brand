@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { products } from "@/data/products";
+import { illustrativePhotoLabel, products } from "@/data/products";
 import { allergenSection, orderingNote, productFactLabels } from "@/data/productPage";
 
 for (const product of products) {
@@ -37,6 +37,28 @@ for (const product of products) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test("a dish with a stock photo labels it as illustrative, for sighted and screen reader users", async ({
+  page
+}) => {
+  await page.goto("/shop/mauritian-biryani");
+  const main = page.getByRole("main");
+  await expect(
+    main.getByRole("img", { name: new RegExp(`^${illustrativePhotoLabel}: `) })
+  ).toBeVisible();
+  await expect(main.getByText(illustrativePhotoLabel, { exact: true })).toBeVisible();
+});
+
+test("a dish without a photo shows only its drawing, hidden from screen readers", async ({
+  page
+}) => {
+  await page.goto("/shop/milk-cake");
+  const main = page.getByRole("main");
+  // An empty figure would be announced with nothing in it.
+  await expect(main.getByRole("figure")).toHaveCount(0);
+  await expect(main.getByRole("img")).toHaveCount(0);
+  await expect(main.getByText(illustrativePhotoLabel)).toHaveCount(0);
+});
 
 test("the biryani page lists the meat choice", async ({ page }) => {
   await page.goto("/shop/mauritian-biryani");

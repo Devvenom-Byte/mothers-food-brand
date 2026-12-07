@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { products, productCategories } from "@/data/products";
 import { allergenLabels, allergensPendingLabel, noAllergensLabel } from "@/data/allergens";
 import { productMetaDescription, productMetaTitle } from "@/data/productPage";
+import { imageCredits } from "@/data/imageCredits";
 import { siteName } from "@/data/site";
 import {
   categoryLabel,
@@ -117,6 +118,17 @@ describe("formatChoices", () => {
   it("gives the biryani its meat choice", () => {
     const biryani = findProductBySlug(products, "mauritian-biryani");
     expect(biryani?.option?.choices).toEqual(["chicken", "lamb", "beef"]);
+  });
+});
+
+describe("dish photos", () => {
+  // A photo path with a typo or the wrong letter case would ship a broken image (the live
+  // server is case-sensitive), and every stock photo must have its licence recorded.
+  it("credits every dish photo", () => {
+    const credited = imageCredits.map((credit) => credit.file);
+    for (const { photo } of products) {
+      if (photo) expect(credited).toContain(photo.src);
+    }
   });
 });
 

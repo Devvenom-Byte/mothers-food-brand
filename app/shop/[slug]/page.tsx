@@ -6,6 +6,7 @@ import { findProductBySlug } from "@/lib/products";
 import { BackToCategoryLink } from "@/components/products/BackToCategoryLink";
 import { ProductAllergens } from "@/components/products/ProductAllergens";
 import { ProductFactsPanel } from "@/components/products/ProductFactsPanel";
+import { Polaroid } from "@/components/products/Polaroid";
 import { ProductOverview } from "@/components/products/ProductOverview";
 import { Container } from "@/components/ui/Container";
 
@@ -39,9 +40,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <main className="bg-brand-linen py-16 sm:py-20">
       <Container className="space-y-10">
         <BackToCategoryLink product={product} />
+        {/* Phones: description, key facts, then the polaroid, so size and notice stay near
+            the top. Wider: the polaroid fills the space under the description, facts beside. */}
         <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-start lg:gap-12">
           <ProductOverview product={product} />
-          <ProductFactsPanel product={product} />
+          <div className="md:col-start-2 md:row-span-2 md:row-start-1">
+            <ProductFactsPanel product={product} />
+          </div>
+          <Polaroid
+            product={product}
+            size="lg"
+            imageSizes="(min-width: 768px) 320px, 85vw"
+            priority
+            className="mx-auto rotate-2 md:mx-0 md:ml-4 md:max-w-xs"
+          />
         </div>
         <ProductAllergens product={product} />
       </Container>
