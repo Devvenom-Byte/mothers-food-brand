@@ -25,7 +25,7 @@ const contrastOf = (a: Rgba, b: Rgba) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-for (const path of ["/", "/shop", "/shop/milk-cake", "/about", "/contact"]) {
+for (const path of ["/", "/shop", "/shop/tres-leches-cake", "/about", "/contact"]) {
   test(`${path}: header text is readable before scrolling`, async ({ page }) => {
     await page.goto(path);
     const header = page.locator("header").first();

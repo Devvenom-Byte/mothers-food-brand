@@ -15,7 +15,7 @@ import { buttonClasses } from "@/components/ui/Button";
 type CardTitleLinkProps = {
   product: Product;
   headingLevel: ProductHeadingLevel;
-  // The visible button text, added to the link's name ("Milk Cake, View details") so voice
+  // The visible button text, added to the link's name ("Tres Leches Cake, View details") so voice
   // control users can say what they see (WCAG 2.5.3, label in name).
   actionLabel: string;
   className?: string;

@@ -76,17 +76,17 @@ test("every shop card shows its allergens and has one link, to its dish page", a
 
 test("clicking anywhere on a card opens the dish page", async ({ page }) => {
   await page.goto("/shop");
-  const card = page.getByRole("article").filter({ hasText: "Milk Cake" });
+  const card = page.getByRole("article").filter({ hasText: "Tres Leches Cake" });
   // Click where the description is, not the dish name: the card's link layer covers it, so
   // a real click there must open the dish page. (A locator click on the description itself
   // is refused by Playwright for exactly that reason: the link layer is on top.)
   const description = card.getByText("milk-based cake");
   await description.scrollIntoViewIfNeeded();
   const box = await description.boundingBox();
-  if (!box) throw new Error("Milk Cake description not rendered");
+  if (!box) throw new Error("Tres Leches Cake description not rendered");
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await expect(page).toHaveURL(/\/shop\/milk-cake$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+  await expect(page).toHaveURL(/\/shop\/tres-leches-cake$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres Leches Cake");
 });
 
 test("opening a dish plays the sheet transition, and Back slides it away", async ({ page }) => {
@@ -104,8 +104,8 @@ test("opening a dish plays the sheet transition, and Back slides it away", async
   const seen = () =>
     page.evaluate(() => (window as unknown as { seenTransitions: string[] }).seenTransitions);
 
-  await page.getByRole("link", { name: "Milk Cake, View details" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+  await page.getByRole("link", { name: "Tres Leches Cake, View details" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres Leches Cake");
   expect(await seen()).toEqual(["up"]);
   // Cleared afterwards, so later navigations aren't styled by a stale transition.
   await expect(page.locator("html")).not.toHaveAttribute("data-page-transition");
@@ -129,8 +129,10 @@ test("double-clicking a card opens the dish page once, without freezing", async 
     };
   });
   await page.goto("/shop");
-  await page.getByRole("link", { name: "Milk Cake, View details" }).dblclick();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake", { timeout: 1200 });
+  await page.getByRole("link", { name: "Tres Leches Cake, View details" }).dblclick();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres Leches Cake", {
+    timeout: 1200
+  });
   await expect(page.locator("html")).not.toHaveAttribute("data-page-transition", {
     timeout: 1200
   });
@@ -142,8 +144,8 @@ test("double-clicking a card opens the dish page once, without freezing", async 
 test("with reduced motion, dish links navigate without any transition", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/shop");
-  await page.getByRole("link", { name: "Milk Cake, View details" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+  await page.getByRole("link", { name: "Tres Leches Cake, View details" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres Leches Cake");
   await expect(page.locator("html")).not.toHaveAttribute("data-page-transition");
 });
 
@@ -158,7 +160,7 @@ test("homepage cards keep their buttons and open the dish pages", async ({ page 
 
 test("cards lift on hover with a mouse, and stay still on phones", async ({ page, isMobile }) => {
   await page.goto("/shop");
-  const card = page.getByRole("article").filter({ hasText: "Milk Cake" });
+  const card = page.getByRole("article").filter({ hasText: "Tres Leches Cake" });
   const transform = () => card.evaluate((element) => getComputedStyle(element).transform);
 
   expect(await transform()).toBe("none");
