@@ -1,15 +1,16 @@
-import Link from "next/link";
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { productHref } from "@/lib/products";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
+import { SheetLink } from "@/components/transitions/SheetLink";
 import { buttonClasses } from "@/components/ui/Button";
 
 // Owner pick: the whole card opens the dish page, and it also shows a button.
 // The dish name is the one real link (one Tab stop); its ::after stretches over the card
 // (which must be `relative`), so a click anywhere opens the page and keyboard focus draws a
-// ring around the whole card.
+// ring around the whole card. A click pops the card forward and slides the dish page up
+// (SheetLink, owner pick 2B).
 
 type CardTitleLinkProps = {
   product: Product;
@@ -28,8 +29,9 @@ export function CardTitleLink({
 }: CardTitleLinkProps) {
   return (
     <Heading className={cn("font-semibold text-brand-charcoal", className)}>
-      <Link
+      <SheetLink
         href={productHref(product)}
+        direction="up"
         aria-label={`${product.name}, ${actionLabel}`}
         className={cn(
           "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:z-20 focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-4",
@@ -37,7 +39,7 @@ export function CardTitleLink({
         )}
       >
         {product.name}
-      </Link>
+      </SheetLink>
     </Heading>
   );
 }

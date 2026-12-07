@@ -69,3 +69,55 @@ h4 {
     animation: none;
   }
 }
+
+/* Sheet page transition (owner pick 2B, components/transitions/SheetLink.tsx). Only the dish
+   page's <main> slides, as a sheet with a charcoal top edge: it is named dish-sheet only while
+   a transition runs (app/shop/[slug]/page.tsx). "up" keeps the old menu still and slides the
+   sheet over it; "down" slides the sheet away to show the menu. The header swaps instantly,
+   so an open mobile menu doesn't ghost over the sheet. Blend modes go back to normal because
+   every layer is fully opaque. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+html[data-page-transition]::view-transition-old(root),
+html[data-page-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-page-transition="up"]::view-transition-new(root) {
+  opacity: 0;
+}
+
+html[data-page-transition]::view-transition-old(dish-sheet),
+html[data-page-transition]::view-transition-new(dish-sheet) {
+  animation: none;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -3px 0 theme("colors.brand.charcoal");
+}
+
+html[data-page-transition="up"]::view-transition-group(dish-sheet) {
+  animation: sheet-up 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-page-transition="down"]::view-transition-group(dish-sheet) {
+  animation: sheet-down 300ms ease-in forwards;
+}
+
+html[data-page-transition]::view-transition-old(site-header) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-page-transition]::view-transition-new(site-header) {
+  animation: none;
+}

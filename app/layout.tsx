@@ -4,6 +4,7 @@ import { Kalam, Permanent_Marker } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { RouteChangeSignal } from "@/components/transitions/RouteChangeSignal";
 import { siteName } from "@/data/site";
 import { robotsMetadata } from "@/lib/searchIndexing";
 
@@ -45,6 +46,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <RouteChangeSignal />
       </body>
     </html>
   );

@@ -60,6 +60,32 @@ test("a dish without a photo shows only its drawing, hidden from screen readers"
   await expect(main.getByText(illustrativePhotoLabel)).toHaveCount(0);
 });
 
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`"Back to Dishes" returns to the card that was opened (${reducedMotion} motion)`, async ({
+    page
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/shop?category=savoury");
+    await page.getByRole("link", { name: "Mixed Pakora Box, View details" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mixed Pakora Box");
+
+    await page.getByRole("link", { name: "Back to Dishes" }).click();
+    await expect(page).toHaveURL(/\/shop\?category=savoury$/);
+    const cardLink = page.getByRole("link", { name: "Mixed Pakora Box, View details" });
+    await expect(cardLink).toBeFocused();
+    await expect(cardLink).toBeInViewport();
+  });
+}
+
+test("the dish page only becomes a sliding sheet while a transition runs", async ({ page }) => {
+  await page.goto("/shop/milk-cake");
+  const sheetName = () =>
+    page.getByRole("main").evaluate((main) => getComputedStyle(main).viewTransitionName);
+  expect(await sheetName()).toBe("none");
+  await page.evaluate(() => (document.documentElement.dataset.pageTransition = "down"));
+  expect(await sheetName()).toBe("dish-sheet");
+});
+
 test("the biryani page lists the meat choice", async ({ page }) => {
   await page.goto("/shop/mauritian-biryani");
   await expect(page.getByRole("region", { name: "Choose your meat" })).toBeVisible();

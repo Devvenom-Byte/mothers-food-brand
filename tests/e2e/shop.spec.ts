@@ -89,6 +89,64 @@ test("clicking anywhere on a card opens the dish page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
 });
 
+test("opening a dish plays the sheet transition, and Back slides it away", async ({ page }) => {
+  await page.goto("/shop");
+  // Records every value <html data-page-transition> takes, so the test sees the transition
+  // even though it is over in well under a second.
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    (window as unknown as { seenTransitions: string[] }).seenTransitions = seen;
+    new MutationObserver(() => {
+      const value = document.documentElement.dataset.pageTransition;
+      if (value) seen.push(value);
+    }).observe(document.documentElement, { attributeFilter: ["data-page-transition"] });
+  });
+  const seen = () =>
+    page.evaluate(() => (window as unknown as { seenTransitions: string[] }).seenTransitions);
+
+  await page.getByRole("link", { name: "Milk Cake, View details" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+  expect(await seen()).toEqual(["up"]);
+  // Cleared afterwards, so later navigations aren't styled by a stale transition.
+  await expect(page.locator("html")).not.toHaveAttribute("data-page-transition");
+
+  await page.getByRole("link", { name: "Back to Sweets" }).click();
+  await expect(page).toHaveURL(/\/shop\?category=sweet$/);
+  await expect(page.locator("html")).not.toHaveAttribute("data-page-transition");
+  expect(await seen()).toEqual(["up", "down"]);
+});
+
+test("double-clicking a card opens the dish page once, without freezing", async ({ page }) => {
+  // Counts view transitions: a second one would cut the first short and freeze the screen
+  // until it timed out, which the page's HTML alone wouldn't show.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    const counted = window as unknown as { viewTransitions: number };
+    counted.viewTransitions = 0;
+    document.startViewTransition = (...args: Parameters<typeof start>) => {
+      counted.viewTransitions += 1;
+      return start(...args);
+    };
+  });
+  await page.goto("/shop");
+  await page.getByRole("link", { name: "Milk Cake, View details" }).dblclick();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake", { timeout: 1200 });
+  await expect(page.locator("html")).not.toHaveAttribute("data-page-transition", {
+    timeout: 1200
+  });
+  expect(
+    await page.evaluate(() => (window as unknown as { viewTransitions: number }).viewTransitions)
+  ).toBe(1);
+});
+
+test("with reduced motion, dish links navigate without any transition", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/shop");
+  await page.getByRole("link", { name: "Milk Cake, View details" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Milk Cake");
+  await expect(page.locator("html")).not.toHaveAttribute("data-page-transition");
+});
+
 test("homepage cards keep their buttons and open the dish pages", async ({ page }) => {
   await page.goto("/");
   const cards = page.getByRole("article");
