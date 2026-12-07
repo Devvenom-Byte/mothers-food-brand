@@ -13,7 +13,7 @@ export default function ContactPage() {
         />
         <div className="rounded-2xl border border-brand-sand bg-white p-6 shadow-soft">
           <p className="text-sm leading-relaxed text-brand-charcoal/85">
-            Add your preferred contact details here (phone, WhatsApp, and email) once ready.
+            Contact details coming soon.
           </p>
         </div>
       </Container>

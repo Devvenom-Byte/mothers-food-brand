@@ -1,7 +1,7 @@
 // Security headers sent with every page (owner-approved 2026-11-21, from the security
 // engineer's first pass). Kept here so they can be unit-tested; next.config.ts applies them.
 
-type Header = { key: string; value: string };
+export type Header = { key: string; value: string };
 
 // Content Security Policy: only our own scripts, styles, images and fonts load, nothing can
 // frame the site, and forms only post to us.

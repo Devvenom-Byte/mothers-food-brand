@@ -19,6 +19,12 @@ test("pages send the security headers and nothing is blocked by the content poli
     expect(headers["x-content-type-options"], path).toBe("nosniff");
     expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
     expect(headers["x-powered-by"], path).toBeUndefined();
+    // Pre-launch: kept out of search results (lib/searchIndexing.ts).
+    expect(headers["x-robots-tag"], path).toBe("noindex, nofollow");
+    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute(
+      "content",
+      "noindex, nofollow"
+    );
     await page.waitForLoadState("networkidle");
   }
   expect(blocked).toEqual([]);

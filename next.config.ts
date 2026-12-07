@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
+import { robotsHeaders } from "./lib/searchIndexing";
 import { securityHeaders } from "./lib/securityHeaders";
 
 export default function nextConfig(phase: string): NextConfig {
@@ -13,7 +14,7 @@ export default function nextConfig(phase: string): NextConfig {
     // can't overwrite the files a running dev server is serving.
     distDir: isDev ? ".next-dev" : ".next",
     async headers() {
-      return [{ source: "/:path*", headers: securityHeaders(isDev) }];
+      return [{ source: "/:path*", headers: [...securityHeaders(isDev), ...robotsHeaders] }];
     }
   };
 }
