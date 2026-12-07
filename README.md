@@ -4,6 +4,8 @@ A website for a real home-kitchen food business selling homemade Mauritian and P
 
 It is a live project in progress: the homepage, shop and dish pages are built; the cart and Stripe checkout come next.
 
+**Live demo: [mothers-food-brand.vercel.app](https://mothers-food-brand.vercel.app)**. This is a pre-launch preview: ordering is switched off and prices are placeholders.
+
 ## Stack
 
 - **Next.js 15** (App Router, Server Components by default) and **React 19**
@@ -67,7 +69,7 @@ npm run test:e2e   # browser tests (run `npx playwright install` once first)
 2. Homepage ✅
 3. Shop and dish pages ✅
 4. Cart and Stripe Checkout (in progress)
-5. Deployment
+5. Deployment (preview live)
 6. Order admin
 7. Mobile app
 
