@@ -1,71 +1,74 @@
-# Mother's Food Brand Website
+# Mother's Food Brand
 
-Frontend scaffold using Next.js (App Router) + Tailwind CSS.
+A website for a real home-kitchen food business selling homemade Mauritian and Pakistani food, cooked to order for collection or local delivery.
+
+It is a live project in progress: the homepage, shop and dish pages are built; the cart and Stripe checkout come next.
 
 ## Stack
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+- **Next.js 15** (App Router, Server Components by default) and **React 19**
+- **TypeScript** (strict; every prop and data shape typed)
+- **Tailwind CSS 3** with a custom brand token palette, and `clsx` + `tailwind-merge`
+- **Vitest** unit tests and **Playwright** browser tests, including **axe-core** accessibility checks
 
-## Run Locally
+## What's built
 
-1. Install Node.js 20+.
-2. Install dependencies:
+- **Homepage**: hero, trust strip, featured dishes, how ordering works, about and a final call to action
+- **Shop** (`/shop`): category tabs driven by the URL (`?category=`), with an empty state
+- **Dish pages** (`/shop/[slug]`): statically generated, with allergen information laid out to UK food-information rules and a custom 404 page
+- **Responsive navigation**, with an accessible mobile menu
+
+## Engineering highlights
+
+- **Content separated from components.** All copy, products and allergens live in `data/`, so components stay presentational and content changes never touch markup.
+- **Security headers** (Content Security Policy, HSTS, `nosniff`, Referrer and Permissions policies). They live in `lib/securityHeaders.ts` and are covered by unit and browser tests.
+- **Accessibility**: WCAG AA contrast, semantic HTML, visible focus states and automated axe scans in the browser tests.
+- **Quality gate**: `npm run check` runs typecheck, lint, the Prettier format check, unit tests, the production build and the browser tests. A pre-commit hook runs the fast checks on every commit.
+- **Image licensing enforced by a test.** Every stock image must have a credit entry in `data/imageCredits.ts`.
+- **AI-assisted workflow.** Built with Claude Code as a pair programmer, inside a defined team process: brief, build, verify, review, then owner sign-off. The agents, skills and rules are in `.claude/` and `CLAUDE.md`.
+
+## Project structure
+
+```
+app/          routes (App Router); pages compose sections
+components/
+  ui/         generic building blocks: Button, Container, Pill, SectionHeading
+  layout/     Navbar, Footer, MobileMenu
+  home/       homepage sections
+  products/   product cards and details, reused by the shop
+  shop/       shop listing pieces
+data/         all site content and products
+lib/          helpers, shared types, security headers
+tests/        unit (Vitest) and e2e (Playwright)
+```
+
+## Run locally
+
+Requires Node.js 20+.
 
 ```bash
+git clone https://github.com/Devvenom-Byte/mothers-food-brand.git
+cd mothers-food-brand
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-3. Start dev server:
+Other scripts:
 
 ```bash
-npm run dev
+npm run check      # full quality gate
+npm test           # unit tests
+npm run test:e2e   # browser tests (run `npx playwright install` once first)
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000).
+## Roadmap
 
-## Show it on another PC (step by step)
+1. Brand direction and scaffold ✅
+2. Homepage ✅
+3. Shop and dish pages ✅
+4. Cart and Stripe Checkout (in progress)
+5. Deployment
+6. Order admin
+7. Mobile app
 
-The site runs on that PC only; nothing goes online. Allow about 15 minutes the first time.
-
-1. **Install two free programs** (accept the default options):
-   - Git: https://git-scm.com/downloads
-   - Node.js, the "LTS" version: https://nodejs.org
-2. **Open a terminal.** On Windows, press the Start key, type `Terminal`, press Enter.
-3. **Download the project.** Type this and press Enter (the repository is private, so a GitHub sign-in window opens the first time; sign in with your account):
-
-   ```bash
-   git clone <repository link from GitHub>
-   ```
-
-4. **Go into the project folder** (it has the same name as the repository):
-
-   ```bash
-   cd <repository name>
-   ```
-
-5. **Install what the site needs.** First time only; it takes a few minutes:
-
-   ```bash
-   npm install
-   ```
-
-6. **Start the site:**
-
-   ```bash
-   npm run dev
-   ```
-
-7. **Open http://localhost:3000** in the browser.
-8. **To stop it**, click in the terminal and press `Ctrl + C`.
-
-**Getting the latest version later:** open a terminal in the project folder and run `git pull`, then `npm install`, then `npm run dev`.
-
-## Key Folders
-
-- `app/` - App Router pages and layout
-- `components/` - reusable UI components
-- `data/` - product/menu data
-- `lib/` - helper utilities
+Prices and allergen details are placeholders until the kitchen confirms them, and ordering stays switched off until then.
