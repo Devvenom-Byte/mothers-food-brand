@@ -24,5 +24,26 @@ export const imageCredits: ImageCredit[] = [
     photographer: "Abhijit Biswas (@bantisona)",
     licence: "Unsplash License",
     downloaded: "2026-12-07"
+  },
+  {
+    file: "/images/dishes/sindhi-chicken-biryani.jpg",
+    source: "https://unsplash.com/photos/a-white-plate-topped-with-rice-and-meat-q29oNjt3sEQ",
+    photographer: "Sarabjeet Singh (@slurp123)",
+    licence: "Unsplash License",
+    downloaded: "2026-12-07"
+  },
+  {
+    file: "/images/dishes/tres-leches-cake.jpg",
+    source: "https://unsplash.com/photos/a-piece-of-cake-on-a-plate-with-raspberries-ktMYoCGWqbo",
+    photographer: "Ivana M. (@ivfreedom)",
+    licence: "Unsplash License",
+    downloaded: "2026-12-07"
+  },
+  {
+    file: "/images/dishes/chocolate-brownie.jpg",
+    source: "https://unsplash.com/photos/a-rich-chocolate-brownie-on-a-white-plate-yBNwcGFDqBk",
+    photographer: "Arwen (@arwen42)",
+    licence: "Unsplash License",
+    downloaded: "2026-12-07"
   }
 ];

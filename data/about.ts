@@ -23,7 +23,7 @@ export const aboutContent: AboutContent = {
   eyebrow: "Meet the Cook",
   title: "Mauritian and Pakistani, cooked the way I cook at home",
   paragraphs: [
-    "Every dish on this menu is one I make for my own family: the biryani, the pakoras, the milk cake. Nothing is made any differently for you.",
+    "Every dish on this menu is one I make for my own family: the biryani, the pakoras, the tres leches cake. Nothing is made any differently for you.",
     "My kitchen brings two food traditions together, the fragrant, layered cooking of Mauritius and the bold masalas of Pakistan. They share my stove at home, and now they can share your table.",
     "Whatever you order, I hope it tastes like a meal at home."
   ],

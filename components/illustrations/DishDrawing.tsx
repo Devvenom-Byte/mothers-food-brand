@@ -50,7 +50,7 @@ const drawings: Record<DishDrawingName, ReactNode> = {
       <path d="M96 40l12 8-6 10z" fill="#A8D046" />
     </g>
   ),
-  milkCake: (
+  tresLeches: (
     <g {...ink}>
       <path d="M16 46l44-18 44 18v30L60 94 16 76z" fill="#E8C690" />
       <path d="M16 46l44-18 44 18-44 18z" fill="#C98B3A" />

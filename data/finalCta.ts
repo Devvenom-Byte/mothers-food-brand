@@ -17,7 +17,7 @@ export type FinalCtaContent = {
 */
 export const finalCta: FinalCtaContent = {
   title: "Home cooking, made to order for you",
-  body: "Biryani for Sunday lunch or a milk cake for a birthday: tell us your date and Mum will start cooking.",
+  body: "Biryani for Sunday lunch or a tres leches cake for a birthday: tell us your date and Mum will start cooking.",
   primaryCta: { label: "See the Menu", href: "/shop" },
   contact: null
 };

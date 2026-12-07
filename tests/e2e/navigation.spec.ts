@@ -23,7 +23,7 @@ test("headings use the marker lettering and everyday text uses Kalam (owner pick
   await page.goto("/");
   expect(await fontOf(page.getByRole("heading", { level: 1 }))).toContain("Permanent Marker");
 
-  await page.goto("/shop/milk-cake");
+  await page.goto("/shop/tres-leches-cake");
   const main = page.getByRole("main");
   expect(await fontOf(page.getByRole("heading", { name: "Allergens" }))).toContain(
     "Permanent Marker"

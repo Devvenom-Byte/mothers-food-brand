@@ -52,7 +52,10 @@ test("a dish with a stock photo labels it as illustrative, for sighted and scree
 test("a dish without a photo shows only its drawing, hidden from screen readers", async ({
   page
 }) => {
-  await page.goto("/shop/milk-cake");
+  // Every dish has a photo today; this runs again as soon as one doesn't.
+  const dish = products.find((product) => product.photo === null);
+  test.skip(!dish, "Every dish has a photo");
+  await page.goto(`/shop/${dish?.id}`);
   const main = page.getByRole("main");
   // An empty figure would be announced with nothing in it.
   await expect(main.getByRole("figure")).toHaveCount(0);
@@ -78,7 +81,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 }
 
 test("the dish page only becomes a sliding sheet while a transition runs", async ({ page }) => {
-  await page.goto("/shop/milk-cake");
+  await page.goto("/shop/tres-leches-cake");
   const sheetName = () =>
     page.getByRole("main").evaluate((main) => getComputedStyle(main).viewTransitionName);
   expect(await sheetName()).toBe("none");
@@ -96,7 +99,7 @@ test("the biryani page lists the meat choice", async ({ page }) => {
 });
 
 test("the back link returns to the dish's own category", async ({ page }) => {
-  await page.goto("/shop/milk-cake");
+  await page.goto("/shop/tres-leches-cake");
   await page.getByRole("link", { name: "Back to Sweets" }).click();
   await expect(page).toHaveURL(/\/shop\?category=sweet$/);
 
@@ -121,7 +124,7 @@ test("a card is one Tab stop with a focus ring around the whole card", async ({
 }) => {
   test.skip(isMobile, "Keyboard focus is checked on desktop");
   await page.goto("/shop");
-  const link = page.getByRole("link", { name: "Milk Cake" });
+  const link = page.getByRole("link", { name: "Tres Leches Cake" });
   await link.focus();
   await expect(link).toBeFocused();
 

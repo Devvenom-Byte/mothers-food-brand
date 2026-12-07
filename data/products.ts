@@ -30,7 +30,7 @@ export type Product = {
   photo: ProductPhoto | null;
 };
 
-export type DishDrawingName = "biryani" | "pakora" | "milkCake" | "brownie";
+export type DishDrawingName = "biryani" | "pakora" | "tresLeches" | "brownie";
 
 export type ProductPhoto = {
   // A file in public/images/dishes, credited in data/imageCredits.ts (a unit test checks).
@@ -98,7 +98,11 @@ export const products: Product[] = [
     category: "Savoury",
     allergens: null,
     drawing: "biryani",
-    photo: null
+    photo: {
+      src: "/images/dishes/sindhi-chicken-biryani.jpg",
+      alt: "A plate of chicken biryani with fried onions and mint",
+      illustrative: true
+    }
   },
   {
     id: "mixed-pakora-box",
@@ -118,16 +122,20 @@ export const products: Product[] = [
     }
   },
   {
-    id: "milk-cake",
-    name: "Milk Cake",
+    id: "tres-leches-cake",
+    name: "Tres Leches Cake",
     description: "Soft and moist milk-based cake with a comforting sweetness and light crumb.",
     servingSize: "8-inch tray, serves 8–10",
     price: "£__",
     leadTime: "24–48 hours",
     category: "Sweet",
     allergens: null,
-    drawing: "milkCake",
-    photo: null
+    drawing: "tresLeches",
+    photo: {
+      src: "/images/dishes/tres-leches-cake.jpg",
+      alt: "A slice of tres leches cake with raspberries",
+      illustrative: true
+    }
   },
   {
     id: "chocolate-brownie-box",
@@ -139,7 +147,11 @@ export const products: Product[] = [
     category: "Sweet",
     allergens: null,
     drawing: "brownie",
-    photo: null
+    photo: {
+      src: "/images/dishes/chocolate-brownie.jpg",
+      alt: "A square of fudgy chocolate brownie on a white plate",
+      illustrative: true
+    }
   }
 ];
 

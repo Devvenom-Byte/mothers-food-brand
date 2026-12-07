@@ -9,7 +9,7 @@ const pages = [
   "/shop",
   "/shop?category=sweet",
   "/shop/mauritian-biryani",
-  "/shop/milk-cake",
+  "/shop/tres-leches-cake",
   "/shop/not-a-dish",
   "/about",
   "/contact"
