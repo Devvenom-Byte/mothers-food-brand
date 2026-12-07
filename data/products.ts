@@ -21,7 +21,27 @@ export type Product = {
   // Signature dishes get the full-width highlight card.
   isSignature?: boolean;
   option?: ProductOption;
+  // The painted sticker on the card band, and the polaroid's picture until there is a photo.
+  drawing: DishDrawingName;
+  // The polaroid photo, or null to show the drawing. Stock photos (owner's call, 2026-12-07)
+  // are `illustrative` and labelled so, until Mum's own photos replace them. Stock shots must
+  // not show ingredients the dish may not have, such as nuts or cheese, while allergens are
+  // unconfirmed.
+  photo: ProductPhoto | null;
 };
+
+export type DishDrawingName = "biryani" | "pakora" | "milkCake" | "brownie";
+
+export type ProductPhoto = {
+  // A file in public/images/dishes, credited in data/imageCredits.ts (a unit test checks).
+  src: `/images/dishes/${string}`;
+  // What the photo shows. A stock photo's alt gets "Illustrative photo: " in front.
+  alt: string;
+  illustrative: boolean;
+};
+
+// Written under every stock photo, so nobody mistakes it for Mum's own dish.
+export const illustrativePhotoLabel = "Illustrative photo";
 
 export type ProductCategory = "Savoury" | "Sweet";
 
@@ -54,6 +74,12 @@ export const products: Product[] = [
       "A fragrant, slow-cooked biryani rooted in Mauritian tradition. Layered basmati rice with your choice of tender spiced chicken, lamb or beef.",
     category: "Savoury",
     allergens: null,
+    drawing: "biryani",
+    photo: {
+      src: "/images/dishes/chicken-biryani.jpg",
+      alt: "A plate of chicken biryani with fried onions, mint and cucumber",
+      illustrative: true
+    },
     servingSize: "Family tray, serves 4–6",
     price: "£__",
     leadTime: "24 hours",
@@ -70,7 +96,9 @@ export const products: Product[] = [
     price: "£__",
     leadTime: "24 hours",
     category: "Savoury",
-    allergens: null
+    allergens: null,
+    drawing: "biryani",
+    photo: null
   },
   {
     id: "mixed-pakora-box",
@@ -81,7 +109,13 @@ export const products: Product[] = [
     price: "£__",
     leadTime: "12–24 hours",
     category: "Savoury",
-    allergens: null
+    allergens: null,
+    drawing: "pakora",
+    photo: {
+      src: "/images/dishes/mixed-pakora-box.jpg",
+      alt: "Golden, crispy pakora with herbs",
+      illustrative: true
+    }
   },
   {
     id: "milk-cake",
@@ -91,7 +125,9 @@ export const products: Product[] = [
     price: "£__",
     leadTime: "24–48 hours",
     category: "Sweet",
-    allergens: null
+    allergens: null,
+    drawing: "milkCake",
+    photo: null
   },
   {
     id: "chocolate-brownie-box",
@@ -101,7 +137,9 @@ export const products: Product[] = [
     price: "£__",
     leadTime: "24 hours",
     category: "Sweet",
-    allergens: null
+    allergens: null,
+    drawing: "brownie",
+    photo: null
   }
 ];
 

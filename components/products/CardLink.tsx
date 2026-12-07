@@ -32,7 +32,7 @@ export function CardTitleLink({
         href={productHref(product)}
         aria-label={`${product.name}, ${actionLabel}`}
         className={cn(
-          "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-4",
+          "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:z-20 focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-4",
           categoryStyles[product.category].focusRing
         )}
       >

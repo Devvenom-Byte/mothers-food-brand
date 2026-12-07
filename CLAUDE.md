@@ -185,6 +185,7 @@ The owner can also say "show me" at any time for an unscheduled look.
 - Owner facts and photos: TODOs in `data/about.ts`, `data/finalCta.ts`
 - Search indexing is off for the pre-launch preview (`lib/searchIndexing.ts`). Turn it on at launch, with the custom domain.
 - Stock images: every file in `public/images` is listed in `data/imageCredits.ts` (free Unsplash License only, never Unsplash+); a unit test enforces it
+- Dish photos are stock and labelled "Illustrative photo" (owner-approved 2026-12-07): replace them with Mum's own photos before launch (M6), and give Sindhi Biryani, Milk Cake and Brownies a photo (they show drawings for now)
 - Phase 3 groundwork:
   - Dish pages (`/shop/[slug]`) show "Ordering opens soon" and no order button until the cart exists (Phase 4); add Product/Offer structured data only once prices and allergens are real
   - Mauritian Biryani's meat (`option` in `data/products.ts`) becomes a real choice in the cart (Phase 4); ask the owner whether the price differs by meat
