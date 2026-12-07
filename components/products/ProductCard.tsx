@@ -19,7 +19,7 @@ type ProductCardProps = {
 export function ProductCard({ product, headingLevel, actionLabel }: ProductCardProps) {
   return (
     <div className={cardHoverArea}>
-      <article className={cn("flex h-full flex-col", cardFrame, cardHoverLift)}>
+      <article data-sheet-card className={cn("flex h-full flex-col", cardFrame, cardHoverLift)}>
         <div
           className={cn(
             // Same height in two-column rows, so bands with a polaroid line up with bands with a

@@ -24,7 +24,7 @@ export function SignatureProductCard({
 }: SignatureProductCardProps) {
   return (
     <div className={cardHoverArea}>
-      <article className={cn(cardFrame, "bg-brand-saffron", cardHoverLift)}>
+      <article data-sheet-card className={cn(cardFrame, "bg-brand-saffron", cardHoverLift)}>
         {/* pointer-events-none: clicks on the sticker fall through to the card's link. */}
         <Sticker shape="tag" className="pointer-events-none absolute -top-4 right-6 z-10">
           {signatureDishLabel}

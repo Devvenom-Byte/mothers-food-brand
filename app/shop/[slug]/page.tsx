@@ -36,8 +36,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = findProductBySlug(products, slug);
   if (!product) notFound();
 
+  // <main> is named dish-sheet only during a sheet transition, so it slides as one piece
+  // (globals.css, owner pick 2B).
   return (
-    <main className="bg-brand-linen py-16 sm:py-20">
+    <main className="bg-brand-linen py-16 sm:py-20 [html[data-page-transition]_&]:[view-transition-name:dish-sheet]">
       <Container className="space-y-10">
         <BackToCategoryLink product={product} />
         {/* Phones: description, key facts, then the polaroid, so size and notice stay near

@@ -16,6 +16,7 @@ type MobileMenuProps = {
 export function MobileMenu({ pathname }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   // Escape closes the menu and returns focus to the button that opened it.
   useEffect(() => {
@@ -30,6 +31,17 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // A tap outside the button and panel closes the menu, like any drop-down. Without it, a dish
+  // card tapped below the open panel would pop and slide with the menu still covering it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isOpen]);
+
   // Any link tap closes the panel — including links to the current page,
   // where the route doesn't change and the remount wouldn't happen.
   const closeOnLinkClick = (event: MouseEvent<HTMLElement>) => {
@@ -37,7 +49,7 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
   };
 
   return (
-    <div className="md:hidden">
+    <div ref={menuRef} className="md:hidden">
       {/* Charcoal button on the cream header ("Market Stall" style). */}
       <button
         ref={toggleRef}

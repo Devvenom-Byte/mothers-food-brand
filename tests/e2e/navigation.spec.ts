@@ -35,6 +35,19 @@ test("headings use the marker lettering and everyday text uses Kalam (owner pick
 test.describe("mobile menu", () => {
   test.skip(({ isMobile }) => !isMobile, "The menu button only shows below the md breakpoint");
 
+  test("closes when tapping outside it", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const panel = page.locator("#mobile-menu");
+    await expect(panel).toBeVisible();
+    await page.mouse.click(10, 700);
+    await expect(panel).toBeHidden();
+    await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
+  });
+
   test("opens, closes with Escape and returns focus to the button", async ({ page }) => {
     await page.goto("/");
     const toggle = page.getByRole("button", { name: "Open menu" });

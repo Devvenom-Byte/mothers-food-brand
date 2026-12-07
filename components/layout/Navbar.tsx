@@ -12,7 +12,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-20 border-b-stall border-brand-charcoal bg-brand-cream">
+    <header className="sticky top-0 z-20 border-b-stall border-brand-charcoal bg-brand-cream [view-transition-name:site-header]">
       <Container className="flex h-header items-center justify-between">
         <Link
           href="/"
