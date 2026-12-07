@@ -5,6 +5,7 @@ import "@/app/globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteName } from "@/data/site";
+import { robotsMetadata } from "@/lib/searchIndexing";
 
 // Owner picks (2026-11-21): brushed marker lettering for headings, the logo and small labels;
 // Kalam handwriting (real lowercase and a real bold) for everyday text. Both are free (Apache
@@ -29,7 +30,8 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`
   },
   description:
-    "Homemade Mauritian and Pakistani dishes and cakes, cooked fresh to order for collection or delivery."
+    "Homemade Mauritian and Pakistani dishes and cakes, cooked fresh to order for collection or delivery.",
+  robots: robotsMetadata
 };
 
 export default function RootLayout({
