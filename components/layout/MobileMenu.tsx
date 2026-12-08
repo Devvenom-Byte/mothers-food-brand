@@ -1,64 +1,56 @@
 "use client";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { headerCta, navLinks } from "@/data/site";
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { clsx } from "clsx";
+import { focusRing } from "@/components/ui/focusRing";
+import { NavLink } from "@/components/layout/NavLink";
+import { useDismiss, type DismissReason } from "@/components/layout/useDismiss";
+import { navLinks, siteLabels } from "@/data/site";
 
 const panelId = "mobile-menu";
 
 type MobileMenuProps = {
-  // Current route, used to mark the active link. The Navbar also keys this component
-  // on the pathname, so navigating remounts it closed.
-  pathname: string;
+  // The "Order Now" button, rendered on the server and passed in.
+  cta: ReactNode;
 };
 
 // Menu button and drop-down panel for screens below md, where the inline nav is hidden.
-export function MobileMenu({ pathname }: MobileMenuProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function MobileMenu({ cta }: MobileMenuProps) {
+  const pathname = usePathname();
+  // The page the menu was opened on: navigating anywhere else closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  // Forgotten once the page changes, so coming back to it (Back, Forward) finds it closed.
+  if (openOn !== null && openOn !== pathname) setOpenOn(null);
+  const isOpen = openOn === pathname;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Escape closes the menu and returns focus to the button that opened it.
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  const dismiss = useCallback((reason: DismissReason) => {
+    setOpenOn(null);
+    // Escape returns focus to the button that opened the menu.
+    if (reason === "escape") toggleRef.current?.focus();
+  }, []);
+  useDismiss(isOpen, menuRef, dismiss);
 
-  // A tap outside the button and panel closes the menu, like any drop-down. Without it, a dish
-  // card tapped below the open panel would pop and slide with the menu still covering it.
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) setIsOpen(false);
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [isOpen]);
-
-  // Any link tap closes the panel — including links to the current page,
-  // where the route doesn't change and the remount wouldn't happen.
+  // Any link tap closes the panel, including links to the current page.
   const closeOnLinkClick = (event: MouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest("a")) setIsOpen(false);
+    if ((event.target as HTMLElement).closest("a")) setOpenOn(null);
   };
 
   return (
     <div ref={menuRef} className="md:hidden">
-      {/* Charcoal button on the cream header ("Market Stall" style). */}
       <button
         ref={toggleRef}
         type="button"
+        data-scroll="header-item"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        aria-label={isOpen ? "Close menu" : "Open menu"}
-        onClick={() => setIsOpen((open) => !open)}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-charcoal text-brand-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal"
+        aria-label={isOpen ? siteLabels.closeMenu : siteLabels.openMenu}
+        onClick={() => setOpenOn(isOpen ? null : pathname)}
+        className={clsx(
+          "flex h-11 w-11 items-center justify-center rounded-full bg-brand-charcoal text-brand-cream",
+          focusRing
+        )}
       >
         <svg
           className="h-6 w-6"
@@ -73,32 +65,23 @@ export function MobileMenu({ pathname }: MobileMenuProps) {
         </svg>
       </button>
 
-      {/* Positioned against the sticky header, so it drops down full-width beneath it. It starts
-          on top of the header's bottom edge, so it redraws that charcoal line itself.
-          No display class here — it would override the `hidden` attribute. */}
+      {/* Hangs full-width from the sticky header, over its charcoal bottom edge, so it redraws
+          that line itself. It scrolls on its own if a short screen can't fit it (phones held
+          sideways). No display class here: it would override the `hidden` attribute. */}
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-y-stall border-brand-charcoal bg-brand-cream"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-theme(spacing.header))] overflow-y-auto border-y-stall border-brand-charcoal bg-brand-cream"
       >
         <nav
-          aria-label="Main"
+          aria-label={siteLabels.mainNav}
           onClick={closeOnLinkClick}
           className="flex flex-col px-4 py-4 sm:px-6"
         >
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className="rounded-lg px-2 py-3 text-base font-bold text-brand-charcoal hover:bg-brand-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-charcoal aria-[current=page]:underline"
-            >
-              {link.label}
-            </Link>
+            <NavLink key={link.href} link={link} variant="menu" />
           ))}
-          <Button href={headerCta.href} variant="lagoon" className="mt-3 w-full">
-            {headerCta.label}
-          </Button>
+          {cta}
         </nav>
       </div>
     </div>

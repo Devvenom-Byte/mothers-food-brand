@@ -1,5 +1,6 @@
-// Trust signals scrolling in the TrustStrip below the hero.
-// Edit labels here — the component re-renders automatically with no JSX changes needed.
+// Trust signals scrolling in the TrustStrip below the hero. The strip's speed depends on how
+// long these are: after changing them, retune the marquee durations (tailwind.config.ts and
+// TrustStrip.tsx).
 export const trustItems = [
   { label: "Freshly made to order" },
   { label: "Homemade family recipes" },

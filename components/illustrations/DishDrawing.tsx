@@ -18,7 +18,7 @@ const drawings: Record<DishDrawingName, ReactNode> = {
       <path className="fill-brand-clay" d="M18 56h84l-6 30c-2 9-10 14-19 14H43c-9 0-17-5-19-14z" />
       <ellipse className="fill-brand-spice" cx="60" cy="56" rx="44" ry="10" />
       <path
-        className="fill-brand-saffron"
+        className="fill-brand-cream"
         d="M22 54c4-14 20-22 38-22s34 8 38 22c-10 5-24 7-38 7s-28-2-38-7z"
       />
       <path

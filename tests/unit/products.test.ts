@@ -5,15 +5,16 @@ import { productMetaDescription, productMetaTitle } from "@/data/productPage";
 import { imageCredits } from "@/data/imageCredits";
 import { siteName } from "@/data/site";
 import {
+  categoryHref,
   categoryLabel,
   categoryOf,
   describeAllergens,
-  filterProductsByCategory,
   findCategoryBySlug,
   findProductBySlug,
   formatChoices,
   splitSignature
 } from "@/lib/products";
+import { isInCategory, singleSlug } from "@/lib/menuFilter";
 
 describe("findCategoryBySlug", () => {
   it("finds a known category", () => {
@@ -30,17 +31,33 @@ describe("findCategoryBySlug", () => {
   });
 });
 
-describe("filterProductsByCategory", () => {
-  it("returns every product when no category is active", () => {
-    expect(filterProductsByCategory(products, null)).toEqual(products);
+describe("isInCategory", () => {
+  it("shows every product when no category is active", () => {
+    expect(products.every((product) => isInCategory(product, null))).toBe(true);
   });
 
-  it("returns only products in the active category", () => {
+  it("shows only products in the active category, and every category has some", () => {
     for (const category of productCategories) {
-      const result = filterProductsByCategory(products, category);
-      expect(result.length).toBeGreaterThan(0);
-      expect(result.every((product) => product.category === category.value)).toBe(true);
+      const shown = products.filter((product) => isInCategory(product, category.value));
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown.every((product) => product.category === category.value)).toBe(true);
     }
+  });
+});
+
+describe("singleSlug", () => {
+  it("acts on one ?category= value and ignores none or several", () => {
+    expect(singleSlug(["sweet"])).toBe("sweet");
+    expect(singleSlug([])).toBeNull();
+    expect(singleSlug(["sweet", "savoury"])).toBeNull();
+  });
+});
+
+describe("categoryHref", () => {
+  it("links to the shop on a category's tab, or the whole menu", () => {
+    expect(categoryHref({ slug: "sweet" })).toBe("/shop?category=sweet");
+    expect(categoryHref(null)).toBe("/shop");
+    expect(categoryHref(undefined)).toBe("/shop");
   });
 });
 

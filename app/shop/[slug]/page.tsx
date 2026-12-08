@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 import { productMetaDescription, productMetaTitle } from "@/data/productPage";
+import { cn } from "@/lib/cn";
 import { findProductBySlug } from "@/lib/products";
 import { BackToCategoryLink } from "@/components/products/BackToCategoryLink";
+import { categoryStyles } from "@/components/products/categoryStyles";
+import { DishPhoto } from "@/components/products/DishPhoto";
 import { ProductAllergens } from "@/components/products/ProductAllergens";
 import { ProductFactsPanel } from "@/components/products/ProductFactsPanel";
-import { Polaroid } from "@/components/products/Polaroid";
+import { ProductOrderingNote } from "@/components/products/ProductOrderingNote";
 import { ProductOverview } from "@/components/products/ProductOverview";
 import { Container } from "@/components/ui/Container";
 
@@ -31,6 +34,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   };
 }
 
+// Theme H (owner pick, 2026-12-08): the card, opened up. A band in the dish's category colour
+// holds the name and the big photo (the card's photo flies here); the facts, allergens and
+// ordering note sit below in stall panels.
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = findProductBySlug(products, slug);
@@ -39,25 +45,30 @@ export default async function ProductPage({ params }: ProductPageProps) {
   // <main> is named dish-sheet only during a sheet transition, so it slides as one piece
   // (globals.css, owner pick 2B).
   return (
-    <main className="bg-brand-linen py-16 sm:py-20 [html[data-page-transition]_&]:[view-transition-name:dish-sheet]">
-      <Container className="space-y-10">
-        <BackToCategoryLink product={product} />
-        {/* Phones: description, key facts, then the polaroid, so size and notice stay near
-            the top. Wider: the polaroid fills the space under the description, facts beside. */}
-        <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-start lg:gap-12">
-          <ProductOverview product={product} />
-          <div className="md:col-start-2 md:row-span-2 md:row-start-1">
-            <ProductFactsPanel product={product} />
+    <main className="bg-brand-cream [html[data-page-transition]_&]:[view-transition-name:dish-sheet]">
+      <div
+        className={cn(
+          "border-b-stall border-brand-charcoal pb-10 pt-6 text-white sm:pb-12",
+          categoryStyles[product.category].fill
+        )}
+      >
+        <Container>
+          <BackToCategoryLink product={product} />
+          <div className="mt-7 grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+            <ProductOverview product={product} />
+            <DishPhoto
+              product={product}
+              variant="page"
+              sizes="(min-width: 1180px) 540px, (min-width: 768px) 46vw, 92vw"
+              priority
+            />
           </div>
-          <Polaroid
-            product={product}
-            size="lg"
-            imageSizes="(min-width: 768px) 320px, 85vw"
-            priority
-            className="mx-auto rotate-2 md:mx-0 md:ml-4 md:max-w-xs"
-          />
-        </div>
+        </Container>
+      </div>
+      <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] items-start gap-6 pb-16 pt-9 sm:pb-20">
+        <ProductFactsPanel product={product} />
         <ProductAllergens product={product} />
+        <ProductOrderingNote />
       </Container>
     </main>
   );

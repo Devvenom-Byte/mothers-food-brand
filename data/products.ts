@@ -18,12 +18,12 @@ export type Product = {
   category: ProductCategory;
   // null until the owner confirms them; an empty list means none of the 14 (owner-confirmed only).
   allergens: ProductAllergen[] | null;
-  // Signature dishes get the full-width highlight card.
+  // Signature dishes come first on the menu, with a "Signature Dish" sticker on their card.
   isSignature?: boolean;
   option?: ProductOption;
-  // The painted sticker on the card band, and the polaroid's picture until there is a photo.
+  // The painted picture shown in place of a photo, while a dish has none.
   drawing: DishDrawingName;
-  // The polaroid photo, or null to show the drawing. Stock photos (owner's call, 2026-12-07)
+  // The dish photo, or null to show the drawing. Stock photos (owner's call, 2026-12-07)
   // are `illustrative` and labelled so, until Mum's own photos replace them. Stock shots must
   // not show ingredients the dish may not have, such as nuts or cheese, while allergens are
   // unconfirmed.
@@ -58,8 +58,8 @@ export const productCategories: { slug: string; label: string; value: ProductCat
   { slug: "sweet", label: "Sweets", value: "Sweet" }
 ];
 
+// No eyebrow: theme H's headings stand alone (owner pick, 2026-12-08).
 export const featuredProductsHeading: SectionHeadingContent = {
-  eyebrow: "Featured Products",
   title: "Our launch menu favourites",
   description:
     "Start with our top homemade dishes and sweets, crafted for family meals and sharing."

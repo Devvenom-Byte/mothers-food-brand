@@ -23,7 +23,7 @@ export function HeroBackdrop({ photo }: HeroBackdropProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-hero-night md:bg-hero-night-wide"
+        className="bg-hero-night md:bg-hero-night-wide absolute inset-0 -z-10"
       />
     </>
   );

@@ -1,27 +1,22 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Kalam, Permanent_Marker } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { RouteChangeSignal } from "@/components/transitions/RouteChangeSignal";
 import { siteName } from "@/data/site";
+import { cn } from "@/lib/cn";
 import { robotsMetadata } from "@/lib/searchIndexing";
 
-// Owner picks (2026-11-21): brushed marker lettering for headings, the logo and small labels;
-// Kalam handwriting (real lowercase and a real bold) for everyday text. Both are free (Apache
-// 2.0 / OFL) and self-hosted by next/font, so browsers never call Google.
-// The marker has one weight; globals.css stops browsers faking a bold for it.
-const markerFont = Permanent_Marker({
-  weight: "400",
+// Owner pick (2026-12-08, theme H "Bold"): Bricolage Grotesque, a variable font with real
+// weights from 200 to 800, for everything; headings use extra bold. Free (OFL) and
+// self-hosted by next/font, so browsers never call Google.
+const sansFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-marker"
-});
-
-const bodyFont = Kalam({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-body"
+  variable: "--font-sans"
 });
 
 export const metadata: Metadata = {
@@ -41,12 +36,20 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${markerFont.variable} ${bodyFont.variable} antialiased`}>
+    // en-GB: British voices for screen readers, and British spell-check. The scroll padding
+    // keeps whatever the browser scrolls to (the next Tab stop, a #link) clear of the sticky
+    // header.
+    <html lang="en-GB" className="scroll-pt-header">
+      <body className={cn(sansFont.variable, "flex min-h-dvh flex-col antialiased")}>
+        <SkipLink />
         <Navbar />
-        {children}
+        {/* The skip link's target. It grows on short pages, so the footer meets the bottom. */}
+        <div id="content" className="flex flex-1 flex-col">
+          {children}
+        </div>
         <Footer />
         <RouteChangeSignal />
+        <ScrollReveal />
       </body>
     </html>
   );

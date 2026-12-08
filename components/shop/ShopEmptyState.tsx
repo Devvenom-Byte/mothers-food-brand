@@ -1,5 +1,6 @@
 import type { MessageContent } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
+import { Panel } from "@/components/ui/Panel";
 
 type ShopEmptyStateProps = {
   content: MessageContent;
@@ -13,12 +14,14 @@ export function ShopEmptyState({ content, headingLevel: Heading = "h2" }: ShopEm
   const { title, body, cta } = content;
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-brand-sand bg-white px-6 py-12 text-center shadow-soft">
-      <Heading className="text-2xl font-semibold text-brand-charcoal">{title}</Heading>
-      <p className="max-w-md text-sm leading-relaxed text-brand-charcoal/80">{body}</p>
-      <Button href={cta.href} variant="secondary" className="mt-2">
+    <Panel className="flex flex-col items-center gap-4 px-6 py-12 text-center">
+      <Heading className="text-balance text-3xl font-extrabold leading-tight tracking-[-0.02em]">
+        {title}
+      </Heading>
+      <p className="max-w-md text-base leading-relaxed text-brand-charcoal/80">{body}</p>
+      <Button href={cta.href} className="mt-2">
         {cta.label}
       </Button>
-    </div>
+    </Panel>
   );
 }

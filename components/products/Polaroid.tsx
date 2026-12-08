@@ -30,7 +30,7 @@ function Tape({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cn("absolute border border-brand-charcoal/20 bg-brand-sand/90", className)}
+      className={cn("bg-brand-sand/90 absolute border border-brand-charcoal/20", className)}
     />
   );
 }
@@ -85,7 +85,7 @@ export function Polaroid({
           heading, so screen readers skip this handwriting. */}
       <figcaption aria-hidden="true" className="mt-1.5 text-center leading-tight">
         {size === "lg" && (
-          <span className="block font-marker text-xl text-brand-charcoal">{name}</span>
+          <span className="font-marker block text-xl text-brand-charcoal">{name}</span>
         )}
         {photo?.illustrative && (
           <span className={cn("block font-bold text-brand-charcoal", style.caption)}>

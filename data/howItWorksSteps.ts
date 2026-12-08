@@ -7,8 +7,8 @@ export type HowItWorksStep = {
   icon: "bag" | "calendar" | "pin";
 };
 
+// No eyebrow: theme H's headings stand alone (owner pick, 2026-12-08).
 export const howItWorksHeading: SectionHeadingContent = {
-  eyebrow: "How It Works",
   title: "Order in three simple steps",
   description:
     "Fresh homemade food, made to order and delivered or collected at a time that suits you."

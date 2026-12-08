@@ -21,6 +21,15 @@ export const shopHeading: SectionHeadingContent = {
 // Label for the unfiltered tab shown alongside the product categories.
 export const allCategoriesLabel = "All";
 
+// Screen-reader name for the row of category tabs.
+export const categoryTabsLabel = "Product categories";
+
+// Read out by screen readers after a tab filters the menu in place (no page load announces it).
+export function menuFilterStatus(count: number, category: string | null): string {
+  const dishes = count === 1 ? "dish" : "dishes";
+  return category ? `Showing ${count} ${dishes} in ${category}` : `Showing all ${count} ${dishes}`;
+}
+
 // Kitchen statement (food-info skill): one home kitchen, so cross-contact is possible.
 // TODO (owner): once allergens are confirmed, name the allergens used in the kitchen and
 // add the contact route for allergy questions.

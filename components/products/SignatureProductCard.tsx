@@ -2,13 +2,12 @@ import { signatureDishLabel, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { CardDishArt } from "@/components/products/CardDishArt";
 import {
-  cardBand,
   cardFrame,
   cardHoverArea,
   cardHoverLift,
   cardPress
 } from "@/components/products/cardHover";
-import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
+import { CardActionCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
 import { ProductDetails } from "@/components/products/ProductDetails";
@@ -41,8 +40,8 @@ export function SignatureProductCard({
         <div
           className={cn(
             "flex items-start gap-4 px-8 pb-6 pt-8 sm:items-center",
-            cardBand,
-            categoryStyles[product.category].band
+            "rounded-t-[13px] border-b-stall border-brand-charcoal",
+            categoryStyles[product.category].fill
           )}
         >
           <div className="min-w-0 flex-1">
@@ -64,7 +63,7 @@ export function SignatureProductCard({
           </p>
           <div>
             <ProductDetails product={product} />
-            <CardButtonCue label={actionLabel} className="mt-6 w-full" />
+            <CardActionCue label={actionLabel} />
           </div>
         </div>
       </article>

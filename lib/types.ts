@@ -12,3 +12,7 @@ export type SectionHeadingContent = {
   title: string;
   description?: string;
 };
+
+// A photo that decorates a section (screen readers skip it). A file in public/images, credited
+// in data/imageCredits.ts; a stock photo is labelled "Illustrative photo" on the site.
+export type DecorativePhoto = { src: `/images/${string}`; illustrative: boolean };

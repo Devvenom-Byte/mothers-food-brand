@@ -8,12 +8,12 @@ export const metadata: Metadata = {
     "Meet the cook behind Mother's Food Brand: a home kitchen where Mauritian and Pakistani family recipes are cooked side by side."
 };
 
-// TODO (Phase 6): replace with the full family story once the owner provides it —
-// the homepage About section is the short version; this page should go deeper.
+// TODO (owner): replace with the full family story once the owner provides it (part of Mum's
+// questions) — the homepage About section is the short version; this page should go deeper.
 
 export default function AboutPage() {
   return (
-    <main className="bg-white py-16 sm:py-20">
+    <main className="py-16 sm:py-20">
       <Container width="narrow">
         <SectionHeading
           as="h1"
