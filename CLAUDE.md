@@ -195,7 +195,7 @@ The owner can also say "show me" at any time for an unscheduled look.
 
 - Owner facts and photos: TODOs in `data/about.ts`, `data/finalCta.ts`
 - Search indexing is off for the pre-launch preview (`lib/searchIndexing.ts`). Turn it on at launch, with the custom domain.
-- Images: every file in `public/images` is listed in `data/imageCredits.ts`; a unit test enforces it. Each one is either stock (free Unsplash License only, never Unsplash+) or the owner's own photo, saved without location data (EXIF/GPS stripped). The first was the homepage hero's night palms in Mauritius (owner pick A, 2026-12-07), not shown since theme H
+- Images: every file in `public/images` is listed in `data/imageCredits.ts`; a unit test enforces it. Each one is either stock (free Unsplash License only, never Unsplash+) or the owner's own photo, saved without location data (EXIF/GPS stripped). The first was the homepage hero's night palms in Mauritius (owner pick A, 2026-12-07), shown in the hero's arched frame since 2026-12-08 (owner's request)
 - Dish photos are stock and labelled "Illustrative photo" (owner-approved 2026-12-07): replace them with Mum's own photos before launch (M6). Every dish now has one (Sindhi Biryani, Tres Leches Cake and Brownies added 2026-12-07)
 - Phase 3 groundwork:
   - Dish pages (`/shop/[slug]`) show "Ordering opens soon" and no order button until the cart exists (Phase 4); add Product/Offer structured data only once prices and allergens are real

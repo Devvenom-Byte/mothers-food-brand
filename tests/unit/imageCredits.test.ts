@@ -63,4 +63,13 @@ describe("image credits", () => {
       expect(credited).toContain(photo.src);
     }
   });
+
+  // A stock photo stands in for Mum's food, so it must say "Illustrative photo"; the owner's
+  // own photos must not.
+  it("label the homepage's stock section photos as illustrative, and only those", () => {
+    for (const photo of [heroContent.photo, finalCta.photo]) {
+      const credit = imageCredits.find((entry) => entry.file === photo.src);
+      expect(photo.illustrative, photo.src).toBe(credit?.licence !== "Owner's own photo");
+    }
+  });
 });

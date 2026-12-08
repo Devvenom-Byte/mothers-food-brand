@@ -57,7 +57,8 @@ export const imageCredits: ImageCredit[] = [
     downloaded: "2026-12-07"
   },
   {
-    // The homepage hero background (owner pick A, 2026-12-07).
+    // The homepage hero photo: first as the background (owner pick A, 2026-12-07), then in the
+    // arched frame (owner's request, 2026-12-08).
     file: "/images/home/night-palms-mauritius.jpg",
     photographer: "The owner",
     licence: "Owner's own photo",

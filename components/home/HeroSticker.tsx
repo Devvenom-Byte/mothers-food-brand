@@ -1,5 +1,5 @@
 // The hero's round "Cooked to order" sticker, now a saffron badge whose words circle it slowly
-// (theme H, owner pick 2026-12-08). It sits over the corner of the dish photo: bottom right on
+// (theme H, owner pick 2026-12-08). It sits over the corner of the hero photo: bottom right on
 // phones, hanging off the left edge on wider screens. The spin is motion-safe only.
 export function HeroSticker({ text }: { text: string }) {
   const ring = `${text} ✺ ${text} ✺`.toUpperCase();

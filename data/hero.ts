@@ -14,9 +14,9 @@ export type HeroContent = {
   subtext: string;
   primaryCta: CategoryCta;
   secondaryCta: CategoryCta;
-  // Wrapped round the spinning saffron badge on the dish photo (theme H, owner pick 2026-12-08).
+  // Wrapped round the spinning saffron badge on the arched photo (theme H, owner pick 2026-12-08).
   badge: string;
-  // The arched dish photo beside the headline.
+  // The arched photo beside the headline.
   photo: DecorativePhoto;
 };
 
@@ -30,5 +30,7 @@ export const heroContent: HeroContent = {
   primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet", category: "Sweet" },
   secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury", category: "Savoury" },
   badge: "Cooked to order",
-  photo: { src: "/images/dishes/tres-leches-cake.jpg", illustrative: true }
+  // The owner's own photo of palm trees at night in Mauritius (owner's request, 2026-12-08). It
+  // isn't standing in for a dish, so it carries no "Illustrative photo" label.
+  photo: { src: "/images/home/night-palms-mauritius.jpg", illustrative: false }
 };
