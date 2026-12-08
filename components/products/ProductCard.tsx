@@ -1,18 +1,17 @@
-import type { Product } from "@/data/products";
+import { signatureDishLabel, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
-import { CardDishArt } from "@/components/products/CardDishArt";
 import {
-  cardBand,
   cardFrame,
   cardHoverArea,
   cardHoverLift,
   cardPress
 } from "@/components/products/cardHover";
-import { CardButtonCue, CardTitleLink } from "@/components/products/CardLink";
+import { CardActionCue, CardTitleLink } from "@/components/products/CardLink";
 import { categoryStyles } from "@/components/products/categoryStyles";
+import { DishPhoto } from "@/components/products/DishPhoto";
 import type { ProductHeadingLevel } from "@/components/products/ProductGrid";
-import { ProductDetails } from "@/components/products/ProductDetails";
 import { ProductPills } from "@/components/products/ProductPills";
+import { Sticker } from "@/components/ui/Sticker";
 
 type ProductCardProps = {
   product: Product;
@@ -20,45 +19,36 @@ type ProductCardProps = {
   actionLabel: string;
 };
 
-// The whole card links to the dish page (see CardLink). The top band takes the category colour
-// and carries the dish's polaroid or painted sticker.
+// A dish card in its category colour (theme H, owner pick 2026-12-08): the photo, the name,
+// category and size, and "View details →". A signature dish gets a tilted "Signature Dish"
+// sticker on its corner. The whole card links to the dish page (see CardLink); its full
+// details, price and allergens are one tap away there.
 export function ProductCard({ product, headingLevel, actionLabel }: ProductCardProps) {
   return (
     <div className={cardHoverArea}>
       <article
         data-sheet-card
-        className={cn("flex h-full flex-col", cardFrame, cardHoverLift, cardPress)}
+        className={cn(cardFrame, categoryStyles[product.category].fill, cardHoverLift, cardPress)}
       >
-        <div
-          className={cn(
-            // Same height in two-column rows, so bands with a polaroid line up with bands with a
-            // drawing (160px fits the polaroid and a two-line name).
-            "flex items-start gap-3 px-6 pb-5 pt-6 md:min-h-40",
-            cardBand,
-            categoryStyles[product.category].band
-          )}
-        >
-          <div className="min-w-0 flex-1">
-            <ProductPills product={product} />
-            <CardTitleLink
-              product={product}
-              headingLevel={headingLevel}
-              actionLabel={actionLabel}
-              className="mt-3 text-2xl text-white"
-            />
-          </div>
-          {/* Pokes up out of the band, like a photo pinned to the stall. */}
-          <CardDishArt product={product} className="-mr-2 -mt-9" />
-        </div>
-        {/* flex-1 lets the description absorb spare height, so the details and button
-          line up across a row whatever the description's length. */}
-        <div className="flex flex-1 flex-col p-6">
-          <p className="flex-1 text-base leading-relaxed text-brand-charcoal/85">
-            {product.description}
-          </p>
-          <ProductDetails product={product} className="mt-5" />
-          <CardButtonCue label={actionLabel} className="mt-6 w-full" />
-        </div>
+        <DishPhoto
+          product={product}
+          variant="card"
+          sizes="(min-width: 1180px) 360px, (min-width: 700px) 45vw, 90vw"
+        />
+        <CardTitleLink
+          product={product}
+          headingLevel={headingLevel}
+          actionLabel={actionLabel}
+          className="text-[1.6875rem] leading-none"
+        />
+        <ProductPills product={product} showSignature={false} />
+        <CardActionCue label={actionLabel} />
+        {/* pointer-events-none: clicks on the sticker fall through to the card's link. */}
+        {product.isSignature && (
+          <Sticker shape="tag" className="pointer-events-none absolute -right-2.5 -top-3.5 z-10">
+            {signatureDishLabel}
+          </Sticker>
+        )}
       </article>
     </div>
   );

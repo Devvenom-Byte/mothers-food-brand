@@ -82,11 +82,15 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
 test("the dish page only becomes a sliding sheet while a transition runs", async ({ page }) => {
   await page.goto("/shop/tres-leches-cake");
-  const sheetName = () =>
-    page.getByRole("main").evaluate((main) => getComputedStyle(main).viewTransitionName);
-  expect(await sheetName()).toBe("none");
+  // The page slides as one piece, and its photo flies to or from the dish's card.
+  const names = () =>
+    page.evaluate(() => [
+      getComputedStyle(document.querySelector("main")!).viewTransitionName,
+      getComputedStyle(document.querySelector('[data-dish-photo="page"]')!).viewTransitionName
+    ]);
+  expect(await names()).toEqual(["none", "none"]);
   await page.evaluate(() => (document.documentElement.dataset.pageTransition = "down"));
-  expect(await sheetName()).toBe("dish-sheet");
+  expect(await names()).toEqual(["dish-sheet", "dish-photo"]);
 });
 
 test("the biryani page lists the meat choice", async ({ page }) => {

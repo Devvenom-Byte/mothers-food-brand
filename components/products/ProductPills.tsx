@@ -1,24 +1,25 @@
 import { signatureDishLabel, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { categoryLabel } from "@/lib/products";
-import { categoryStyles } from "@/components/products/categoryStyles";
 import { Pill } from "@/components/ui/Pill";
 
 type ProductPillsProps = {
   product: Product;
-  // The Signature card shows a sticker instead, so it turns the pill off.
+  // Cards show a "Signature Dish" sticker instead, so they turn the pill off.
   showSignature?: boolean;
   className?: string;
 };
 
-// The "Signature Dish" badge (when flagged) and the category label, in a row.
+// The "Signature Dish" badge (when flagged), the category and the size, in a row, on the
+// card or dish page's category colour.
 export function ProductPills({ product, showSignature = true, className }: ProductPillsProps) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2", className)}>
       {showSignature && product.isSignature && (
         <Pill variant="highlight">{signatureDishLabel}</Pill>
       )}
-      <Pill variant={categoryStyles[product.category].pill}>{categoryLabel(product)}</Pill>
+      <Pill variant="onColour">{categoryLabel(product)}</Pill>
+      <Pill variant="onColour">{product.servingSize}</Pill>
     </div>
   );
 }

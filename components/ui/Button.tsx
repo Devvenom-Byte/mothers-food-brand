@@ -1,39 +1,47 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { focusRing, focusRingOnDark } from "@/components/ui/focusRing";
 
-// "Market Stall" style (owner pick, 2026-12-07): a charcoal outline and a hard offset shadow.
-// On hover the button lifts towards the cursor and its shadow grows; pressing pushes it flat.
-// The movement is skipped for people who turn on "reduce motion". Every variant gets a visible
-// keyboard focus ring; on dark or coloured backgrounds pass `focus-visible:outline-white`.
+// Theme H "Bold" (owner pick, 2026-12-08), keeping the Market Stall stamp: a charcoal outline
+// and a hard offset shadow. On hover the button lifts towards the cursor and its shadow grows;
+// pressing pushes it flat into its shadow. The movement is skipped for people who turn on
+// "reduce motion"; they still see the shadow change.
 const baseStyles =
-  "inline-flex items-center justify-center rounded-full border-2 border-brand-charcoal py-3 font-semibold shadow-stamp-sm transition duration-150 hover:shadow-stamp-md motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 active:shadow-none motion-safe:active:translate-x-0.5 motion-safe:active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-charcoal";
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full border-stall border-brand-charcoal font-extrabold shadow-stamp-md transition duration-200 ease-smooth hover:shadow-stamp motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 active:shadow-none active:duration-75 motion-safe:active:translate-x-1 motion-safe:active:translate-y-1";
 
 const variantStyles = {
-  // Main calls to action and savoury dishes.
-  lagoon: "bg-brand-lagoon text-white hover:bg-brand-lagoon-dark",
-  // Sweets.
-  bougainvillea: "bg-brand-bougainvillea text-white hover:bg-brand-bougainvillea-dark",
-  // Savoury on the hero (night photo, or lagoon without one), where a lagoon button would
-  // disappear (lagoon on cream 5.6:1).
-  cream: "bg-brand-cream text-brand-lagoon hover:bg-white",
-  primary: "bg-brand-charcoal text-white hover:bg-brand-spice",
-  secondary: "bg-transparent text-brand-charcoal hover:bg-brand-charcoal hover:text-white"
+  // Main calls to action (charcoal on saffron 9.8:1).
+  saffron: "bg-brand-saffron text-brand-charcoal",
+  // The second choice beside a saffron button, and buttons on coloured blocks (15:1).
+  cream: "bg-brand-cream text-brand-charcoal hover:bg-white",
+  // On saffron or peach blocks, where a saffron button would disappear (cream on charcoal 15:1).
+  dark: "bg-brand-charcoal text-brand-cream shadow-stamp-chilli-md hover:shadow-stamp-chilli"
 };
 
 const sizeStyles = {
-  md: "px-6 text-sm",
+  md: "min-h-11 px-5 text-[0.9375rem]",
   // Hero-scale calls to action.
-  lg: "px-8 text-base"
+  lg: "min-h-[3.25rem] px-6 text-[1.0625rem]"
 };
 
 export type ButtonVariant = keyof typeof variantStyles;
 export type ButtonSize = keyof typeof sizeStyles;
 
 // The button look on its own, for something that must look like a button without being one
-// (e.g. the cue inside a product card, where the whole card is the link).
-export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "md") {
-  return cn(baseStyles, variantStyles[variant], sizeStyles[size]);
+// of these (e.g. the dish page's "Back to Dishes", a sheet link). `onDark` switches to the
+// cream focus ring for chilli, cardamom and charcoal backgrounds.
+export function buttonClasses(
+  variant: ButtonVariant = "saffron",
+  size: ButtonSize = "md",
+  onDark = false
+) {
+  return cn(
+    baseStyles,
+    variantStyles[variant],
+    sizeStyles[size],
+    onDark ? focusRingOnDark : focusRing
+  );
 }
 
 type ButtonProps = {
@@ -41,6 +49,7 @@ type ButtonProps = {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  onDark?: boolean;
   className?: string;
   // Defaults to "button" so it never submits a form by accident.
   type?: "button" | "submit" | "reset";
@@ -49,12 +58,13 @@ type ButtonProps = {
 export function Button({
   href,
   children,
-  variant = "primary",
+  variant = "saffron",
   size = "md",
+  onDark = false,
   className,
   type = "button"
 }: ButtonProps) {
-  const styles = cn(buttonClasses(variant, size), className);
+  const styles = cn(buttonClasses(variant, size, onDark), className);
 
   if (href) {
     return (

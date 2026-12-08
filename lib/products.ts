@@ -26,15 +26,12 @@ export function categoryLabel(product: Product): string {
   return categoryOf(product)?.label ?? product.category;
 }
 
-// Products in the given category, or all of them when no category is active.
-export function filterProductsByCategory(
-  products: Product[],
-  category: CategoryFilter | null
-): Product[] {
-  return category ? products.filter((product) => product.category === category.value) : products;
+// The menu's address for a category: the shop opened on its tab, or the whole menu.
+export function categoryHref(category: Pick<CategoryFilter, "slug"> | null | undefined): string {
+  return category ? `/shop?category=${category.slug}` : "/shop";
 }
 
-// Signature dishes get the full-width highlight card; the rest go in the grid.
+// Signature dishes lead the menu (with their sticker); the rest follow.
 export function splitSignature(products: Product[]): { signature: Product[]; regular: Product[] } {
   return {
     signature: products.filter((product) => product.isSignature),

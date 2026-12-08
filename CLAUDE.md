@@ -80,10 +80,13 @@ Never without explicit approval: everything in the safety protocol above, and ch
 ```
 app/                  routes (App Router) — pages compose sections, no markup-heavy content
 components/
-  ui/                 generic building blocks: Button (variants, sizes), Container, Pill, SectionHeading
+  ui/                 generic building blocks: Button (variants, sizes), Container, Panel, Pill, SectionHeading, Sticker
   layout/             site chrome: Navbar, Footer
   home/               homepage sections and their sub-parts
   products/           product cards and details — reused by shop pages
+  shop/               menu tabs and filtering, shared by the homepage and the shop
+  motion/             scroll reveals
+  transitions/        page transitions (the dish sheet and photo flight)
 data/                 all content: site.ts (name, nav — client-safe, keep small), footer.ts, one file per section, products.ts
 lib/                  helpers (cn) and shared types (LinkItem)
 public/               static assets
@@ -105,7 +108,7 @@ public/               static assets
 
 ### Styling
 
-- Tailwind only — no inline styles; plain CSS only in `app/globals.css` for keyframes
+- Tailwind only — no inline styles; plain CSS only in `app/globals.css`, for what Tailwind can't express: keyframes, view transitions, scroll-driven animations and the scroll reveal states
 - Use `cn()` from `lib/cn.ts` (clsx + tailwind-merge) for conditional or overridable classes
 - Mobile-first (`sm:` → `md:` → `lg:`); use Tailwind's spacing scale
 - Colours come from `brand.*` tokens in `tailwind.config.ts` — no raw hex values except one-off decorative effects (e.g. the hero sun)
@@ -133,20 +136,21 @@ public/               static assets
 
 ### Brand tokens
 
-Palette "Lagoon & Bougainvillea" (owner-approved 2026-11-03): `lagoon` #0E6B68 (savoury dishes and general CTAs; white text 6.3:1; `-dark` hover, `-soft` pill tint) · `bougainvillea` #A3245F (sweets; white text 7.1:1; `-dark`, `-soft`) · category CTAs and cards take their colour from `components/products/categoryStyles.ts` · `turmeric` #B45309 (stickers and small highlights: the hero "Cooked to order" sticker, the Signature Dish sticker, step numbers; white text only, 5.0:1, never charcoal) · `charcoal` #2a211b (text, dark sections) · `spice` #8d3d23 (small accent text, eyebrows) · `cream` #f7f1e8 · `sand` #ead8bf · `clay` · `leaf` · `sky` / `sunset` / `coral` (tropical gradient) · `linen` / `ivory` (section backgrounds) · `saffron` (signature card)
+Palette "Chilli & Saffron" (owner-approved 2026-12-08, theme H): `chilli` #B3261E (the hero, sweets, the scroll progress line; white text 6.5:1, cream 6.2:1, saffron for large text only 4.1:1; `-dark`) · `cardamom` #3F5E3A (savoury dishes and the "How it works" block; white text 7.3:1; `-dark`) · `saffron` #FFC23D (the trust strip, stickers, the hero badge and main buttons; charcoal text only, 9.8:1) · `peach` #FFE2C4 (chips, soft panels, the final call to action; charcoal 12.7:1) · `cream` #FFF8EE (page background; charcoal 15:1) · `charcoal` #2a211b (text, outlines, stamp shadows, the footer) · `clay` / `spice` / `leaf` (inks for the dish drawings only). Category cards, tabs and dish pages take their colour from `components/products/categoryStyles.ts`. Previously "Lagoon & Bougainvillea" (2026-11-03).
 
-### Visual style: "Market Stall"
+### Visual style: "Bold"
 
-Owner-approved 2026-12-07, picked from mockups (inspired by Rave Coffee, kept to the palette above): the palette in bold flat blocks, a 3px charcoal outline (`border-stall`) and hard offset shadows (`shadow-stamp-sm` / `-md` / plain / `-lg`), tilted turmeric stickers (`components/ui/Sticker.tsx`), and a scrolling trust strip with a pause button. Buttons and cards take the outline and shadow; hover movement is `motion-safe` only.
+Owner-approved 2026-12-08 (theme H, picked from mockups), replacing "Market Stall" (2026-12-07) and keeping its stamp: flat blocks of the palette, a 3px charcoal outline (`border-stall`), hard offset shadows (`shadow-stamp-sm` / `-md` / plain / `-lg`, and `-chilli` for the dark button), big rounded corners (`rounded-card`, `rounded-panel`), extra-bold uppercase headings, dish photos taped down at their top corners (`components/ui/Tape.tsx`, owner pick A 2026-12-08), saffron stickers (`components/ui/Sticker.tsx`) and a tilted saffron trust strip with a pause button.
+
+Motion "Smooth" (owner-approved 2026-12-08, from the motion prototype): the hero's words rise in with a spring, content rises into view as it scrolls in (`data-reveal`, `components/motion/`), the step numbers stamp down, the header slims and a progress line fills as you scroll, menu tabs slide a pill and the cards glide between categories, and a dish card's photo flies into its dish page. All of it is `motion-safe` or skipped under reduced motion; hover movement too.
 
 ### Typography
 
-Owner-approved 2026-11-21, picked from mockups:
+Owner-approved 2026-12-08 with theme H:
 
-- `font-heading` / `font-marker` = **Permanent Marker**: headings, logo, eyebrow labels, the hero headline (slight tilt, no underline) and the About sign-off (same tilt).
-- `font-body` = **Kalam**, weights 400 and 700: all everyday text (descriptions, prices, buttons, menu links, allergen notes). It has real lowercase and a real bold.
-- Both are loaded in `app/layout.tsx` via `next/font` (self-hosted), with roles mapped in `tailwind.config.ts`. The marker has one weight, so `globals.css` turns off fake bold.
-- Previously Playfair Display (headings) and Manrope (body).
+- `font-sans` = **Bricolage Grotesque** (variable weight): everything. Page and section headings are extra-bold uppercase with tight letter spacing; card, step and panel titles are extra-bold in normal case, as in the mockup; body text is regular.
+- Loaded in `app/layout.tsx` via `next/font` (self-hosted), mapped in `tailwind.config.ts`.
+- Previously Permanent Marker and Kalam (2026-11-21), and before that Playfair Display and Manrope.
 
 ## Project phases
 
@@ -191,7 +195,7 @@ The owner can also say "show me" at any time for an unscheduled look.
 
 - Owner facts and photos: TODOs in `data/about.ts`, `data/finalCta.ts`
 - Search indexing is off for the pre-launch preview (`lib/searchIndexing.ts`). Turn it on at launch, with the custom domain.
-- Images: every file in `public/images` is listed in `data/imageCredits.ts`; a unit test enforces it. Each one is either stock (free Unsplash License only, never Unsplash+) or the owner's own photo, saved without location data (EXIF/GPS stripped). The first is the homepage hero's night palms in Mauritius (owner pick A, 2026-12-07)
+- Images: every file in `public/images` is listed in `data/imageCredits.ts`; a unit test enforces it. Each one is either stock (free Unsplash License only, never Unsplash+) or the owner's own photo, saved without location data (EXIF/GPS stripped). The first was the homepage hero's night palms in Mauritius (owner pick A, 2026-12-07), not shown since theme H
 - Dish photos are stock and labelled "Illustrative photo" (owner-approved 2026-12-07): replace them with Mum's own photos before launch (M6). Every dish now has one (Sindhi Biryani, Tres Leches Cake and Brownies added 2026-12-07)
 - Phase 3 groundwork:
   - Dish pages (`/shop/[slug]`) show "Ordering opens soon" and no order button until the cart exists (Phase 4); add Product/Offer structured data only once prices and allergens are real

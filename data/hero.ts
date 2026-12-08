@@ -1,29 +1,34 @@
 import type { ProductCategory } from "@/data/products";
-import type { LinkItem } from "@/lib/types";
+import type { DecorativePhoto, LinkItem } from "@/lib/types";
 
 // A hero button that opens one shop category; `category` sets its colour.
 export type CategoryCta = LinkItem & { category: ProductCategory };
 
 export type HeroContent = {
-  // "..." splits the headline into two beats, joined by an ellipsis; the line wraps naturally.
+  // The peach chip above the headline.
+  chip: string;
+  // The h1 in two beats: a saffron lead-in, then the big headline in capitals, whose words
+  // rise in one by one.
+  kicker: string;
   headline: string;
   subtext: string;
   primaryCta: CategoryCta;
   secondaryCta: CategoryCta;
-  // The round turmeric sticker beside the headline ("Market Stall" style, owner pick 2026-12-07).
-  sticker: string;
-  // Optional photo filling the hero behind a dark fade. It's decorative, so it has no alt text.
-  backgroundPhoto?: `/images/${string}`;
+  // Wrapped round the spinning saffron badge on the dish photo (theme H, owner pick 2026-12-08).
+  badge: string;
+  // The arched dish photo beside the headline.
+  photo: DecorativePhoto;
 };
 
 export const heroContent: HeroContent = {
-  headline: "This is true taste...the taste of home",
+  chip: "Mauritian & Pakistani home cooking",
+  kicker: "This is true taste…",
+  headline: "The taste of home.",
   subtext:
     "Freshly made Mauritian and Pakistani dishes and cakes, crafted to order for your family.",
   // Slugs match productCategories in data/products.ts.
   primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet", category: "Sweet" },
   secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury", category: "Savoury" },
-  sticker: "Cooked to order",
-  // The owner's own photo of palms at night in Mauritius (owner pick A, 2026-12-07).
-  backgroundPhoto: "/images/home/night-palms-mauritius.jpg"
+  badge: "Cooked to order",
+  photo: { src: "/images/dishes/tres-leches-cake.jpg", illustrative: true }
 };

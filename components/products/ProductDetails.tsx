@@ -10,7 +10,7 @@ type ProductDetailsProps = {
   className?: string;
 };
 
-// Label and value rows for a dish's key facts.
+// Label and value rows for a dish's key facts, divided by dotted rules.
 export function ProductDetails({
   product,
   includeAllergens = true,
@@ -26,11 +26,14 @@ export function ProductDetails({
   ];
 
   return (
-    <dl className={cn("space-y-2 text-sm text-brand-charcoal/85", className)}>
+    <dl className={cn("space-y-2.5 text-base", className)}>
       {rows.map((row) => (
-        <div key={row.term} className="flex justify-between gap-4">
-          <dt className="shrink-0 font-medium">{row.term}</dt>
-          <dd className="text-right text-brand-charcoal">{row.value}</dd>
+        <div
+          key={row.term}
+          className="flex justify-between gap-4 border-b-2 border-dotted border-brand-charcoal/25 pb-2"
+        >
+          <dt className="shrink-0 font-bold">{row.term}</dt>
+          <dd className="text-right">{row.value}</dd>
         </div>
       ))}
     </dl>

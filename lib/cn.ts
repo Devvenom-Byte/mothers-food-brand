@@ -7,7 +7,12 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      shadow: [{ shadow: ["soft", "stamp-sm", "stamp-md", "stamp", "stamp-lg"] }],
+      shadow: [
+        {
+          shadow: ["stamp-sm", "stamp-md", "stamp", "stamp-lg", "stamp-chilli-md", "stamp-chilli"]
+        }
+      ],
+      rounded: [{ rounded: ["card", "panel"] }],
       "border-w": [{ border: ["stall"] }],
       "border-w-y": [{ "border-y": ["stall"] }],
       "border-w-t": [{ "border-t": ["stall"] }],
@@ -17,7 +22,7 @@ const twMerge = extendTailwindMerge({
 });
 
 // Joins class names and resolves Tailwind conflicts — the last conflicting
-// utility wins (e.g. cn("bg-brand-charcoal", "bg-brand-turmeric") → "bg-brand-turmeric").
+// utility wins (e.g. cn("bg-brand-charcoal", "bg-brand-saffron") → "bg-brand-saffron").
 export function cn(...classes: ClassValue[]) {
   return twMerge(clsx(classes));
 }

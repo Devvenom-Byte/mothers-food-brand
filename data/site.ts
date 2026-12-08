@@ -1,7 +1,7 @@
 import type { LinkItem } from "@/lib/types";
 
-// Site-wide brand details and navigation. Imported by the client-side Navbar,
-// so keep this small — page and footer copy belong in their own data files.
+// Site-wide brand details and navigation. Imported by the client-side nav links and phone
+// menu, so keep this small — page and footer copy belong in their own data files.
 export const siteName = "Mother's Food Brand";
 
 export const navLinks: LinkItem[] = [
@@ -12,3 +12,11 @@ export const navLinks: LinkItem[] = [
 ];
 
 export const headerCta: LinkItem = { href: "/shop", label: "Order Now" };
+
+// Screen-reader names for the site chrome, and the skip link's text.
+export const siteLabels = {
+  mainNav: "Main",
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu"
+};
