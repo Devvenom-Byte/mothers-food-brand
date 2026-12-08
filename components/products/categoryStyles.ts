@@ -3,7 +3,7 @@ import type { ButtonVariant } from "@/components/ui/Button";
 import type { PillVariant } from "@/components/ui/Pill";
 
 type CategoryStyle = {
-  // The category's button on the lagoon homepage hero.
+  // The category's button on the homepage hero (night photo, or lagoon without one).
   heroButton: ButtonVariant;
   pill: PillVariant;
   // The coloured top band of a product card ("Market Stall" style, owner pick 2026-12-07).
@@ -20,7 +20,8 @@ type CategoryStyle = {
 // needs one entry.
 export const categoryStyles: Record<ProductCategory, CategoryStyle> = {
   Savoury: {
-    // Cream, not lagoon: the hero itself is lagoon.
+    // Cream, not lagoon: a lagoon button would vanish on the lagoon hero and sink into the
+    // dark photo.
     heroButton: "cream",
     pill: "lagoon",
     band: "bg-brand-lagoon",

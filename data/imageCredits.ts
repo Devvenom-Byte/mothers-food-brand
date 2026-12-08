@@ -1,12 +1,22 @@
-// Where every stock image in public/images came from, so its licence can always be checked.
-// The Unsplash License allows free commercial use without credit; Unsplash+ (paid) images are never used.
-export type ImageCredit = {
-  file: string;
-  source: string;
-  photographer: string;
-  licence: "Unsplash License";
-  downloaded: string;
-};
+// Where every image in public/images came from, so its licence can always be checked.
+// Stock: the Unsplash License allows free commercial use without credit; Unsplash+ (paid) images
+// are never used. Own: photos the owner took and gave the site (stripped of location data).
+export type ImageCredit =
+  | {
+      file: string;
+      source: string;
+      photographer: string;
+      licence: "Unsplash License";
+      downloaded: string;
+    }
+  | {
+      file: string;
+      photographer: "The owner";
+      licence: "Owner's own photo";
+      // Where it was taken, as the owner said.
+      takenIn: string;
+      added: string;
+    };
 
 // Dish photos are stock for now (owner's call, 2026-12-07), labelled "Illustrative photo" on
 // the site until Mum's own photos replace them.
@@ -45,5 +55,13 @@ export const imageCredits: ImageCredit[] = [
     photographer: "Arwen (@arwen42)",
     licence: "Unsplash License",
     downloaded: "2026-12-07"
+  },
+  {
+    // The homepage hero background (owner pick A, 2026-12-07).
+    file: "/images/home/night-palms-mauritius.jpg",
+    photographer: "The owner",
+    licence: "Owner's own photo",
+    takenIn: "Mauritius",
+    added: "2026-12-07"
   }
 ];

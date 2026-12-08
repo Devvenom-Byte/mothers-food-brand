@@ -9,7 +9,7 @@ export function FinalCta() {
 
   return (
     // "Market Stall" style (owner pick, 2026-12-07): a flat bougainvillea block that bookends the
-    // lagoon hero. Cream text on bougainvillea 6.3:1; white focus rings 7.1:1.
+    // hero. Cream text on bougainvillea 6.3:1; white focus rings 7.1:1.
     <section className="border-t-stall border-brand-charcoal bg-brand-bougainvillea py-16 sm:py-20">
       <Container width="text" className="flex flex-col items-center gap-6 text-center">
         <h2 className="font-heading text-3xl text-brand-cream sm:text-4xl">{title}</h2>

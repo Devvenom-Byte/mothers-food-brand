@@ -32,6 +32,46 @@ test("headings use the marker lettering and everyday text uses Kalam (owner pick
   expect(await fontOf(page.getByRole("link", { name: "Back to Sweets" }))).toContain("Kalam");
 });
 
+test("the hero shows the owner's palm photo behind a night fade (owner pick A)", async ({
+  page
+}) => {
+  await page.goto("/");
+  const hero = page.locator("section").filter({ has: page.getByRole("heading", { level: 1 }) });
+
+  // next/image serves it through /_next/image, which keeps the file name in the URL.
+  const photo = hero.locator('img[src*="night-palms-mauritius"]');
+  await expect(photo).toHaveAttribute("alt", "");
+  await expect
+    .poll(() =>
+      photo.evaluate((image: HTMLImageElement) => (image.complete ? image.naturalWidth : 0))
+    )
+    .toBeGreaterThan(0);
+
+  // Without the fade the cream headline would sit straight on the bright palms.
+  const fade = hero.locator(':scope > div[aria-hidden="true"]');
+  expect(await fade.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain(
+    "linear-gradient"
+  );
+});
+
+test("the hero's words stay on top of the photo with reduced motion", async ({ page }) => {
+  // The entrance animation's transform lifts the words above the photo on its own; without it
+  // (reduced motion), only the photo's -z-10 keeps them on top.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const target of [
+    page.getByRole("heading", { level: 1 }),
+    page.getByRole("link", { name: "Shop Sweets" })
+  ]) {
+    const onTop = await target.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return hit !== null && element.contains(hit);
+    });
+    expect(onTop).toBe(true);
+  }
+});
+
 test.describe("mobile menu", () => {
   test.skip(({ isMobile }) => !isMobile, "The menu button only shows below the md breakpoint");
 

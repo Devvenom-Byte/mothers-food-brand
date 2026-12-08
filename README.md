@@ -26,7 +26,7 @@ It is a live project in progress: the homepage, shop and dish pages are built; t
 - **Security headers** (Content Security Policy, HSTS, `nosniff`, Referrer and Permissions policies). They live in `lib/securityHeaders.ts` and are covered by unit and browser tests.
 - **Accessibility**: WCAG AA contrast, semantic HTML, visible focus states and automated axe scans in the browser tests.
 - **Quality gate**: `npm run check` runs typecheck, lint, the Prettier format check, unit tests, the production build and the browser tests. A pre-commit hook runs the fast checks on every commit.
-- **Image licensing enforced by a test.** Every stock image must have a credit entry in `data/imageCredits.ts`.
+- **Image licensing and privacy enforced by tests.** Every image needs a credit entry in `data/imageCredits.ts`: free-licence stock or the owner's own photo. The owner's photos must carry no location or camera data.
 - **AI-assisted workflow.** Built with Claude Code as a pair programmer, inside a defined team process: brief, build, verify, review, then owner sign-off. The agents, skills and rules are in `.claude/` and `CLAUDE.md`.
 
 ## Project structure
