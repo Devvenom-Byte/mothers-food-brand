@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+// The deep night blue of the hero fade, matched to the sky in the owner's palm photo. A one-off
+// decorative effect, not a brand colour, so it isn't a token.
+const night = (alpha: number) => `rgba(16, 20, 42, ${alpha})`;
+
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -54,6 +58,13 @@ const config: Config = {
         "stamp-md": "5px 5px 0 #2a211b",
         stamp: "6px 6px 0 #2a211b",
         "stamp-lg": "10px 10px 0 #2a211b"
+      },
+      // The night fade over the hero photo (owner pick A, 2026-12-07): dark where the words sit
+      // (top on phones, left on wider screens), clear where the palms are. Contrast as measured:
+      // see components/home/HeroSection.tsx.
+      backgroundImage: {
+        "hero-night": `linear-gradient(180deg, ${night(0.9)} 0%, ${night(0.78)} 48%, ${night(0.1)} 78%, ${night(0)} 100%)`,
+        "hero-night-wide": `linear-gradient(90deg, ${night(0.9)} 0%, ${night(0.72)} 42%, ${night(0.15)} 72%, ${night(0)} 100%)`
       },
       borderWidth: {
         // The stall outline on the header, hero, strip and cards.

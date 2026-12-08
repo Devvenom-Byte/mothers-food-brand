@@ -12,6 +12,8 @@ export type HeroContent = {
   secondaryCta: CategoryCta;
   // The round turmeric sticker beside the headline ("Market Stall" style, owner pick 2026-12-07).
   sticker: string;
+  // Optional photo filling the hero behind a dark fade. It's decorative, so it has no alt text.
+  backgroundPhoto?: `/images/${string}`;
 };
 
 export const heroContent: HeroContent = {
@@ -21,5 +23,7 @@ export const heroContent: HeroContent = {
   // Slugs match productCategories in data/products.ts.
   primaryCta: { label: "Shop Sweets", href: "/shop?category=sweet", category: "Sweet" },
   secondaryCta: { label: "Shop Dishes", href: "/shop?category=savoury", category: "Savoury" },
-  sticker: "Cooked to order"
+  sticker: "Cooked to order",
+  // The owner's own photo of palms at night in Mauritius (owner pick A, 2026-12-07).
+  backgroundPhoto: "/images/home/night-palms-mauritius.jpg"
 };

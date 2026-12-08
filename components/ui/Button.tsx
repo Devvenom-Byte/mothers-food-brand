@@ -14,7 +14,8 @@ const variantStyles = {
   lagoon: "bg-brand-lagoon text-white hover:bg-brand-lagoon-dark",
   // Sweets.
   bougainvillea: "bg-brand-bougainvillea text-white hover:bg-brand-bougainvillea-dark",
-  // Savoury on the lagoon hero, where a lagoon button would disappear (lagoon on cream 5.6:1).
+  // Savoury on the hero (night photo, or lagoon without one), where a lagoon button would
+  // disappear (lagoon on cream 5.6:1).
   cream: "bg-brand-cream text-brand-lagoon hover:bg-white",
   primary: "bg-brand-charcoal text-white hover:bg-brand-spice",
   secondary: "bg-transparent text-brand-charcoal hover:bg-brand-charcoal hover:text-white"

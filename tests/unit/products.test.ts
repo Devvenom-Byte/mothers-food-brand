@@ -130,6 +130,15 @@ describe("dish photos", () => {
       if (photo) expect(credited).toContain(photo.src);
     }
   });
+
+  // Stock photos may not match how Mum's dish really looks, so they carry the
+  // "Illustrative photo" label (owner-approved 2026-12-07).
+  it("labels every stock dish photo as illustrative", () => {
+    for (const { name, photo } of products) {
+      const credit = imageCredits.find((entry) => entry.file === photo?.src);
+      if (credit?.licence === "Unsplash License") expect(photo?.illustrative, name).toBe(true);
+    }
+  });
 });
 
 describe("allergen list", () => {
