@@ -37,19 +37,28 @@ test("headings and everyday text use Bricolage Grotesque (owner pick, theme H)",
   expect(await fontOf(page.getByRole("link", { name: "Back to Sweets" }))).toMatch(bricolage);
 });
 
-test("the hero shows a dish photo, decorative and labelled as illustrative", async ({ page }) => {
+test("the hero shows the owner's palm photo, decorative and unlabelled", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("section").filter({ has: page.getByRole("heading", { level: 1 }) });
 
   // next/image serves it through /_next/image, which keeps the file name in the URL.
-  const photo = hero.locator('img[src*="tres-leches-cake"]');
+  const photo = hero.locator('img[src*="night-palms-mauritius"]');
   await expect(photo).toHaveAttribute("alt", "");
   await expect
     .poll(() =>
       photo.evaluate((image: HTMLImageElement) => (image.complete ? image.naturalWidth : 0))
     )
     .toBeGreaterThan(0);
-  await expect(hero.getByText("Illustrative photo", { exact: true })).toBeVisible();
+  // The owner's own photo, not a stand-in for a dish, so no "Illustrative photo" label.
+  await expect(hero.getByText("Illustrative photo", { exact: true })).toHaveCount(0);
+});
+
+test("the final call to action labels its stock dish photo as illustrative", async ({ page }) => {
+  await page.goto("/");
+  const finalCta = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Home cooking, made to order for you" }) });
+  await expect(finalCta.getByText("Illustrative photo", { exact: true })).toBeVisible();
 });
 
 // Each word of the headline sits inside its own mask (HeroHeadline). A word left below its

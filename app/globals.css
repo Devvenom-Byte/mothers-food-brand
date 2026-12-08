@@ -90,7 +90,7 @@ body {
      shadow fades in. Each item moves on its own: a transform on the row would trap the
      mobile menu panel inside it.
    - progress: a chilli line under the header fills as you read down the page.
-   - drift: the hero's dish photo drifts up as it scrolls away.
+   - drift: the hero's photo drifts up as it scrolls away.
    - tilt: the final call to action's photo swings level as it scrolls in. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {

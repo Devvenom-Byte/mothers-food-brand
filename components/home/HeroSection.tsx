@@ -10,7 +10,7 @@ import { HeroHeadline, heroDelays } from "@/components/home/HeroHeadline";
 const rise = "motion-safe:animate-rise";
 
 // Theme H "Bold" (owner pick, 2026-12-08): a flat chilli block, the words on the left and the
-// arched dish photo on the right (below them on phones). Everything arrives in a quick
+// arched photo on the right (below them on phones). Everything arrives in a quick
 // sequence: chip, lead-in, headline words, subtext, buttons, photo. The bottom padding leaves
 // room for the tilted trust strip, which overlaps the block.
 // Contrast on chilli: white 6.5:1, the saffron lead-in 4.1:1 (large text, needs 3:1).

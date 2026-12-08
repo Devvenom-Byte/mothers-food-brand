@@ -5,7 +5,7 @@ import { HeroSticker } from "@/components/home/HeroSticker";
 
 type HeroArtProps = Pick<HeroContent, "photo" | "badge">;
 
-// The arched dish photo with the spinning "Cooked to order" sticker (theme H, owner pick
+// The arched photo with the spinning "Cooked to order" sticker (theme H, owner pick
 // 2026-12-08). It swings in on arrival and drifts up as it scrolls away (motion-safe only).
 // Decorative: the headline says what matters, so screen readers skip it.
 export function HeroArt({ photo, badge }: HeroArtProps) {
@@ -22,7 +22,8 @@ export function HeroArt({ photo, badge }: HeroArtProps) {
             alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 330px, 74vw"
+            // The frame stops growing at 330px once 74vw reaches it, on screens 446px wide.
+            sizes="(min-width: 446px) 330px, 74vw"
             className="object-cover"
           />
           {/* The label takes the corner the badge leaves free: the badge sits bottom right on

@@ -86,7 +86,7 @@ const config: Config = {
         "word-rise": {
           from: { translate: "0 108%" }
         },
-        // The hero's dish photo swinging in.
+        // The hero's arched photo swinging in.
         "art-in": {
           from: { opacity: "0", scale: "0.86", rotate: "10deg" }
         },
